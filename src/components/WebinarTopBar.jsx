@@ -31,6 +31,14 @@ export default function WebinarTopBar({ slug }) {
   const CONFIG = getWebinar(slug);
   const m = useIsMobile();
   const left = useCountdown(CONFIG.targetISO);
+  // Date not set yet (postponed): no countdown, just say so.
+  if (CONFIG.dateTBA) return (
+    <div style={{ background: COLORS.teal, borderBottom: `3px solid ${COLORS.tealDeep}` }}>
+      <div style={{ maxWidth: 1312, margin: "0 auto", padding: m ? "12px 20px" : "14px 64px", textAlign: "center", fontSize: m ? 11 : 13, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#000" }}>
+        New date to be announced · register to hear first
+      </div>
+    </div>
+  );
 
   const units = [
     [pad(Math.floor(left / 86400000)), "D"],

@@ -19,7 +19,8 @@ const all = Object.values(WEBINARS)
   .filter((w) => w.kind !== 'tradeshow' && !w.unlisted)
   .sort((a, b) => new Date(a.startUTC) - new Date(b.startUTC));
 const now = Date.now();
-const upcoming = all.filter((w) => new Date(w.startUTC).getTime() > now);
+// A postponed webinar (dateTBA) stays upcoming until its new date is set.
+const upcoming = all.filter((w) => w.dateTBA || new Date(w.startUTC).getTime() > now);
 // The library lists EVERY webinar, not only past ones, so the section is never
 // empty. Each card is in one replay state (see evergreen.js): live-only until
 // it airs, then recording-soon, then evergreen once replays are switched on.
@@ -32,8 +33,9 @@ const library = [...all].reverse().map((w) => {
   const aired = d.getTime() <= now;
   return {
     ...w,
-    period,
-    periodLabel: `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`,
+    // A postponed webinar (dateTBA) gets its own group so no month is implied.
+    period: w.dateTBA ? 'tba' : period,
+    periodLabel: w.dateTBA ? 'Date to be announced' : `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`,
     state: replayState(w, now),
     // Everything the keyword box searches.
     haystack: [w.title, w.heroCopy, w.dateLabel, w.speakerName].join(' ').toLowerCase(),
@@ -73,7 +75,7 @@ const STATE_LABEL = { 'live-only': 'Live session only', 'recording-soon': 'Recor
         ) : (
           <div class="wh-list">
             {upcoming.map((w) => (
-              <article class="wh-card" data-start={w.startUTC}>
+              <article class="wh-card" data-start={w.dateTBA ? undefined : w.startUTC}>
                 <div class="wh-when">
                   <span class="wh-date">{w.dateLabel}</span>
                   <span class="wh-time">{w.timeLabel}</span>
