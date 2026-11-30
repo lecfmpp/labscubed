@@ -636,7 +636,24 @@ function Recap() {
               {sec.paragraphs.map((p, j) => (
                 <p key={j} style={{ margin: 0, fontSize: m ? 16 : 17, lineHeight: 1.65, fontWeight: 400, color: "#222" }}>{p}</p>
               ))}
+              {/* Optional bullet list: [[lead-in, text], …] — the lead-in is bold. */}
+              {sec.bullets && (
+                <ul style={{ margin: 0, paddingLeft: 22, display: "flex", flexDirection: "column", gap: 10 }}>
+                  {sec.bullets.map(([b, t], j) => (
+                    <li key={j} style={{ fontSize: m ? 16 : 17, lineHeight: 1.6, color: "#222" }}>{b && <strong>{b}</strong>}{b && t ? " " : ""}{t}</li>
+                  ))}
+                </ul>
+              )}
+              {(sec.paragraphsAfter || []).map((p, j) => (
+                <p key={"a" + j} style={{ margin: 0, fontSize: m ? 16 : 17, lineHeight: 1.65, fontWeight: 400, color: "#222" }}>{p}</p>
+              ))}
             </div>
+            {/* Optional YouTube video: {youtubeId, title}. Same embed host as the rest of the site, 16:9. */}
+            {sec.video && (
+              <div style={{ marginTop: m ? 20 : 24, position: "relative", width: "100%", aspectRatio: "16 / 9", borderRadius: 16, overflow: "hidden", background: "#000" }}>
+                <iframe src={`https://www.youtube.com/embed/${sec.video.youtubeId}?rel=0`} title={sec.video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} />
+              </div>
+            )}
             {sec.link && (
               <a href={sec.link.href} style={{ display: "inline-block", marginTop: 24, fontSize: 14, fontWeight: 600, color: "#000", background: COLORS.teal, borderRadius: 999, padding: "13px 26px", textDecoration: "none" }}>{sec.link.label}</a>
             )}
