@@ -583,8 +583,9 @@ export const WEBINARS = {
 
   /* AMI's North American plastics week — four co-located expos, one of which is
      the Polymer Testing World Expo, which is as close to our exact audience as
-     a show floor gets. Booth number not confirmed yet, so nothing on the page
-     claims one. */
+     a show floor gets. Booth C819 (confirmed by AMI on Oct 16; the number used
+     in the Resend pre-show emails E3/E4). The show is over, so the page is now
+     a recap (pastEvent below). */
   "ami-nov-2026": build({
     kind: "tradeshow",
     slug: "ami-nov-2026",
@@ -592,7 +593,7 @@ export const WEBINARS = {
     dateLabel: "November 11–12, 2026",
     timeLabel: "Huntington Convention Center · Cleveland, Ohio",
     locationLabel: "Cleveland, Ohio",
-    boothLabel: null,
+    boothLabel: "Booth C819",
     eventLabel: "AMI Plastics World Expos North America 2026",
     startUTC: "2026-11-11T14:00:00Z",
     endUTC: "2026-11-12T22:00:00Z",
@@ -665,14 +666,115 @@ export const WEBINARS = {
     },
     exploreCtaLabel: "Explore CubeTen",
     exploreCtaHref: "https://labscubed.com/plastic-testing",
-    heroImageUrl: "/assets/img/events/ami-booth.webp",
-    heroImageAlt: "The LabsCubed booth at an AMI plastics show",
+    heroImageUrl: "/assets/img/events/ami-2026-1.webp",
+    heroImageAlt: "The LabsCubed booth C819 at AMI Plastics World Expos 2026 in Cleveland",
     heroVideoUrl: null,
     thankYouVideoUrl: null,
     onDemandVideoUrl: "https://www.youtube.com/embed/EA0jUa83Qjs",
-    thumbnailUrl: "/assets/img/events/ami-booth.webp",
-    thumbnailAlt: "The LabsCubed booth at an AMI plastics show",
+    thumbnailUrl: "/assets/img/events/ami-2026-1.webp",
+    thumbnailAlt: "The LabsCubed booth C819 at AMI Plastics World Expos 2026",
     recordingUrl: null,
+    // Past-event mode — same treatment as gps-sep-2026: recap instead of demo
+    // booking. Copy from Mo'min's "AMI Blog Post" Google Doc (Nov 26), photos
+    // from the doc (public/assets/img/events/ami-2026-*.webp).
+    pastEvent: {
+      badge: "Event recap",
+      ctaLabel: "Read the recap",
+      heroCopy:
+        "On November 11 and 12 we brought CubeTen to booth C819 at AMI Plastics World Expos North America in Cleveland. Here is what we showed, what we heard from lab professionals, and why the demand for testing automation is growing.",
+      recapHeading: "What we learned about the growing demand for testing automation",
+      sections: [
+        {
+          heading: "What we learned about the growing demand for testing automation",
+          paragraphs: [
+            "The need for automation in materials testing is becoming increasingly clear. At AMI Plastics World Expos North America 2026, we had the opportunity to see this firsthand through conversations with lab professionals, industry experts, and potential customers exploring ways to improve their testing operations.",
+            "Held on November 11–12 at the Huntington Convention Center of Cleveland, the event brought together professionals from across the plastics industry through its co-located exhibitions, including Compounding World Expo and Polymer Testing World Expo.",
+            "For the LabsCubed team, it was an opportunity to showcase our automated testing solutions, exchange insights with industry professionals, and better understand what laboratories are looking for as they move towards more efficient testing workflows.",
+          ],
+          image: { src: "/assets/img/events/ami-2026-1.webp", alt: "The LabsCubed booth C819 at AMI Plastics World Expos 2026 in Cleveland, with CubeTen on display and visitors talking with the team" },
+        },
+        {
+          heading: "A strong interest in automating the entire testing workflow",
+          paragraphs: [
+            "One of the most significant takeaways from the event was the level of interest in laboratory automation.",
+            "Across our conversations, a common theme emerged: laboratories are not simply looking to automate individual testing steps. They are looking for ways to automate the entire tensile testing workflow.",
+            "This means addressing some of the everyday challenges associated with manual testing, including:",
+          ],
+          bullets: [
+            ["Manual specimen handling:", "Reducing the need for technicians to handle specimens throughout the testing process."],
+            ["Time-consuming workflows:", "Recovering valuable technician time so teams can focus on higher-value activities."],
+            ["Limited testing capacity:", "Increasing the number of specimens laboratories can process without proportionally increasing manual workload."],
+            ["Testing consistency:", "Reducing the impact of manual intervention and achieving more consistent results."],
+          ],
+          paragraphsAfter: [
+            "What stood out was that many visitors were already considering automation, while others were exploring what it could mean for their laboratories for the first time.",
+            "For us, this reinforced an important point: the demand for automation is real, and laboratories are actively looking for solutions that address their operational requirements.",
+          ],
+          image: { src: "/assets/img/events/ami-2026-2.webp", alt: "A LabsCubed team member explaining the CubeTen workflow to visitors at the AMI 2026 booth" },
+        },
+        {
+          heading: "Introducing CubeTen: automated tensile testing for plastics",
+          paragraphs: [
+            "At booth C819, visitors had the opportunity to discover CubeTen, our automated tensile testing system designed specifically for plastics.",
+            "CubeTen automates the entire tensile testing workflow, helping laboratories reduce manual involvement, recover technician time, and improve testing consistency. Some of its key capabilities include:",
+          ],
+          bullets: [
+            ["Up to 95% of technician time recovered", "for higher-value work."],
+            ["40% more consistent results,", "supported by extensive studies."],
+            ["Up to 15 tensile specimens", "loaded and tested in a single run."],
+            ["", "Designed for ASTM and ISO testing standards."],
+          ],
+          paragraphsAfter: [
+            "By bringing multiple stages of tensile testing into an automated workflow, CubeTen helps laboratories improve operational efficiency while maintaining a consistent approach to specimen testing.",
+            "For laboratories looking to move beyond manual testing, CubeTen offers a practical approach to increasing testing capacity and reducing the time technicians spend on repetitive tasks.",
+          ],
+          image: { src: "/assets/img/events/ami-2026-3.webp", alt: "Visitors gathered around CubeTen at the LabsCubed booth C819 during a live demonstration" },
+          link: { label: "View the CubeTen brochure", href: "/plastic-testing#brochure" },
+        },
+        {
+          heading: "A booth that sparked conversations",
+          paragraphs: [
+            "Our booth design attracted considerable attention throughout the event, bringing visitors over to learn more about LabsCubed and explore our automated testing systems.",
+            "Live demonstrations of CubeTen gave visitors a closer look at how automated tensile testing works in practice. We also had the opportunity to answer questions, discuss laboratory requirements, and exchange perspectives on the challenges associated with manual testing.",
+            "It was particularly encouraging to meet professionals who were actively evaluating automation solutions, as well as those who were beginning to consider how automation could fit into their existing operations.",
+            "For those who couldn't make it to Cleveland, here's a closer look at our booth and the experience:",
+          ],
+          video: { youtubeId: "dHwfU07MLHs", title: "AMI 2026 booth experience — LabsCubed" },
+        },
+        {
+          heading: "A special mention in Roger Avakian's presentation",
+          paragraphs: [
+            "Another highlight of the event was seeing LabsCubed recognized in a presentation by Mr. Roger Avakian.",
+            "During his presentation, Mr. Avakian mentioned LabsCubed and our automated systems as examples of leading technologies in the plastics industry, in the context of the growing integration of automation and AI in materials testing.",
+            "We appreciate the recognition and the opportunity to be part of the broader conversation around technological advancements shaping the industry.",
+          ],
+          image: { src: "/assets/img/events/ami-2026-4.webp", alt: "Roger Avakian presenting his keynote, Five emerging technologies transforming plastics compounding, at Compounding World Expo 2026", position: "50% 30%" },
+        },
+        {
+          heading: "What comes next? Assessing your laboratory's automation potential",
+          paragraphs: [
+            "AMI 2026 reinforced what we see across the materials testing industry: laboratories are increasingly looking for ways to move away from repetitive manual processes and towards more efficient, automated workflows.",
+            "But every laboratory has different requirements. Testing volumes, materials, existing equipment, standards, and operational priorities all influence which automation solution makes the most sense.",
+            "That's why the first step should be understanding your laboratory's specific needs. Through a LabsCubed Lab Assessment, our team can evaluate your current testing operations, identify potential opportunities for automation, and help determine how our solutions could support your laboratory.",
+          ],
+          link: { label: "Book your lab assessment", href: "/get-a-quote" },
+        },
+        {
+          heading: "Thank you for making AMI 2026 a success",
+          paragraphs: [
+            "We would like to thank everyone who visited booth C819, took part in our demonstrations, shared their experiences, and discussed the future of materials testing with us.",
+            "We left Cleveland with valuable insights, promising conversations, and an even stronger appreciation of the role automation will play in the future of laboratory testing. Until the next event!",
+          ],
+        },
+      ],
+      nextStepsHeading: "Keep the conversation going",
+      nextSteps: [
+        ["Explore CubeTen", "Automated tensile testing for plastics — ASTM D638 / ISO 527.", "/plastic-testing", "See CubeTen"],
+        ["Talk to our team", "Tell us what you test and we'll tell you whether automation fits your lab.", "/get-a-quote", "Get a quote"],
+        ["Read the white paper", "The data-backed business case for automating tensile testing.", "/white-paper-automation-vs-manual-testing", "Get the white paper"],
+        ["Meet us at the next show", "Where we're exhibiting next, and the shows we've been to.", "/events", "See all events"],
+      ],
+    },
     nextWebinarSlug: null,
   }),
 

@@ -30,6 +30,8 @@
 # GPS is over: its confirmation/scheduler page is gone, send stragglers to the recap.
 /events/gps-sep-2026/thank-you   /events/gps-sep-2026  301
 /events/gps-sep-2026/thank-you/  /events/gps-sep-2026  301
+/events/ami-nov-2026/thank-you   /events/ami-nov-2026  301
+/events/ami-nov-2026/thank-you/  /events/ami-nov-2026  301
 
 
 
