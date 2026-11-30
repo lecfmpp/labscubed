@@ -314,8 +314,11 @@ export const WEBINARS = {
     slug: "plastics-testing-dec-2026",
     unlisted: true,
     title: "Rethinking Plastics Testing: The Shift to Automated Workflows",
-    dateLabel: "Wednesday, December 2, 2026",
-    timeLabel: "9:30 AM EST · 60 minutes, including Q&A",
+    // On hold (Leandro, Nov 30): no date shown until a new one is agreed with
+    // SABIC. Remove dateTBA and update the four date fields to re-launch.
+    dateTBA: true,
+    dateLabel: "Date to be announced",
+    timeLabel: "Online · 60 minutes, including Q&A",
     startUTC: "2026-12-02T14:30:00Z",
     endUTC: "2026-12-02T15:30:00Z",
     heroCopy:
