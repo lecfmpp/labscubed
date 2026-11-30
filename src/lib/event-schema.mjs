@@ -19,7 +19,7 @@ export function eventSchema(w) {
     url,
     startDate: w.startUTC,
     endDate: w.endUTC,
-    eventStatus: 'https://schema.org/EventScheduled',
+    eventStatus: w.dateTBA ? 'https://schema.org/EventPostponed' : 'https://schema.org/EventScheduled',
     eventAttendanceMode: isShow
       ? 'https://schema.org/OfflineEventAttendanceMode'
       : 'https://schema.org/OnlineEventAttendanceMode',

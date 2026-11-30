@@ -39,7 +39,7 @@ function build(w) {
   return {
     kind: "webinar",
     ...w,
-    targetISO: w.startUTC,
+    targetISO: w.dateTBA ? null : w.startUTC,
     // Trailing slashes on purpose — without them Netlify answers a 301 first.
     registrationUrl: `/${base}/${w.slug}`,
     thankYouUrl: `/${base}/${w.slug}/thank-you`,
@@ -232,8 +232,14 @@ export const WEBINARS = {
   "automation-ai-nov-2026": build({
     slug: "automation-ai-nov-2026",
     title: "The Role of AI in Materials Testing",
-    dateLabel: "Wednesday, December 2, 2026",
-    timeLabel: "11:00 AM EST · 50 minutes, including Q&A",
+    // Postponed (registrants emailed Nov 27, new date TBA). Leandro, Nov 30: show
+    // no date until it is decided. dateTBA hides the date everywhere (hero, facts,
+    // countdown, calendar buttons, hub card) and keeps the page listed as upcoming.
+    // startUTC/endUTC stay as the original slot for the schema's postponed event.
+    // To set the new date: remove dateTBA and update the four date fields.
+    dateTBA: true,
+    dateLabel: "Date to be announced",
+    timeLabel: "Online · 50 minutes, including Q&A",
     startUTC: "2026-12-02T16:00:00Z",
     endUTC: "2026-12-02T16:50:00Z",
     heroCopy:
