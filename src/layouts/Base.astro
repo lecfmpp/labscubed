@@ -76,6 +76,28 @@ const jsonLd = jsonLdProp ?? buildJsonLd(SITE_URL);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google Tag Manager — container GTM-KL66PTWT. Loaded as high in <head> as
+         possible, but gated to the production hosts exactly like Analytics.astro:
+         the same build ships to lp. staging, Netlify branch previews and
+         localhost, so a static tag would pollute whatever tags the container
+         fires. The container only loads real tags once they're configured in GTM;
+         until then this is a no-op. GA4 (G-0SDTV20Z2H) and Google Ads still load
+         directly from Analytics.astro — do NOT also add a GA4/Ads tag inside this
+         container without removing the direct config there, or hits double-count. -->
+    <script is:inline>
+      (function () {
+        if (!/^(www\.)?labscubed\.com$/.test(location.hostname)) return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KL66PTWT';
+        document.head.appendChild(s);
+      })();
+    </script>
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -133,6 +155,10 @@ const jsonLd = jsonLdProp ?? buildJsonLd(SITE_URL);
     {headExtra && <Fragment set:html={headExtra} />}
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) — fallback for JS-disabled clients. The
+         prod gate above is JS-only, so this iframe can't be host-gated; with no
+         tags configured in the container it's a harmless no-op on any host. -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KL66PTWT" height="0" width="0" style="display:none;visibility:hidden" title="gtm"></iframe></noscript>
     <slot />
     <WebMcp />
   </body>
