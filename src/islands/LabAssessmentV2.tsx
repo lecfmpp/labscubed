@@ -702,6 +702,9 @@ export default function LabAssessmentV2() {
       if (!sent) { ok = false; const qd = readQueue(); qd.push(job); writeQueue(qd); setPending(qd.length); }
     }
     track('booth_assessment_submit', { event: EVENT_SLUG, delivered: ok, materials: materials.length });
+    // Also count the booth pre-assessment as a lead, so it flows through the
+    // single generate_lead key event like every other form.
+    track('generate_lead', { form: 'lab-assessment', event: EVENT_SLUG });
     setSending(false);
     setTried(false);
     setScreen('thanks');
