@@ -1,0 +1,229 @@
+---
+// /roi-calculator — interactive automation ROI calculator (lead magnet).
+// The model is Guyth's ROI spreadsheet, ported cell by cell to src/lib/roi.ts
+// and checked against it by scripts/test-roi.mjs. Page order follows the
+// design system's page recipe: black hero → how to use (white) → calculator
+// (subtle) → how it is calculated (white) → assumptions (dark) → FAQ →
+// related → footer CTA band.
+import Base from '../layouts/Base.astro';
+import Nav from '../islands/Nav.tsx';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+import PageSection from '../components/resource/PageSection.astro';
+import FAQ from '../components/resource/FAQ.astro';
+import Related from '../components/resource/Related.astro';
+import RoiCalculator from '../islands/RoiCalculator.tsx';
+import RealClip from '../components/leadmagnet/RealClip.astro';
+import { computeRoi, SHEET_DEFAULTS } from '../lib/roi';
+import '../styles/blog-assets.css';
+import '../styles/leadmagnet.css';
+
+const canonical = 'https://labscubed.com/roi-calculator';
+const title = 'Tensile Testing Automation ROI Calculator | LabsCubed';
+const description =
+  'Estimate how many technician hours automated tensile testing gives back to your lab every day, and how many months it takes to pay for itself. Free, instant, built from customer time studies.';
+
+// Worked example on the page = the spreadsheet's own first column.
+const ex = computeRoi(SHEET_DEFAULTS.replace);
+const exIn = SHEET_DEFAULTS.replace;
+
+const FAQS: [string, string][] = [
+  ['Where do the default numbers come from?', 'The technician cost and the manual time per specimen come from time studies with current LabsCubed customers. Manual time covers measuring, typing in dimensions, loading, attaching the extensometer, running, unloading and recording one specimen: 4 to 5 minutes is typical. Change any default to your own figure in step 3.'],
+  ['Why does the calculator count only technician time?', 'Labour is the largest cost that automation changes and the one every lab can measure. Leaving out maintenance, consumables, financing and the value of extra capacity keeps the estimate simple and easy to check. Your real return can be higher if the freed hours go into work that earns money, or lower if your lab has costs the model does not include.'],
+  ['What is the difference between the two scenarios?', '"Automate an existing process" pays back the full system investment from the time saved. "Buy new" applies when you need a frame anyway: only the price difference between the automated system and a manual frame has to be paid back.'],
+  ['Why 8 hours?', 'The model counts one technician-day as 8 hours, so 8 hours of manual testing a day equals one full-time technician. Daily hours divided by 8, times the yearly cost of a technician, gives the yearly cost of testing.'],
+  ['Is the payback figure a quote?', 'No. It is an estimate for budgeting from the numbers you enter. For a quote, and a payback based on your real specimen mix and shifts, book a Lab Assessment.'],
+];
+
+const RELATED = [
+  { eyebrow: 'Free guide + assessment', title: 'Tensile testing of plastics: the 10 errors that move your results', desc: 'Score your D638 / ISO 527 process in two minutes and get the 9-page guide.', href: '/resources/plastics-tensile-testing-guide', img: '/assets/img/resources/feature-thickness.webp' },
+  { eyebrow: 'White paper', title: 'Beyond the bottleneck: the data-backed case for automation', desc: 'Cost reduction and error elimination, quantified.', href: '/white-paper-automation-vs-manual-testing', img: '/assets/img/resources/step-results-dashboard.webp' },
+  { eyebrow: 'Product', title: 'CubeTen automated plastic tensile testing', desc: 'Load a tray of specimens once; the system measures, grips and pulls each one unattended.', href: '/plastic-testing', img: '/assets/img/resources/cubeten-machine.webp' },
+];
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'LabsCubed Tensile Testing Automation ROI Calculator', url: canonical,
+    applicationCategory: 'BusinessApplication', operatingSystem: 'Any', description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@type': 'Organization', name: 'LabsCubed', url: 'https://labscubed.com/' } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://labscubed.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Resources', item: 'https://labscubed.com/resources' },
+    { '@type': 'ListItem', position: 3, name: 'ROI calculator', item: canonical } ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+const n1 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+const n2 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+---
+<Base title={title} description={description} canonical={canonical} jsonLd={jsonLd} preloadHero={false}>
+  <Nav client:load />
+  <main class="lc-page">
+    <!-- 01 · Hero -->
+    <section class="lm-hero">
+      <span class="lm-hero__glow" aria-hidden="true"></span>
+      <div class="lm-hero__inner">
+        <div>
+          <nav class="lm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources">Resources</a> / ROI calculator</nav>
+          <span class="lm-eyebrow">Free tool · 60 seconds</span>
+          <h1 class="lm-hero__h1">What is manual testing really costing your lab.</h1>
+          <p class="lm-hero__sub">Move one slider and see how many technician hours automated tensile testing gives back every day. Then unlock your payback in months, yearly savings and a five-year cash-flow chart.</p>
+          <div class="lm-hero__ctas">
+            <Button variant="primary" href="#calculator">Calculate my ROI</Button>
+            <Button variant="ghost" arrow={false} href="#how-it-works">How it is calculated</Button>
+          </div>
+        </div>
+        <div class="roi-hero-card" aria-hidden="true">
+          <div class="roi-hero-card__k">Example lab · {exIn.samplesPerDay} specimens a day</div>
+          <div class="roi-hero-card__row"><span>Manual hands-on time</span><b>{n1(ex.manualHoursDaily)} h/day</b></div>
+          <div class="roi-hero-card__bar"><i style="width:100%"></i></div>
+          <div class="roi-hero-card__row"><span>With automation</span><b>{n1(ex.autoHoursDaily)} h/day</b></div>
+          <div class="roi-hero-card__bar"><i class="is-auto" style={`width:${(ex.autoHoursDaily / ex.manualHoursDaily) * 100}%`}></i></div>
+          <div class="roi-hero-card__big">{n1(ex.hoursSavedDaily)}<small> hours back, every day</small></div>
+          <div class="roi-hero-card__foot">From the model's default inputs. Yours will differ.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · How to use it -->
+    <PageSection bg="white" pad={112}>
+      <div class="lm-head">
+        <div class="lm-kicker">How to use it</div>
+        <h2 class="lm-h2" id="how-to-use">Three inputs. One honest number.</h2>
+        <p class="lm-lead">The calculator runs on the same model our team uses in sales conversations. You only need one figure to start: how many specimens your lab tests a day.</p>
+      </div>
+      <ol class="lm-howto lm-mt-48">
+        <li><h3>Choose your situation</h3><p>Automating a process you already run, or buying new capacity where the alternative is a manual frame.</p></li>
+        <li><h3>Set your daily volume</h3><p>Drag the slider or tap a preset. The hours your team gets back update as you move it.</p></li>
+        <li><h3>Fine-tune if you like</h3><p>Open step 3 to use your own technician cost, manual time per specimen and the investment from your quote.</p></li>
+        <li><h3>Unlock your report</h3><p>Payback months, yearly savings, a 5-year cash-flow chart with break-even and a volume sensitivity chart. Print it or save it as PDF.</p></li>
+      </ol>
+    </PageSection>
+
+    <!-- 03 · Calculator -->
+    <PageSection bg="subtle" pad={112} id="calculator">
+      <div class="lm-head" style="margin-bottom:44px;">
+        <div class="lm-kicker">ROI calculator</div>
+        <h2 class="lm-h2">Your lab, in numbers.</h2>
+      </div>
+      <RoiCalculator client:visible />
+    </PageSection>
+
+    <!-- 04 · Where the hours come from (real footage) -->
+    <PageSection bg="white" pad={120}>
+      <div class="lm-head">
+        <div class="lm-kicker">Where the hours come from</div>
+        <h2 class="lm-h2">Twenty seconds of your time. The rest runs unattended.</h2>
+        <p class="lm-lead">The saving in the calculator is the gap between minutes of hands-on work per specimen and the few seconds it takes to load a tray. Here is what those seconds look like on a real system.</p>
+      </div>
+      <div class="lm-grid-3 lm-mt-48">
+        <div>
+          <RealClip src="/assets/img/media/step1-load-samples.mp4" poster="/assets/img/media/step1-load-samples-poster.webp" alt="A technician loads tensile specimens into the CubeTen tray" />
+          <p class="roi-clip__t">Load the tray</p>
+          <p class="roi-clip__d">The only hands-on step per specimen. This is what "operator time with automation" measures.</p>
+        </div>
+        <div>
+          <RealClip src="/assets/img/media/step2-setup-tray-screen.mp4" poster="/assets/img/media/step2-setup-tray-screen-poster.webp" alt="Setting the test method on the CubeTen touchscreen" />
+          <p class="roi-clip__t">Pick the method, press start</p>
+          <p class="roi-clip__d">Once per tray, not once per specimen, so it rounds to almost nothing per test.</p>
+        </div>
+        <div>
+          <RealClip src="/assets/img/media/short-easy-steps.mp4" poster="/assets/img/media/short-easy-steps-poster.webp" alt="CubeTen measuring, gripping and testing specimens unattended" />
+          <p class="roi-clip__t">Measure, grip, pull, record</p>
+          <p class="roi-clip__d">The steps that make up the manual minutes run without a technician, and results are saved against each specimen.</p>
+        </div>
+      </div>
+    </PageSection>
+
+    <!-- 05 · Methodology -->
+    <PageSection bg="subtle" pad={120}>
+      <div class="lm-head">
+        <div class="lm-kicker">How it is calculated</div>
+        <h2 class="lm-h2" id="how-it-works">Five steps from minutes to months.</h2>
+        <p class="lm-lead">No black box. Every result comes from the five formulas below, in this order. The worked example uses the calculator's default inputs: {exIn.samplesPerDay} specimens a day, {exIn.manualMinPerSample} minutes each by hand, {exIn.autoSecPerSample} seconds each with automation, {money(exIn.technicianCost)} a year per technician.</p>
+      </div>
+      <div class="lm-formulas lm-mt-48">
+        <div class="lm-formula">
+          <span class="lm-formula__n">01</span>
+          <div>
+            <p class="lm-formula__t">Manual hours per day</p>
+            <div class="lm-formula__eq">specimens/day × manual minutes ÷ 60<br /><em>{exIn.samplesPerDay} × {exIn.manualMinPerSample} ÷ 60 = {n2(ex.manualHoursDaily)} h</em></div>
+          </div>
+          <p class="lm-formula__why">Manual minutes are hands-on time, not machine time: measuring, typing in dimensions, loading, attaching the extensometer, unloading and recording. Customer time studies put this at 4–5 minutes a specimen.</p>
+        </div>
+        <div class="lm-formula">
+          <span class="lm-formula__n">02</span>
+          <div>
+            <p class="lm-formula__t">Yearly cost of manual testing</p>
+            <div class="lm-formula__eq">manual hours ÷ 8 × technician cost<br /><em>{n2(ex.manualHoursDaily)} ÷ 8 × {money(exIn.technicianCost)} = {money(ex.manualCostAnnual)}</em></div>
+          </div>
+          <p class="lm-formula__why">Eight hours of testing a day is one full-time technician. Technician cost includes overhead (benefits, payroll taxes, space), which is why the default is higher than a salary.</p>
+        </div>
+        <div class="lm-formula">
+          <span class="lm-formula__n">03</span>
+          <div>
+            <p class="lm-formula__t">Operator hours per day with automation</p>
+            <div class="lm-formula__eq">specimens/day × operator seconds ÷ 3,600<br /><em>{exIn.samplesPerDay} × {exIn.autoSecPerSample} ÷ 3,600 = {n2(ex.autoHoursDaily)} h</em></div>
+          </div>
+          <p class="lm-formula__why">With an automated system the technician places specimens in the tray and reviews results. Measuring, gripping, testing and recording run without them, so only those seconds count.</p>
+        </div>
+        <div class="lm-formula">
+          <span class="lm-formula__n">04</span>
+          <div>
+            <p class="lm-formula__t">Savings per year</p>
+            <div class="lm-formula__eq">yearly manual cost − (operator hours ÷ 8 × technician cost)<br /><em>{money(ex.manualCostAnnual)} − {money(ex.autoCostAnnual)} = {money(ex.savingsAnnual)}</em></div>
+          </div>
+          <p class="lm-formula__why">The labour cost of the hands-on time that remains is subtracted, so the saving is the difference between the two ways of working, not the whole manual cost.</p>
+        </div>
+        <div class="lm-formula">
+          <span class="lm-formula__n">05</span>
+          <div>
+            <p class="lm-formula__t">Payback in months</p>
+            <div class="lm-formula__eq">investment ÷ savings per year × 12<br /><em>Buying new: (automated − manual frame price) ÷ savings × 12</em></div>
+          </div>
+          <p class="lm-formula__why">If you need a new frame either way, the manual frame's price is money you would spend anyway, so only the difference has to be earned back by the time saved.</p>
+        </div>
+      </div>
+    </PageSection>
+
+    <!-- 06 · Assumptions (dark band) -->
+    <PageSection bg="dark" pad={112}>
+      <div class="lm-grid-2" style="gap:64px;align-items:start;">
+        <div>
+          <div class="lm-kicker lm-kicker--light">What the model leaves out</div>
+          <h2 class="lm-h2 lm-h2--light">Conservative on purpose.</h2>
+          <p class="lm-lead lm-lead--light">The estimate counts only technician time. That keeps it simple to check, and it means a few real effects are not in the number.</p>
+        </div>
+        <ul class="roi-assume">
+          <li><b>Not counted: extra capacity.</b> Unattended runs can test outside working hours. If that capacity has value to you, your return is higher.</li>
+          <li><b>Not counted: fewer retests.</b> Automated measuring, gripping and data capture remove operator variation. Fewer disputed results and retests are not priced in.</li>
+          <li><b>Not counted: running costs.</b> Maintenance, service, consumables and financing are left out. Add them to the investment if you want them in the payback.</li>
+          <li><b>Labour is fungible in the model.</b> Freed hours are valued at the full technician cost. That holds when the time goes to other work, not when it simply disappears.</li>
+        </ul>
+      </div>
+    </PageSection>
+
+    <FAQ items={FAQS} />
+    <Related items={RELATED} />
+    <Footer />
+  </main>
+</Base>
+
+<style>
+  .roi-hero-card { background: #0b0b0c; border-radius: var(--radius-card); padding: 34px; box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
+  .roi-hero-card__k { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 26px; }
+  .roi-hero-card__row { display: flex; justify-content: space-between; font-size: 14px; color: rgba(255,255,255,0.65); margin-top: 16px; }
+  .roi-hero-card__row b { color: #fff; font-variant-numeric: tabular-nums; }
+  .roi-hero-card__bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); margin-top: 10px; overflow: hidden; }
+  .roi-hero-card__bar i { display: block; height: 100%; border-radius: 999px; background: rgba(255,255,255,0.35); }
+  .roi-hero-card__bar i.is-auto { background: #fff; min-width: 6px; }
+  .roi-hero-card__big { margin-top: 34px; font-size: 64px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: #fff; }
+  .roi-hero-card__big small { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255,255,255,0.6); }
+  .roi-hero-card__foot { margin-top: 18px; font-size: 12px; color: rgba(255,255,255,0.4); }
+  .roi-clip__t { margin: 18px 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--lc-ink); }
+  .roi-clip__d { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+  .roi-assume { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .roi-assume li { padding: 20px 0; border-bottom: 1px solid var(--lc-line-inverse); font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.6); }
+  .roi-assume li:first-child { padding-top: 0; }
+  .roi-assume b { color: #fff; font-weight: 600; display: block; margin-bottom: 4px; }
+  @media (max-width: 760px) { .roi-hero-card { padding: 26px 22px; } .roi-hero-card__big { font-size: 48px; } }
+</style>
