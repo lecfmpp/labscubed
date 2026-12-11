@@ -76,7 +76,7 @@ const FAQS: [string, string][] = [
 ];
 
 const RELATED = [
-  { eyebrow: 'Free tool', title: 'Automation ROI calculator', desc: 'See how many technician hours automation gives back every day, and the payback in months.', href: '/roi-calculator', img: '/assets/img/resources/step-results-dashboard.webp' },
+  { eyebrow: 'Free tool', title: 'Automation ROI calculator', desc: 'See how many technician hours automation gives back every day, and the payback in months.', href: '/roi-calculator', img: '/assets/img/resources/thumb-roi-calculator.webp' },
   { eyebrow: 'Standard guide', title: 'ASTM D638 / ISO 527-2 explained', desc: 'What the standard measures, specimen types, equipment and extensometers.', href: '/resources/astm-d638-iso-527-2-plastic-tensile-testing', img: '/assets/img/resources/feature-video-extensometer.webp' },
   { eyebrow: 'Product', title: 'CubeTen automated plastic tensile testing', desc: 'Routine batch testing of rigid plastics to ASTM D638 and ISO 527, unattended.', href: '/plastic-testing', img: '/assets/img/resources/cubeten-machine.webp' },
 ];
@@ -106,7 +106,7 @@ const pts = Array.from({ length: 101 }, (_, i) => (i / 100) * 0.5);
 const path = pts.map((e, i) => `${i ? 'L' : 'M'}${sx(e).toFixed(1)},${sy(curve(e)).toFixed(1)}`).join(' ');
 const e1 = 0.05, e2 = 0.25;
 ---
-<Base title={title} description={description} canonical={canonical} ogType="article" jsonLd={jsonLd} preloadHero={false}>
+<Base title={title} description={description} canonical={canonical} ogType="article" ogImage="https://labscubed.com/assets/img/resources/thumb-plastics-tensile-guide.webp" jsonLd={jsonLd} preloadHero={false}>
   <Nav client:load />
   <main class="lc-page">
     <!-- 01 · Hero -->

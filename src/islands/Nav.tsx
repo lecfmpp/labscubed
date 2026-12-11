@@ -1,6 +1,6 @@
 /* Nav island (client:load) — desktop bar + mobile hamburger drawer.
    Links replicate the old Webflow header, including the Resources dropdown;
-   all are root-relative (www 301s to the apex, so absolute www URLs cost a hop). No ROI Calculator (matches live). */
+   all are root-relative (www 301s to the apex, so absolute www URLs cost a hop). The Resources dropdown lists the ROI calculator and the plastics guide (lead magnets, Dec 2026). */
 import React from 'react';
 import { useIsMobile, Button } from '../lib/ui';
 
@@ -21,6 +21,8 @@ const mainLinks: [string, string][] = [
 const resourceLinks: [string, string][] = [
   ['ASTM D638', '/resources/astm-d638-iso-527-2-plastic-tensile-testing'],
   ['ASTM D412', '/resources/astm-d412-iso-37-rubber-tensile-testing'],
+  ['ROI calculator', '/roi-calculator'],
+  ['Plastics tensile guide', '/resources/plastics-tensile-testing-guide'],
   ['All resources', '/resources'],
 ];
 // The header CTA sends visitors to the Resources hub (it was Get a Quote from

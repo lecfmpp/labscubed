@@ -36,7 +36,7 @@ const FAQS: [string, string][] = [
 ];
 
 const RELATED = [
-  { eyebrow: 'Free guide + assessment', title: 'Tensile testing of plastics: the 10 errors that move your results', desc: 'Score your D638 / ISO 527 process in two minutes and get the 9-page guide.', href: '/resources/plastics-tensile-testing-guide', img: '/assets/img/resources/feature-thickness.webp' },
+  { eyebrow: 'Free guide + assessment', title: 'Tensile testing of plastics: the 10 errors that move your results', desc: 'Score your D638 / ISO 527 process in two minutes and get the 9-page guide.', href: '/resources/plastics-tensile-testing-guide', img: '/assets/img/resources/thumb-plastics-tensile-guide.webp' },
   { eyebrow: 'White paper', title: 'Beyond the bottleneck: the data-backed case for automation', desc: 'Cost reduction and error elimination, quantified.', href: '/white-paper-automation-vs-manual-testing', img: '/assets/img/resources/step-results-dashboard.webp' },
   { eyebrow: 'Product', title: 'CubeTen automated plastic tensile testing', desc: 'Load a tray of specimens once; the system measures, grips and pulls each one unattended.', href: '/plastic-testing', img: '/assets/img/resources/cubeten-machine.webp' },
 ];
@@ -55,7 +55,7 @@ const n1 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 1, 
 const n2 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 ---
-<Base title={title} description={description} canonical={canonical} jsonLd={jsonLd} preloadHero={false}>
+<Base title={title} description={description} canonical={canonical} ogImage="https://labscubed.com/assets/img/resources/thumb-roi-calculator.webp" jsonLd={jsonLd} preloadHero={false}>
   <Nav client:load />
   <main class="lc-page">
     <!-- 01 · Hero -->
