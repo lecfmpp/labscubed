@@ -106,7 +106,7 @@ const pts = Array.from({ length: 101 }, (_, i) => (i / 100) * 0.5);
 const path = pts.map((e, i) => `${i ? 'L' : 'M'}${sx(e).toFixed(1)},${sy(curve(e)).toFixed(1)}`).join(' ');
 const e1 = 0.05, e2 = 0.25;
 ---
-<Base title={title} description={description} canonical={canonical} ogType="article" ogImage="https://labscubed.com/assets/img/resources/thumb-plastics-tensile-guide.webp" jsonLd={jsonLd} preloadHero={false}>
+<Base title={title} description={description} canonical={canonical} ogType="article" ogImage="https://labscubed.com/assets/img/resources/thumb-plastics-tensile-guide.webp" jsonLd={jsonLd} preloadHero={false} noindex>
   <Nav client:load />
   <main class="lc-page">
     <!-- 01 · Hero -->

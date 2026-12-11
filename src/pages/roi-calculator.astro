@@ -55,7 +55,7 @@ const n1 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 1, 
 const n2 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 ---
-<Base title={title} description={description} canonical={canonical} ogImage="https://labscubed.com/assets/img/resources/thumb-roi-calculator.webp" jsonLd={jsonLd} preloadHero={false}>
+<Base title={title} description={description} canonical={canonical} ogImage="https://labscubed.com/assets/img/resources/thumb-roi-calculator.webp" jsonLd={jsonLd} preloadHero={false} noindex>
   <Nav client:load />
   <main class="lc-page">
     <!-- 01 · Hero -->

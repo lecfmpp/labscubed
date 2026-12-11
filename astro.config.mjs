@@ -25,8 +25,12 @@ export default defineConfig({
       // conversion page) are noindex duplicates of the canonical webinar page;
       // Ahrefs flagged them as "Noindex page in sitemap" (2026-11-24 crawl).
       // scripts/check-sitemap-noindex.mjs fails the build if this ever drifts.
+      // The two lead-magnet pages (/roi-calculator, /resources/plastics-tensile-testing-guide)
+      // are live but noindex until Leandro has approved and tested them (Dec 2026).
+      // To index them: drop `noindex` on both pages and this exclusion.
       filter: (page) => {
         const path = new URL(page).pathname;
+        if (/^\/(roi-calculator|resources\/plastics-tensile-testing-guide)\/?$/.test(path)) return false;
         return !/\/(session|booth|pre-assessment|pre-assessment-v2)(\/thank-you)?\/?$/.test(path) && !/^\/webinar\/(gis-|plastics-testing-dec-2026)/.test(path) && !/^\/webinar\/[^/]+\/linkedin(\/|$)/.test(path) && !/^\/survey\//.test(path);
       },
       /* Blog/post entries are rewritten without a trailing slash so each entry
