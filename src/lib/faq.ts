@@ -58,3 +58,35 @@ export const RUBBER_FAQ_DATA: [string, string][] = [
   ["Does the horizontal design affect accuracy compared to vertical UTMs?", "No. LabsCubed has 10 years of comparative test data showing that our horizontal orientation delivers results identical to traditional vertical machines. The design is what enables high-speed robotic loading, and each system is precision-calibrated so gravity and friction have no impact on load readings."],
   ["What does installation and support look like?", "Installing the CubeOne is simple: its compact frame sits on a bench and plugs into a standard 110 V outlet. A LabsCubed specialist performs on-site installation, calibration to ASTM standards and team training, followed by prompt remote support and annual on-site calibration services."],
 ];
+
+/* Solutions FAQ for /solutions — verbatim from Mo'min's "Solutions" content
+   doc (LabsCubed - Content board, Dec 2026). Feeds the visible accordion and
+   the page's FAQPage JSON-LD. */
+export const SOLUTIONS_FAQ_DATA: [string, string][] = [
+  ["What materials can LabsCubed systems test?", "LabsCubed offers automated testing solutions for rubber and plastics. CubeOne is designed for rubber tensile and tear testing, CubeTen for plastic tensile testing, and CubeFlex for tensile and flexural testing of rigid and semi-rigid plastics."],
+  ["Can LabsCubed systems accommodate our existing specimen types?", "Our systems accommodate a range of specimen geometries according to their supported testing methods and hardware configurations. Our engineering team can evaluate your existing specimens and explore customized hardware configurations where required."],
+  ["How much time can I save by automating materials testing?", "Time savings depend on the system and testing application. LabsCubed systems can deliver up to 85% time savings with CubeOne, up to 95% with CubeTen, and up to 85% with CubeFlex."],
+  ["Do LabsCubed machines require constant operator supervision?", "No. Once specimens are prepared, loaded, and the testing procedure is selected, the machine independently manages the testing workflow. Technicians can focus on other laboratory activities while testing is underway."],
+  ["Can LabsCubed systems integrate with our existing laboratory software?", "Yes. LabsCubed systems can integrate with platforms such as Alpha Workbench, Uncountable, and SAP. Integration with other LIMS and laboratory information management systems can also be discussed."],
+  ["Can the machines operate without an internet connection?", "Yes. The machines can perform testing offline. An internet connection is required for cloud-based access through LabsCubed Portal."],
+  ["How long does installation and training take?", "Installation, software setup, and on-site operator training are completed within one day. Training is included as part of the implementation process."],
+  ["How often do the machines require calibration and maintenance?", "LabsCubed provides annual calibration and maintenance services according to the applicable requirements followed by your laboratory. A report is provided following calibration."],
+  ["What technical support is available after installation?", "Our engineers are available for remote assistance and on-site service worldwide through LabsCubed and its regional partners."],
+  ["What is the typical return on investment for a LabsCubed system?", "The typical return on investment is 12–24 months, depending on your laboratory's testing volume, workflow, and operational requirements."],
+  ["How do I know which LabsCubed system is right for my laboratory?", "We recommend starting with a lab assessment. Our team will review your materials, specimen types, testing standards, testing volume, and existing workflow to identify the most suitable solution and configuration."],
+];
+
+/* Automated Materials Testing FAQ for /solutions/automated-materials-testing —
+   verbatim from Mo'min's "Automated Materials Testing" content doc (Dec 2026). */
+export const AUTOMATED_TESTING_FAQ_DATA: [string, string][] = [
+  ["What is automated materials testing?", "Automated materials testing uses integrated hardware and software to perform material testing procedures with minimal manual intervention. LabsCubed systems automate the entire testing workflow following specimen preparation and loading."],
+  ["What types of materials can LabsCubed automated testing systems handle?", "LabsCubed offers automated materials testing systems for rubber, elastomers, and plastics, including rigid and semi-rigid plastics. Testing capabilities include tensile, tear, and flexural testing, depending on the system."],
+  ["Which testing standards do LabsCubed systems support?", "LabsCubed systems support a range of international testing standards, including ASTM D412, ASTM D624, ASTM D638, ASTM D790, ASTM D7264, ISO 37, ISO 527, ISO 178, ISO 14125 and ISO 34-1, as well as applicable DIN and JIS testing methods. Supported standards vary by system."],
+  ["How does automated materials testing improve result consistency?", "By standardizing testing procedures and reducing operator-dependent variation, automation helps laboratories achieve more consistent and reliable results. LabsCubed systems can deliver up to 40% more consistent testing results."],
+  ["Can automated materials testing systems be integrated into an existing laboratory?", "Yes. LabsCubed systems are designed to fit into existing laboratory environments without requiring major changes to established testing workflows. Their compact benchtop design, standard power connection, and flexible software integrations simplify implementation."],
+  ["Can LabsCubed systems be customized for specific testing requirements?", "Yes. Testing procedures, specimen compatibility, software integrations, and data exports can be customized according to your laboratory's materials, testing methods, and operational requirements."],
+  ["Do technicians need to supervise the machine throughout testing?", "No. Once the specimens are prepared and loaded, the testing procedure is configured, and the machine is started, the system independently manages the remaining testing stages. Technicians can attend to other laboratory tasks while the loaded batch is being tested."],
+  ["Can automated testing systems connect to existing laboratory software?", "Yes. LabsCubed systems support integration with platforms such as Alpha Workbench, Uncountable, SAP, and other laboratory information management systems (LIMS). Integrations and data export formats are configured according to each customer's requirements."],
+  ["Can LabsCubed machines operate without an internet connection?", "Yes. Testing can be performed offline. An internet connection is required for cloud-based data access and services that depend on online connectivity."],
+  ["Can I test my own specimens before investing in automated materials testing equipment?", "Yes. As part of our lab assessment, you can send us your specimens for testing using our automated systems. We will share the results and discuss how automation can address your specific testing requirements."],
+];
