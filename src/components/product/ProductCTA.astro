@@ -4,8 +4,8 @@
 // handed to the Get a Quote wizard (sessionStorage, never the URL) and the
 // visitor lands there with the field already filled, so the lead goes through
 // the one quote pipeline that already exists.
-interface Props { heading: string; sub?: string; quoteHref?: string; }
-const { heading, sub, quoteHref = '/get-a-quote' } = Astro.props;
+interface Props { heading: string; sub?: string; quoteHref?: string; buttonLabel?: string; }
+const { heading, sub, quoteHref = '/get-a-quote', buttonLabel = 'Get a Quote' } = Astro.props;
 ---
 <section class="pp-cta">
   <div class="pp-cta__in">
@@ -14,7 +14,7 @@ const { heading, sub, quoteHref = '/get-a-quote' } = Astro.props;
     <form class="pp-cta__form" data-quote-href={quoteHref} novalidate>
       <input class="pp-cta__input" type="email" name="email" autocomplete="email" placeholder="Enter your work email" aria-label="Work email" />
       <button type="submit" class="pp-cta__btn">
-        <span class="pp-cta__label">Get a Quote</span>
+        <span class="pp-cta__label">{buttonLabel}</span>
         <span class="pp-cta__circle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M17 7H9M17 7v8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
       </button>
     </form>

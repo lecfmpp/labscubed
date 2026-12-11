@@ -1,0 +1,541 @@
+---
+/* Materials Testing Solutions (/solutions) — the hub page from the updated
+   sitemap (Mo'min, "LabsCubed Sitemap - updated", Commercial investigation →
+   Solutions). Copy is Mo'min's "Solutions" content doc, kept verbatim apart
+   from headline casing (design system: sentence case, hard period).
+
+   Built on the product-page framework (src/components/product/*) so it reads
+   as part of the same site as /plastic-testing and /rubber-testing:
+   black hero → specimen rail → alternating white / grey sections → FAQ →
+   closing CTA → footer.
+
+   "Book a Lab Assessment" points at /get-a-quote: the site has no public
+   lab-assessment page (the assessment flow only exists as the noindex booth
+   kiosk), and every CTA on the site lands on the quote wizard.
+
+   CubeFlex has no product page, photo or demo video yet, so its card and row
+   use the D790 / ISO 178 flexure bar drawings and link to the assessment, and
+   the "See it in action" section shows the two videos that exist. */
+import Base from '../layouts/Base.astro';
+import Nav from '../islands/Nav.tsx';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+import SpecimenRail from '../components/SpecimenRail.astro';
+import ProductHero from '../components/product/ProductHero.astro';
+import ProductSection from '../components/product/ProductSection.astro';
+import ProductHeading from '../components/product/ProductHeading.astro';
+import ProductCTA from '../components/product/ProductCTA.astro';
+import VideoFacadeStatic from '../components/product/VideoFacadeStatic.astro';
+import FAQ from '../components/FAQ.astro';
+import SpecimenLibrary from '../islands/SpecimenLibrary.tsx';
+import { getSample, Sample } from '../lib/samples';
+import { SOLUTIONS_FAQ_DATA } from '../lib/faq';
+import { SITE_URL } from '../site.mjs';
+
+const canonical = `${SITE_URL}/solutions`;
+const title = 'Materials Testing Solutions for Rubber & Plastics | LabsCubed';
+const description =
+  'Explore LabsCubed materials testing solutions for rubber and plastics, including automated tensile, tear, and flexural testing tailored to your laboratory.';
+
+const MEDIA = '/assets/img/media/';
+const ASSESS = '/get-a-quote';
+
+// One specimen per test family across the three machines, in rail order.
+const RAIL_IDS = ['astm-d412-c', 'astm-d624-c', 'astm-d638-i', 'iso-527-1a', 'astm-d790'];
+// Every geometry the three machines test, for the specimen library.
+const ALL_IDS = [
+  'astm-d412-c', 'astm-d412-d', 'iso-37-2', 'astm-d624-c', 'astm-d624-b',
+  'astm-d638-i', 'astm-d638-ii', 'astm-d638-iv', 'iso-527-1a', 'iso-527-1b',
+  'astm-d790', 'iso-178',
+];
+const flexBar = getSample('astm-d790');
+
+// Overview cards (section 04).
+const machines = [
+  {
+    id: 'cubeone', name: 'CubeOne', tag: 'Automated rubber tensile testing',
+    body: 'Automate tensile and tear testing for rubber and elastomer specimens. CubeOne handles the testing workflow, helping your team reduce repetitive manual tasks and improve testing consistency.',
+    img: { src: MEDIA + 'machine-cubeone.webp', w: 2396, h: 900, alt: 'CubeOne automated rubber tensile testing machine' },
+    href: '/rubber-testing', cta: 'Explore CubeOne',
+  },
+  {
+    id: 'cubeten', name: 'CubeTen', tag: 'Automated plastic tensile testing',
+    body: 'Designed for plastic tensile testing, CubeTen automates specimen handling, measurement, testing, and reporting to help laboratories increase productivity and reduce manual intervention.',
+    img: { src: MEDIA + 'machine-cubeten.webp', w: 1653, h: 900, alt: 'CubeTen automated plastic tensile testing machine' },
+    href: '/plastic-testing', cta: 'Explore CubeTen',
+  },
+  {
+    id: 'cubeflex', name: 'CubeFlex', tag: 'Automated flexural testing',
+    body: 'Designed for rigid and semi-rigid plastics, CubeFlex automates both tensile and flexural testing. It can perform both test types within the same batch, offering greater flexibility for laboratories with varied testing requirements.',
+    img: null,
+    href: '#cubeflex', cta: 'Explore CubeFlex',
+  },
+];
+
+// Machine deep-dive rows (section 05).
+const rows = [
+  {
+    id: 'cubeone', eyebrow: 'CubeOne · Rubber',
+    heading: 'CubeOne: automated rubber tensile and tear testing.',
+    paras: [
+      'Testing rubber specimens manually can be repetitive and time-consuming, particularly when laboratories handle high testing volumes. CubeOne automates the tensile and tear testing workflow for rubber and elastomer specimens, reducing manual intervention while helping laboratories achieve more consistent testing results.',
+      'From specimen handling and positioning to measurement, testing, analysis, and reporting, CubeOne independently manages the testing process once the prepared specimens are loaded into the machine. This allows technicians to focus on other laboratory activities instead of supervising each individual test.',
+    ],
+    standardsLead: 'CubeOne can be configured to support internationally recognized rubber testing standards, including:',
+    standards: ['ASTM D412 – Tensile testing', 'ASTM D624 – Tear testing', 'ISO 37 – Tensile testing', 'ISO 34-1 – Tear testing'],
+    note: 'Supported specimen geometries depend on the machine configuration selected for your laboratory.',
+    stat: '85%', statLabel: 'time savings. CubeOne helps rubber laboratories increase testing capacity, reduce repetitive workloads, and make better use of their technicians’ time.',
+    ask: 'Are you considering automating your rubber tensile testing? Let’s discuss your lab requirements first.',
+    img: { src: MEDIA + 'cubeone-01.webp', w: 3840, h: 2160, alt: 'CubeOne automated rubber tensile tester in a laboratory' },
+  },
+  {
+    id: 'cubeten', eyebrow: 'CubeTen · Plastics',
+    heading: 'CubeTen: automated plastic tensile testing.',
+    paras: [
+      'CubeTen is designed to automate tensile testing for plastic materials, helping laboratories reduce manual workload and improve the efficiency of their testing procedures.',
+      'From specimen handling and positioning to measurement, testing, analysis, and reporting, CubeTen independently manages the testing workflow once prepared specimens are loaded into the machine. This reduces the need for technicians to perform repetitive manual tasks and allows them to focus on other laboratory responsibilities.',
+    ],
+    standardsLead: 'CubeTen supports plastic tensile testing according to the following international standards:',
+    standards: ['ASTM D638', 'ISO 527'],
+    note: '',
+    stat: '95%', statLabel: 'time savings. CubeTen helps plastic testing laboratories increase testing capacity, reduce repetitive work, and make better use of their laboratory resources.',
+    ask: 'Are you considering automating your plastic tensile testing? Let’s discuss your lab requirements first.',
+    img: { src: MEDIA + 'cubeten-01.webp', w: 3840, h: 2160, alt: 'CubeTen automated plastic tensile testing machine' },
+  },
+  {
+    id: 'cubeflex', eyebrow: 'CubeFlex · Plastics',
+    heading: 'CubeFlex: automated tensile and flexural testing for plastics.',
+    paras: [
+      'Laboratories testing rigid and semi-rigid plastics often need to perform different types of mechanical tests. CubeFlex brings tensile and flexural testing together in one automated system, helping laboratories manage both testing applications more efficiently.',
+      'CubeFlex automates specimen handling, positioning, measurement, testing, analysis, and reporting. It can perform both tensile and flexural tests within the same batch, accommodating up to 15 specimens per batch and reducing the need for repetitive manual intervention.',
+    ],
+    standardsLead: 'CubeFlex supports testing according to the following international standards:',
+    standards: ['ASTM D790 – Flexural testing', 'ISO 178 – Flexural testing'],
+    note: '',
+    stat: '85%', statLabel: 'time savings. CubeFlex helps laboratories increase testing capacity, streamline their workflows, and make better use of their technicians’ time.',
+    ask: 'Are you considering automating your plastics flexural testing? Let’s discuss your lab requirements first.',
+    img: null,
+  },
+];
+
+// "Why automate" (section 06): figures only where the content doc gives one.
+const reasons = [
+  { stat: 'Up to 95%', title: 'Save valuable laboratory time', body: 'Reduce the time technicians spend on repetitive testing procedures and manual specimen handling. With LabsCubed, your team can focus on analysing results, developing materials, and other higher-value laboratory activities.' },
+  { stat: 'Up to 40%', title: 'Improve testing consistency', body: 'Automating specimen handling, measurement, and testing helps minimize manual intervention and reduce opportunities for human error and variation. Our internal comparisons of manual and automated testing in customer laboratories have shown up to 40% more consistency in testing results.' },
+  { stat: 'Unattended', title: 'Increase laboratory productivity', body: 'Automate multiple specimens and testing procedures with less technician involvement. This helps laboratories handle higher testing volumes while making more efficient use of their existing resources.' },
+  { stat: '12–24 months', title: 'Achieve a faster return on investment', body: 'By reducing manual workload and improving laboratory efficiency, automated testing can deliver measurable operational value. LabsCubed customers typically achieve a return on investment within 12–24 months, depending on their testing volume and laboratory requirements.' },
+];
+
+const support = [
+  { title: 'Installation and training in one day', body: 'Installation, software setup, and on-site operator training are completed within one day. Our team guides your technicians through the machine’s operation and testing procedures, helping them become familiar with the system and integrate it into their existing laboratory workflow.' },
+  { title: 'Calibration and maintenance', body: 'LabsCubed provides annual calibration and maintenance services according to the applicable requirements followed by your laboratory. Following calibration, you receive a report documenting the service.' },
+  { title: 'Technical support worldwide', body: 'Our engineers are available for remote assistance and on-site service worldwide through LabsCubed and its regional partners, helping your team maintain reliable machine operation and address technical requirements.' },
+];
+
+const videos = [
+  { id: 'nolj-RJQMeg', title: 'Rubber tensile testing with CubeOne', yt: 'Revolutionary Automated Tensile Testing for Elastomers / Rubber', body: 'Watch CubeOne automate rubber tensile and tear testing, from specimen handling to test execution.' },
+  { id: 'EA0jUa83Qjs', title: 'Plastic tensile testing with CubeTen', yt: 'Automate Plastic Tensile Testing (40-Second Tutorial)', body: 'Watch CubeTen automate plastic tensile testing, from specimen handling to test execution.' },
+];
+
+const integrations = [
+  { src: MEDIA + 'integ-alpha.webp', alt: 'Alpha Technologies Workbench' },
+  { src: MEDIA + 'integ-uncountable.webp', alt: 'Uncountable' },
+  { src: MEDIA + 'integ-sap.webp', alt: 'SAP' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: canonical,
+    isPartOf: { '@type': 'WebSite', name: 'LabsCubed', url: `${SITE_URL}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'LabsCubed automated materials testing solutions',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'CubeOne — automated rubber tensile and tear testing', url: `${SITE_URL}/rubber-testing` },
+      { '@type': 'ListItem', position: 2, name: 'CubeTen — automated plastic tensile testing', url: `${SITE_URL}/plastic-testing` },
+      { '@type': 'ListItem', position: 3, name: 'CubeFlex — automated tensile and flexural testing for plastics', url: `${canonical}#cubeflex` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: SOLUTIONS_FAQ_DATA.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="website"
+  ogImage={`${SITE_URL}/assets/img/media/hero-cubeten.webp`}
+  jsonLd={jsonLd}
+  preloadHero={false}
+  preloadImage="/assets/img/media/hero-cubeten-crop.webp"
+>
+  <Nav client:load />
+  <main class="lc-page">
+    <!-- 01 — Hero -->
+    <ProductHero
+      eyebrow="Materials testing solutions"
+      heading="Materials testing solutions for rubber and plastics."
+      sub="Running a materials testing laboratory involves more than just testing materials. LabsCubed develops automated materials testing solutions that take care of the entire testing workflow, so your rubber or plastics lab spends less time on manual steps and more on what matters most."
+      img={{ src: MEDIA + 'hero-cubeten-crop.webp', alt: 'LabsCubed CubeTen automated materials testing machine', width: 1500, height: 795 }}
+      primary={{ label: 'Book a Lab Assessment', href: ASSESS }}
+      secondary={{ label: 'Explore our solutions', href: '#solutions' }}
+    />
+
+    <!-- 01b — Specimen rail: one specimen per test family across the three machines -->
+    <section class="sol-rail" aria-label="Specimens our machines test">
+      <div class="sol-rail__label">Specimens our machines test</div>
+      <SpecimenRail ids={RAIL_IDS} />
+    </section>
+
+    <!-- 02 — The challenge -->
+    <ProductSection bg="#fff">
+      <div class="sol-split">
+        <ProductHeading
+          eyebrow="The challenge"
+          heading="We know the challenges of manual materials testing."
+          sub="Think about how many steps go into testing a single specimen. Now consider repeating that process across dozens or even hundreds of specimens."
+        />
+        <div class="sol-prose">
+          <p>Your team has specimens to prepare, measurements to take, tests to perform, and results to analyse. When every step requires manual attention, valuable time can quickly be consumed by repetitive work.</p>
+          <p>From specimen measurement and positioning to testing, analysis, and reporting, each step demands time and attention. As testing volumes increase, so does the workload on your technicians. Repetitive handling can also introduce opportunities for human error and variation between results.</p>
+          <p>We believe laboratory technicians should spend less time managing repetitive testing procedures and more time doing what they do best: understanding materials, analysing results, and supporting better decisions.</p>
+        </div>
+      </div>
+    </ProductSection>
+
+    <!-- 03 — Automate the whole workflow -->
+    <ProductSection bg="var(--lc-gray-100)">
+      <div class="sol-row">
+        <div class="sol-row__media">
+          <video data-src={MEDIA + 'step1-load-samples.mp4'} poster={MEDIA + 'step1-load-samples-poster.webp'} width="312" height="176" loop muted playsinline preload="none" aria-label="A LabsCubed machine loading and testing specimens"></video>
+        </div>
+        <div>
+          <ProductHeading
+            eyebrow="The workflow"
+            heading="Automate the entire materials testing workflow."
+            sub="What if your laboratory could complete the entire testing process without requiring a technician to manage every step?"
+          />
+          <div class="sol-prose sol-prose--tight">
+            <p>LabsCubed automates the materials testing workflow, from specimen handling and positioning to measurement, testing, analysis, and reporting. Once specimens are prepared and loaded into the machine, the system takes over the testing process, handling each specimen independently and reducing the need for manual intervention.</p>
+            <p>This allows your laboratory team to move beyond repetitive testing tasks and focus on analysing results, improving materials, and making informed decisions. Whether you're testing rubber or plastics, LabsCubed helps you make better use of your laboratory's time while improving consistency across testing procedures.</p>
+          </div>
+          <div class="sol-ctas"><Button variant="dark" href="#solutions">Explore our solutions</Button></div>
+        </div>
+      </div>
+    </ProductSection>
+
+    <!-- 04 — The three solutions -->
+    <ProductSection bg="#fff" id="solutions">
+      <ProductHeading
+        eyebrow="Our solutions"
+        heading="Materials testing solutions for rubber and plastics."
+        sub="Every laboratory has different testing requirements. That's why LabsCubed offers dedicated automated materials testing solutions for rubber and plastics, with each system designed around specific testing applications."
+      />
+      <div class="sol-cards">
+        {machines.map((m) => (
+          <a class="sol-card" href={m.href}>
+            <div class="sol-card__media">
+              {m.img
+                ? <img src={m.img.src} alt={m.img.alt} width={m.img.w} height={m.img.h} loading="lazy" />
+                : <Sample spec={flexBar} variant="fill" style={{ width: '78%', maxHeight: 90 }} aria-label="ASTM D790 flexure bar" />}
+            </div>
+            <div class="sol-card__tag">{m.tag}</div>
+            <h3 class="sol-card__h3">{m.name}</h3>
+            <p class="sol-card__body">{m.body}</p>
+            <span class="sol-card__link">{m.cta} <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+      <p class="sol-note">Whether you need to automate rubber tensile and tear testing, plastic tensile testing, or tensile and flexural testing of rigid and semi-rigid plastics, there's a LabsCubed solution designed to fit your workflow.</p>
+    </ProductSection>
+
+    <!-- 05 — One row per machine -->
+    {rows.map((r, i) => (
+      <ProductSection bg={i % 2 === 0 ? 'var(--lc-gray-100)' : '#fff'} id={r.id}>
+        <div class:list={['sol-row', { 'sol-row--flip': i % 2 === 1 }]}>
+          <div class="sol-row__media">
+            {r.img
+              ? <img src={r.img.src} alt={r.img.alt} width={r.img.w} height={r.img.h} loading="lazy" />
+              : (
+                <div class="sol-flex">
+                  <div class="sol-flex__item"><Sample spec={getSample('astm-d790')} variant="fill" style={{ width: '100%', maxHeight: 80 }} /><span>ASTM D790 flexure bar</span></div>
+                  <div class="sol-flex__item"><Sample spec={getSample('iso-178')} variant="fill" style={{ width: '100%', maxHeight: 80 }} /><span>ISO 178 flexure bar</span></div>
+                </div>
+              )}
+          </div>
+          <div>
+            <ProductHeading eyebrow={r.eyebrow} heading={r.heading} />
+            <div class="sol-prose sol-prose--tight">
+              {r.paras.map((p) => <p>{p}</p>)}
+              <p>{r.standardsLead}</p>
+            </div>
+            <ul class="sol-std">{r.standards.map((s) => <li>{s}</li>)}</ul>
+            {r.note && <p class="sol-small">{r.note}</p>}
+            <div class="sol-stat"><span class="sol-stat__v">{r.stat}</span><span class="sol-stat__l">{r.statLabel}</span></div>
+            <p class="sol-ask">{r.ask}</p>
+            <div class="sol-ctas"><Button variant="dark" href={ASSESS}>Book a Lab Assessment</Button></div>
+          </div>
+        </div>
+      </ProductSection>
+    ))}
+
+    <!-- 06 — Why automate (dark band: the page's stats section) -->
+    <ProductSection bg="#000">
+      <ProductHeading
+        light
+        eyebrow="Why automate"
+        heading="Why automate your materials testing?"
+        sub="Automating materials testing is about more than reducing the time required to complete a test. It's about improving how your laboratory operates, making better use of your team's expertise, and getting more value from your testing resources."
+      />
+      <ol class="sol-why">
+        {reasons.map((r, i) => (
+          <li class="sol-why__item">
+            <div class="sol-why__n">{String(i + 1).padStart(2, '0')}</div>
+            <div class="sol-why__stat">{r.stat}</div>
+            <h3 class="sol-why__h3">{r.title}</h3>
+            <p class="sol-why__body">{r.body}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="sol-why__cta">
+        <p><strong>Ready to see what automation could mean for your laboratory?</strong> Let's evaluate your current testing workflow and explore the right solution for your requirements.</p>
+        <Button variant="primary" href={ASSESS}>Book a Lab Assessment</Button>
+      </div>
+    </ProductSection>
+
+    <!-- 07 — Portal + integrations -->
+    <ProductSection bg="#fff">
+      <div class="sol-row">
+        <div>
+          <ProductHeading
+            eyebrow="Data"
+            heading="Manage your testing data with LabsCubed Portal."
+            sub="Access and manage your testing data through LabsCubed Portal. View test results, analyse stress-strain curves, compare batches, and track testing history in one place. Export your data in Excel, PDF, or CSV formats to support further analysis, documentation, and reporting."
+          />
+          <h3 class="sol-h3">Integrate with your existing laboratory software.</h3>
+          <div class="sol-prose sol-prose--tight">
+            <p>Already using software such as Alpha Workbench, Uncountable, or SAP? LabsCubed systems, including CubeOne, CubeTen, and CubeFlex, can integrate with these platforms as part of the machine setup, with no additional integration cost.</p>
+            <p>We can also discuss integrations with other LIMS and laboratory information management systems to fit your existing workflow.</p>
+          </div>
+          <div class="sol-logos">
+            {integrations.map((l) => <img src={l.src} alt={l.alt} width="211" height="136" loading="lazy" />)}
+          </div>
+        </div>
+        <div class="sol-row__media sol-row__media--shadow">
+          <img src={MEDIA + 'dashboard.webp'} alt="LabsCubed Portal showing test results and stress-strain curves" width="1080" height="541" loading="lazy" />
+        </div>
+      </div>
+    </ProductSection>
+
+    <!-- 08 — Standards and specimen compatibility -->
+    <ProductSection bg="var(--lc-gray-100)" id="specimen-library">
+      <SpecimenLibrary
+        client:visible={{ rootMargin: '400px' }}
+        ids={ALL_IDS}
+        defaultId="astm-d412-c"
+        eyebrow="Standards and specimen compatibility"
+        heading="Every standard specimen our machines test."
+        sub="LabsCubed automated materials testing systems are designed to accommodate a range of standard specimen geometries for rubber and plastics testing. Each machine supports specific specimen types and testing methods, helping laboratories automate their existing procedures while maintaining compatibility with their testing requirements."
+      />
+      <div class="sol-compat">
+        <div class="sol-compat__col">
+          <h3 class="sol-compat__h3">CubeOne: rubber tensile and tear specimens</h3>
+          <p>CubeOne supports rubber specimen geometries according to the selected machine configuration, including:</p>
+          <ul class="sol-std"><li>ASTM D412 – Tensile specimens</li><li>ASTM D624 – Tear specimens</li><li>ISO 37 – Tensile specimens</li><li>ISO 34-1 – Tear testing</li></ul>
+          <p class="sol-small">Current ASTM and ISO configurations require different grips, specimen trays and testing parameters. Automatic switching between these configurations is not currently supported. Customized grips and specimen trays can also be developed to accommodate specific specimen requirements, subject to technical evaluation.</p>
+          <a class="sol-textlink" href="/rubber-testing">Explore rubber testing solutions <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="sol-compat__col">
+          <h3 class="sol-compat__h3">CubeTen: plastic tensile specimens</h3>
+          <p>Supports plastic tensile specimens according to:</p>
+          <ul class="sol-std"><li>ASTM D638</li><li>ISO 527</li></ul>
+          <a class="sol-textlink" href="/plastic-testing">Explore plastic testing solutions <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="sol-compat__col">
+          <h3 class="sol-compat__h3">CubeFlex: plastic flexural specimens</h3>
+          <p>Designed for rigid and semi-rigid plastic specimens used in tensile and flexural testing, including flexural testing according to:</p>
+          <ul class="sol-std"><li>ASTM D790</li><li>ISO 178</li></ul>
+          <p class="sol-small">Additional specimen geometries and specific testing requirements can be discussed as part of a customised configuration.</p>
+        </div>
+      </div>
+      <div class="sol-ctas sol-ctas--center"><Button variant="dark" href={ASSESS}>Book a Lab Assessment</Button></div>
+    </ProductSection>
+
+    <!-- 09 — Installation and support -->
+    <ProductSection bg="#fff">
+      <ProductHeading
+        eyebrow="Support"
+        heading="From installation to ongoing support."
+        sub="Implementing automated materials testing should be straightforward. LabsCubed supports your team throughout the process, from initial laboratory assessment and system configuration to installation, training, and ongoing maintenance."
+      />
+      <div class="sol-support">
+        {support.map((s) => (
+          <div class="sol-support__card">
+            <h3 class="sol-support__h3">{s.title}</h3>
+            <p class="sol-support__body">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </ProductSection>
+
+    <!-- 10 — See it in action -->
+    <ProductSection bg="var(--lc-gray-100)">
+      <ProductHeading
+        eyebrow="Videos"
+        heading="See LabsCubed systems in action."
+        sub="See how LabsCubed automates materials testing in real laboratory applications. Explore our demonstration videos to discover how our systems handle specimens, perform tests, and manage the testing workflow for rubber and plastics."
+      />
+      <div class="sol-videos">
+        {videos.map((v) => (
+          <div>
+            <VideoFacadeStatic id={v.id} title={v.yt} />
+            <h3 class="sol-videos__h3">{v.title}</h3>
+            <p class="sol-videos__body">{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </ProductSection>
+
+    <!-- 11 — FAQ -->
+    <FAQ items={SOLUTIONS_FAQ_DATA} />
+
+    <!-- 12 — Closing CTA: the lab assessment -->
+    <ProductCTA
+      heading="Let's find the right testing solution for your laboratory."
+      sub="Every laboratory has its own materials, testing methods, specimen types, and testing volumes. That's why we start with a lab assessment: our team will evaluate your current testing workflow, discuss your needs, and help you find the right configuration."
+      buttonLabel="Book a Lab Assessment"
+    />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  // Same lazy start as ProductSteps: the clip only gets its src near the viewport.
+  const vids = document.querySelectorAll<HTMLVideoElement>('.sol-row__media video[data-src]');
+  const start = (v: HTMLVideoElement) => {
+    const src = v.dataset.src;
+    if (!src) return;
+    v.src = src;
+    delete v.dataset.src;
+    v.play().catch(() => {});
+  };
+  if (!('IntersectionObserver' in window)) vids.forEach(start);
+  else {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        start(e.target as HTMLVideoElement);
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: '100% 0px' });
+    vids.forEach((v) => io.observe(v));
+  }
+</script>
+
+<style>
+  .sol-rail { background: #000; color: #fff; }
+  .sol-rail__label { max-width: 1312px; margin: 0 auto; padding: 24px 64px 20px; box-sizing: border-box; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .sol-rail :global(.hero-rail-outer) { padding-bottom: 110px; }
+
+  .sol-split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .sol-prose p { margin: 0 0 18px; font-size: 18px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
+  .sol-prose p:last-child { margin-bottom: 0; }
+  .sol-prose--tight { margin-top: 24px; }
+  .sol-prose--tight p { font-size: 16px; }
+
+  .sol-row { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .sol-row--flip .sol-row__media { order: 1; }
+  .sol-row__media { border-radius: 16px; overflow: hidden; background: var(--lc-gray-100); }
+  .sol-row__media--shadow { box-shadow: var(--shadow-edge); background: #fff; }
+  .sol-row__media img, .sol-row__media video { width: 100%; height: auto; display: block; }
+  .sol-row :global(.pp-head__h2) { font-size: 44px; }
+
+  .sol-ctas { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .sol-ctas--center { justify-content: center; margin-top: 56px; }
+
+  .sol-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .sol-card { display: flex; flex-direction: column; padding: 28px; border-radius: 32px; background: #fff; box-shadow: var(--shadow-edge); color: inherit; text-decoration: none; transition: transform 0.22s ease, box-shadow 0.22s ease; }
+  .sol-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-edge), 0 30px 60px rgba(0,0,0,0.08); }
+  .sol-card__media { height: 170px; border-radius: 16px; background: var(--lc-gray-100); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .sol-card__media img { max-width: 88%; max-height: 150px; width: auto; height: auto; object-fit: contain; }
+  .sol-card__tag { margin-top: 24px; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .sol-card__h3 { margin: 10px 0 0; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; color: var(--lc-ink); }
+  .sol-card__body { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); flex: 1; }
+  .sol-card__link { margin-top: 22px; font-weight: 600; font-size: 14px; color: var(--lc-ink); }
+  .sol-note { margin: 36px 0 0; max-width: 760px; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
+
+  .sol-std { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sol-std li { padding: 7px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1); font-size: 13px; font-weight: 500; color: var(--lc-ink); }
+  .sol-small { margin: 14px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+  .sol-stat { margin-top: 28px; display: flex; align-items: baseline; gap: 18px; padding: 22px 0; border-top: 1px solid rgba(0,0,0,0.1); border-bottom: 1px solid rgba(0,0,0,0.1); }
+  .sol-stat__v { font-weight: 700; font-size: 56px; letter-spacing: -0.04em; line-height: 1; color: var(--lc-ink); flex: none; }
+  .sol-stat__v::before { content: 'Up to '; display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+  .sol-stat__l { font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+  .sol-ask { margin: 22px 0 0; font-size: 16px; font-weight: 500; color: var(--lc-ink); }
+
+  .sol-flex { display: grid; gap: 40px; padding: 72px 64px; max-width: 440px; margin: 0 auto; }
+  .sol-flex__item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .sol-flex__item span { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+
+  .sol-why { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .sol-why__item { padding: 32px 28px; border-radius: 24px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
+  .sol-why__n { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); }
+  .sol-why__stat { margin-top: 18px; font-weight: 700; font-size: 36px; letter-spacing: -0.03em; line-height: 1.05; color: #fff; }
+  .sol-why__h3 { margin: 14px 0 0; font-weight: 500; font-size: 20px; color: #fff; }
+  .sol-why__body { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.6); }
+  .sol-why__cta { margin-top: 56px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .sol-why__cta p { margin: 0; max-width: 640px; font-size: 18px; line-height: 1.55; font-weight: 300; color: rgba(255,255,255,0.7); }
+  .sol-why__cta strong { color: #fff; font-weight: 600; }
+
+  .sol-h3 { margin: 40px 0 0; font-weight: 700; font-size: 26px; letter-spacing: -0.01em; color: var(--lc-ink); }
+  .sol-logos { margin-top: 24px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .sol-logos img { width: 120px; height: auto; border-radius: 12px; box-shadow: var(--shadow-edge); }
+
+  .sol-compat { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .sol-compat__col { padding: 32px; border-radius: 24px; background: #fff; box-shadow: var(--shadow-edge); }
+  .sol-compat__col p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+  .sol-compat__col .sol-std li { background: var(--lc-gray-100); box-shadow: none; }
+  .sol-compat__h3 { margin: 0; font-weight: 500; font-size: 20px; color: var(--lc-ink); }
+  .sol-textlink { display: inline-block; margin-top: 18px; font-weight: 600; font-size: 14px; color: var(--lc-ink); text-decoration: none; }
+  .sol-textlink:hover { text-decoration: underline; }
+
+  .sol-support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .sol-support__card { padding: 32px; border-radius: 24px; background: var(--lc-gray-100); }
+  .sol-support__h3 { margin: 0; font-weight: 500; font-size: 22px; letter-spacing: -0.01em; color: var(--lc-ink); }
+  .sol-support__body { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+
+  .sol-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+  .sol-videos :global(.lc-vf) { border-radius: 16px; overflow: hidden; }
+  .sol-videos__h3 { margin: 22px 0 0; font-weight: 500; font-size: 22px; color: var(--lc-ink); }
+  .sol-videos__body { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+
+  @media (max-width: 960px) {
+    .sol-why { grid-template-columns: 1fr 1fr; }
+    .sol-cards, .sol-compat, .sol-support { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .sol-rail__label { padding: 16px 20px 16px; }
+    .sol-rail :global(.hero-rail-outer) { padding-bottom: 64px; }
+    .sol-split, .sol-row, .sol-videos { grid-template-columns: 1fr; gap: 28px; }
+    .sol-row--flip .sol-row__media { order: 0; }
+    .sol-row :global(.pp-head__h2) { font-size: 30px; }
+    .sol-prose p { font-size: 16px; }
+    .sol-why { grid-template-columns: 1fr; }
+    .sol-stat__v { font-size: 44px; }
+    .sol-flex { padding: 36px 24px; }
+  }
+</style>
