@@ -8,7 +8,8 @@
     "build": "astro build && node scripts/build-agent-files.mjs && node scripts/check-sitemap-noindex.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:roi": "node scripts/test-roi.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",

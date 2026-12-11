@@ -1,0 +1,340 @@
+---
+// /resources/plastics-tensile-testing-guide — gated technical guide (lead
+// magnet) "Tensile testing of plastics to ASTM D638 and ISO 527", with the
+// Lab Health Check assessment as the interactive hook and a free
+// cross-section error simulator. The guide text is the reviewed draft in
+// lecfmpp/labscubedportal PR #54 (docs/lead-magnets/plastics-tensile-guide.md);
+// every figure on this page is taken from it, and the same publishing gate
+// applies: its 24 VERIFY rows must be cleared against the licensed standards
+// before this page goes live.
+//
+// Section order follows the design system's resource-guide recipe, with the
+// tools inserted where the guide's argument needs them: hero → why results
+// disagree → specimen comparison (Sample, true scale) → modulus window chart →
+// Lab Health Check → cross-section simulator → automation (real footage) →
+// what's inside + guide form → FAQ → related → footer CTA band.
+import Base from '../../layouts/Base.astro';
+import Nav from '../../islands/Nav.tsx';
+import Footer from '../../components/Footer.astro';
+import Button from '../../components/Button.astro';
+import PageSection from '../../components/resource/PageSection.astro';
+import FAQ from '../../components/resource/FAQ.astro';
+import Related from '../../components/resource/Related.astro';
+import RealClip from '../../components/leadmagnet/RealClip.astro';
+import LabHealthCheck from '../../islands/LabHealthCheck.tsx';
+import CrossSectionSim from '../../islands/CrossSectionSim.tsx';
+import GuideGate from '../../islands/GuideGate.tsx';
+import { Sample, getSample } from '../../lib/samples';
+import '../../styles/blog-assets.css';
+import '../../styles/leadmagnet.css';
+
+const canonical = 'https://labscubed.com/resources/plastics-tensile-testing-guide';
+const title = 'Plastics Tensile Testing Guide (ASTM D638 / ISO 527) + Lab Health Check | LabsCubed';
+const description =
+  'Score your plastics tensile testing process against the 10 errors that make labs disagree, then get the 9-page guide to ASTM D638 and ISO 527: specimen preparation, test speeds, modulus and where automation helps.';
+
+const d638 = getSample('astm-d638-i');
+const iso = getSample('iso-527-1a');
+const PX = 300 / 170; // same px/mm for both: true relative scale (longest = 170 mm → 300 px)
+
+const DIFFS: [string, string, string][] = [
+  ['Preferred specimen', 'Type I · 165 mm overall, 13 mm narrow width, 3.2 mm thick', 'A1 (formerly 1A) · 170 mm overall, 10 mm narrow width, 4 mm thick'],
+  ['Gauge length', '50 mm recommended', '75 mm preferred; 50 mm acceptable for QC'],
+  ['Modulus test speed', 'From the speed table for the specimen and material', '1 mm/min for A1 and A2'],
+  ['Modulus calculation', 'Slope of the initial linear portion, with toe compensation', 'Chord between 0.05 % and 0.25 % strain, or regression over that range'],
+  ['Conditioning', 'ASTM D618 Procedure A: 23 °C, 50 % RH, at least 40 h (≤ 7 mm thick)', 'ISO 291, usually 23 °C / 50 % RH'],
+  ['Minimum specimens', 'Five per sample; ten for anisotropic materials', 'Five per test direction and property'],
+  ['Extensometer accuracy for modulus', 'ASTM E83 Class B-2', '±1 µm for gauge lengths of 50 mm or less: the stricter of the two'],
+];
+
+const INSIDE = [
+  ['01', 'Why tensile data drives material decisions', 'Where lab-to-lab disagreements really come from.'],
+  ['02', 'ASTM D638 and ISO 527 side by side', 'The full twelve-row comparison table.'],
+  ['03', 'Specimen preparation and conditioning', 'Choosing the type, moulding, measuring, conditioning.'],
+  ['04', 'Test speeds and modulus measurement', 'Chord modulus, extensometer accuracy, preload, data rate.'],
+  ['05', 'The ten most common errors', 'Each with how to avoid it.'],
+  ['06', 'Where automation helps, and where it does not', 'Step by step, honestly.'],
+  ['07', 'Checklist: before you press start', 'Method, specimens, equipment, report. Print it.'],
+  ['08', 'References', 'Every figure traced to its source.'],
+];
+
+const AUTO_ROWS: [string, string, string][] = [
+  ['Specimen handling', 'Time out of conditioning varies by operator', 'Specimens taken in a fixed order, on a fixed schedule'],
+  ['Gripping', 'Alignment and grip timing depend on the operator', 'Placed the same way every time; alignment set by the fixture'],
+  ['Measurement', 'Dimensions read and typed by hand', 'Recorded against the specimen ID, no transcription'],
+  ['Extensometer', 'Attachment position and timing vary', 'Same sequence on every specimen'],
+  ['Data capture', 'Results copied into spreadsheets or LIMS', 'Data, method and ID saved together, with an audit trail'],
+  ['Operating hours', 'Testing stops when the operator leaves', 'Queued specimens run unattended'],
+];
+
+const FAQS: [string, string][] = [
+  ['Can I compare a modulus measured to ASTM D638 with one measured to ISO 527?', 'Treat them as two different numbers. The specimen geometry, gauge length, modulus definition, test speed and extensometer accuracy all differ a little, and together the differences are large enough to matter. Keep the two data sets separate and label every result with the standard and edition.'],
+  ['What changed in ISO 527-2:2025?', 'The former specimen types 1A and 1B were replaced by types A1 and A2 as defined in ISO 20753, and the multipurpose test specimen is preferred. The dimensions of A1 match the former 1A.'],
+  ['How is the Lab Health Check scored?', 'Each of the ten questions maps to one of the ten most common errors in the guide. Always scores 2, Sometimes 1 and Not yet 0, weighted by how directly the error changes the reported number. The score is the points you earn out of the maximum, on a 0 to 100 scale. It is a self-assessment, not an audit.'],
+  ['Does automation fix every error in the guide?', 'No. Automation removes operator-to-operator variation from the steps it takes over: handling, measuring, gripping, extensometer placement and data capture. A wrong method, the wrong extensometer class, short conditioning decided upstream or badly moulded specimens still have to be put right in the procedure.'],
+  ['Is this guide a substitute for the standards?', 'No. It summarises ASTM D638-22, ISO 527-1:2019 and ISO 527-2:2025 for orientation. Where the guide and your copy of the standard disagree, the standard wins.'],
+];
+
+const RELATED = [
+  { eyebrow: 'Free tool', title: 'Automation ROI calculator', desc: 'See how many technician hours automation gives back every day, and the payback in months.', href: '/roi-calculator', img: '/assets/img/resources/thumb-roi-calculator.webp' },
+  { eyebrow: 'Standard guide', title: 'ASTM D638 / ISO 527-2 explained', desc: 'What the standard measures, specimen types, equipment and extensometers.', href: '/resources/astm-d638-iso-527-2-plastic-tensile-testing', img: '/assets/img/resources/feature-video-extensometer.webp' },
+  { eyebrow: 'Product', title: 'CubeTen automated plastic tensile testing', desc: 'Routine batch testing of rigid plastics to ASTM D638 and ISO 527, unattended.', href: '/plastic-testing', img: '/assets/img/resources/cubeten-machine.webp' },
+];
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Tensile testing of plastics to ASTM D638 and ISO 527', description, author: { '@type': 'Organization', name: 'LabsCubed' },
+    publisher: { '@type': 'Organization', name: 'LabsCubed', url: 'https://labscubed.com/' }, mainEntityOfPage: { '@type': 'WebPage', '@id': canonical } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://labscubed.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Resources', item: 'https://labscubed.com/resources' },
+    { '@type': 'ListItem', position: 3, name: 'Plastics tensile testing guide', item: canonical } ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+
+/* Modulus-window chart geometry (schematic). Strain 0–0.5 %, a short toe,
+   a linear region, then curvature. Chord between ε1 = 0.05 % and ε2 = 0.25 %. */
+const CW = 560, CH = 300, CL = 54, CR = 16, CT = 18, CB = 44;
+const sx = (e: number) => CL + (e / 0.5) * (CW - CL - CR);
+const sy = (s: number) => CT + (1 - s / 1) * (CH - CT - CB);
+const curve = (e: number) => {
+  const toe = 0.012;
+  if (e < toe) return (e * e) / (2 * toe) * 1.9;
+  const lin = 0.0114 + (e - toe) * 1.9;
+  return e < 0.3 ? lin : lin - (e - 0.3) * (e - 0.3) * 3.2;
+};
+const pts = Array.from({ length: 101 }, (_, i) => (i / 100) * 0.5);
+const path = pts.map((e, i) => `${i ? 'L' : 'M'}${sx(e).toFixed(1)},${sy(curve(e)).toFixed(1)}`).join(' ');
+const e1 = 0.05, e2 = 0.25;
+---
+<Base title={title} description={description} canonical={canonical} ogType="article" ogImage="https://labscubed.com/assets/img/resources/thumb-plastics-tensile-guide.webp" jsonLd={jsonLd} preloadHero={false} noindex>
+  <Nav client:load />
+  <main class="lc-page">
+    <!-- 01 · Hero -->
+    <section class="lm-hero">
+      <span class="lm-hero__glow" aria-hidden="true"></span>
+      <div class="lm-hero__inner">
+        <div>
+          <nav class="lm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources">Resources</a> / Plastics tensile testing guide</nav>
+          <span class="lm-eyebrow">Free guide · 2-minute assessment</span>
+          <h1 class="lm-hero__h1">Same grade. Two labs. Two different numbers.</h1>
+          <p class="lm-hero__sub">Most tensile disagreements don't come from the material. They come from the method. Score your ASTM D638 / ISO 527 process against the ten errors that cause them, then get the guide that fixes each one.</p>
+          <div class="lm-hero__ctas">
+            <Button variant="primary" href="#health-check">Score my lab</Button>
+            <Button variant="ghost" arrow={false} href="#inside">What's in the guide</Button>
+          </div>
+          <div class="lm-hero__meta">
+            <div><b>9</b><span>pages</span></div>
+            <div><b>10</b><span>common errors, with fixes</span></div>
+            <div><b>19</b><span>point pre-test checklist</span></div>
+          </div>
+        </div>
+        <div style="position:relative;display:flex;justify-content:center;">
+          <div class="lm-cover" aria-label="Guide cover">
+            <span class="lm-cover__page" aria-hidden="true"></span>
+            <div class="lm-cover__brand">[LABS<span>CUBED</span>]</div>
+            <div class="lm-cover__tag">Technical guide</div>
+            <p class="lm-cover__t">Tensile testing of plastics to ASTM D638 and ISO 527</p>
+            <p class="lm-cover__s">Specimen preparation, test speeds, common errors and where automation helps</p>
+            <div class="lm-cover__spec"><Sample spec={d638} callouts style={{ width: "100%", height: "auto" }} /></div>
+            <div class="lm-cover__foot"><span>ASTM D638-22 · ISO 527-2:2025</span><span>labscubed.com</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Why results disagree -->
+    <PageSection bg="white" pad={120}>
+      <div class="lm-grid-2" style="gap:64px;align-items:end;">
+        <div class="lm-head">
+          <div class="lm-kicker">Why results disagree</div>
+          <h2 class="lm-h2">Plastics remember how they were tested.</h2>
+        </div>
+        <p class="lm-lead" style="margin:0;">Plastics are viscoelastic: measured properties change with loading rate, temperature and moisture. A different specimen type, speed, modulus calculation, a short conditioning time or a specimen gripped a few degrees off axis is enough to move the number on the datasheet.</p>
+      </div>
+      <div class="lcb lm-mt-48">
+        <div class="lcb-infographic">
+          <div class="lcb-infocell"><div class="lcb-infocell__fig">2</div><div class="lcb-infocell__label">standards most labs work to. ASTM itself states that D638 and ISO 527-1 differ in technical content.</div></div>
+          <div class="lcb-infocell"><div class="lcb-infocell__fig">0.2%</div><div class="lcb-infocell__label">the whole strain window ISO 527 uses for modulus (0.05 % to 0.25 %). It passes in seconds at 1 mm/min.</div></div>
+          <div class="lcb-infocell"><div class="lcb-infocell__fig">10</div><div class="lcb-infocell__label">errors we see most often in practice. Most sit in handling and setup, not in the test frame.</div></div>
+        </div>
+      </div>
+    </PageSection>
+
+    <!-- 03 · Specimens side by side (Sample, true relative scale) -->
+    <PageSection bg="subtle" pad={120}>
+      <div class="lm-head">
+        <div class="lm-kicker">Specimens · true relative scale</div>
+        <h2 class="lm-h2" id="specimens">Two preferred specimens. Close, but not the same.</h2>
+        <p class="lm-lead">ASTM D638 Type I and ISO 527-2 Type 1A, drawn from the standard geometry at the same scale. A 3 mm difference in narrow width and 25 mm in gauge length is enough to keep the two data sets apart.</p>
+      </div>
+      <div class="lm-grid-2 lm-mt-48">
+        <div class="lm-card" style="padding:36px;">
+          <div class="lm-kicker">ASTM D638</div>
+          <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em;margin-top:6px;">Type I</div>
+          <div style="margin-top:28px;"><Sample spec={d638} callouts pxPerMm={PX} style={{ maxWidth: "100%", height: "auto" }} /></div>
+          <p class="lm-caption">{d638.geom.LO} mm overall · {d638.geom.W} mm narrow width · {d638.geom.G} mm gauge · {d638.thickness}</p>
+        </div>
+        <div class="lm-card" style="padding:36px;">
+          <div class="lm-kicker">ISO 527-2</div>
+          <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em;margin-top:6px;">Type 1A <span style="font-size:15px;font-weight:400;color:var(--text-muted);">· A1 in the 2025 edition</span></div>
+          <div style="margin-top:28px;"><Sample spec={iso} callouts pxPerMm={PX} style={{ maxWidth: "100%", height: "auto" }} /></div>
+          <p class="lm-caption">{iso.geom.LO} mm overall · {iso.geom.W} mm narrow width · {iso.geom.G} mm gauge · {iso.thickness}</p>
+        </div>
+      </div>
+      <div class="lcb-article lm-mt-32">
+        <div class="lcb-table-wrap">
+          <table class="lcb-table">
+            <thead><tr><th scope="col">Where they differ</th><th scope="col">ASTM D638-22</th><th scope="col">ISO 527-1:2019 / 527-2:2025</th></tr></thead>
+            <tbody>
+              {DIFFS.map(([k, a, b]) => <tr><th scope="row">{k}</th><td>{a}</td><td>{b}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="lm-caption">Seven of the twelve rows in the guide's comparison table. The full table, with sources, is in section 2 of the guide.</p>
+    </PageSection>
+
+    <!-- 04 · Modulus window -->
+    <PageSection bg="white" pad={120}>
+      <div class="lm-grid-2" style="gap:64px;align-items:center;">
+        <div>
+          <div class="lm-head">
+            <div class="lm-kicker">Modulus</div>
+            <h2 class="lm-h2">The number decided in a 0.2 % window.</h2>
+            <p class="lm-lead">ISO 527 takes modulus as the chord between 0.05 % and 0.25 % strain. ASTM D638 takes the slope of the initial linear portion, with toe compensation. Because it is measured where strain is smallest, modulus is the property most sensitive to the extensometer, the preload and how the test starts.</p>
+          </div>
+          <div class="lcb lm-mt-32">
+            <div class="lcb-note lcb-note--tip">
+              <span class="lcb-note__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M19 12h2M17 7l1.4-1.4M9 18h6M10 21h4M12 7a5 5 0 0 0-3 9h6a5 5 0 0 0-3-9z" /></svg></span>
+              <div><p class="lcb-note__title">From the guide</p><p class="lcb-note__body">An extensometer that meets D638 does not automatically meet ISO 527 for modulus: ISO 527-1 asks for ±1 µm at gauge lengths of 50 mm or less. Crosshead travel is not accurate enough for either.</p></div>
+            </div>
+          </div>
+        </div>
+        <figure class="lm-card" style="margin:0;padding:28px 28px 22px;">
+          <div class="lm-chart">
+            <svg viewBox={`0 0 ${CW} ${CH}`} role="img" aria-label="Schematic start of a stress-strain curve with the ISO 527 chord between 0.05 and 0.25 percent strain">
+              {[0, 0.1, 0.2, 0.3, 0.4, 0.5].map((e) => (
+                <g><line x1={sx(e)} x2={sx(e)} y1={CT} y2={CH - CB} stroke="var(--lc-line)" /><text x={sx(e)} y={CH - CB + 20} text-anchor="middle" font-size="12" fill="var(--text-muted)">{e.toFixed(1)}%</text></g>
+              ))}
+              <rect x={sx(e1)} y={CT} width={sx(e2) - sx(e1)} height={CH - CT - CB} fill="var(--lc-gray-100)" />
+              <line x1={CL} x2={CW - CR} y1={CH - CB} y2={CH - CB} stroke="var(--lc-ink)" />
+              <line x1={CL} x2={CL} y1={CT} y2={CH - CB} stroke="var(--lc-ink)" />
+              <path d={path} fill="none" stroke="var(--lc-ink)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1={sx(e1)} y1={sy(curve(e1))} x2={sx(e2)} y2={sy(curve(e2))} stroke="var(--lc-teal-deep)" stroke-width="3" stroke-linecap="round" />
+              <circle cx={sx(e1)} cy={sy(curve(e1))} r="5" fill="#fff" stroke="var(--lc-teal-deep)" stroke-width="2.5" />
+              <circle cx={sx(e2)} cy={sy(curve(e2))} r="5" fill="#fff" stroke="var(--lc-teal-deep)" stroke-width="2.5" />
+              <text x={sx(e1) + 8} y={sy(curve(e1)) + 18} font-size="12" fill="var(--lc-ink)">ε₁ = 0.05 %</text>
+              <text x={sx(e2) - 8} y={sy(curve(e2)) - 12} text-anchor="end" font-size="12" fill="var(--lc-ink)">ε₂ = 0.25 %</text>
+              <text x={(sx(e1) + sx(e2)) / 2} y={CT + 16} text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.5" fill="var(--text-muted)">ISO 527 MODULUS WINDOW</text>
+              <text x={CL - 12} y={CT + 6} text-anchor="end" font-size="12" fill="var(--text-muted)">σ</text>
+              <text x={CW - CR} y={CH - 6} text-anchor="end" font-size="12" fill="var(--text-muted)">strain ε</text>
+            </svg>
+          </div>
+          <div class="lcb lm-mt-24">
+            <div class="lcb-formula" style="padding:20px 22px;">
+              <div class="lcb-formula__eq" style="font-size:22px;"><span class="lcb-formula__var">E</span><span class="lcb-formula__op">=</span><span>(σ₂ − σ₁)</span><span class="lcb-formula__op">/</span><span>(ε₂ − ε₁)</span></div>
+            </div>
+          </div>
+          <figcaption class="lm-caption">Schematic curve for illustration, not material data.</figcaption>
+        </figure>
+      </div>
+    </PageSection>
+
+    <!-- 05 · Lab Health Check (the interactive hook) -->
+    <PageSection bg="subtle" pad={120} id="health-check">
+      <div class="lm-head" style="margin-bottom:44px;">
+        <div class="lm-kicker">Lab Health Check · 10 questions</div>
+        <h2 class="lm-h2">How exposed is your tensile data.</h2>
+        <p class="lm-lead">Ten questions, one for each of the errors in the guide. Answer honestly: you get a score instantly, and the full report shows which gaps to close first and which ones automation would take off your plate.</p>
+      </div>
+      <LabHealthCheck client:visible />
+    </PageSection>
+
+    <!-- 06 · Cross-section simulator (free) -->
+    <PageSection bg="white" pad={120}>
+      <div class="lm-head" style="margin-bottom:44px;">
+        <div class="lm-kicker">Try it · error 3 of 10</div>
+        <h2 class="lm-h2">What a nominal dimension costs you.</h2>
+        <p class="lm-lead">Report with the mould's nominal size and every stress value inherits the difference. Move the sliders to the specimen you actually tested.</p>
+      </div>
+      <CrossSectionSim client:visible />
+    </PageSection>
+
+    <!-- 07 · Automation, real footage -->
+    <PageSection bg="dark" pad={120}>
+      <div class="lm-grid-2" style="gap:56px;align-items:center;">
+        <div>
+          <div class="lm-kicker lm-kicker--light">Where automation helps</div>
+          <h2 class="lm-h2 lm-h2--light">Remove the operator from the result. Not the method.</h2>
+          <p class="lm-lead lm-lead--light">Several of the ten errors sit in the manual sequence around the test, not in the test machine. That is the part automation takes over. A wrong method, the wrong extensometer class or a badly moulded specimen still has to be fixed in the procedure.</p>
+        </div>
+        <div>
+          <RealClip src="/assets/img/plastic-testing/pp-live-test.mp4" poster="/assets/img/plastic-testing/pp-live-test-poster.webp" alt="A real CubeTen tensile test on a polypropylene specimen" />
+          <p class="lm-caption lm-caption--light">A real CubeTen test, unedited.</p>
+        </div>
+      </div>
+      <div class="lm-mt-48 lm-auto">
+        <div class="lm-auto__row lm-auto__head"><span>Step</span><span>Manual source of variability</span><span>With automation</span></div>
+        {AUTO_ROWS.map(([a, b, c]) => <div class="lm-auto__row"><span>{a}</span><span>{b}</span><span>{c}</span></div>)}
+      </div>
+    </PageSection>
+
+    <!-- 08 · What's inside + guide form -->
+    <PageSection bg="white" pad={120} id="inside">
+      <div class="lm-grid-2" style="gap:72px;align-items:start;">
+        <div>
+          <div class="lm-head">
+            <div class="lm-kicker">The guide · 9 pages · PDF</div>
+            <h2 class="lm-h2">What's inside.</h2>
+            <p class="lm-lead">Written for plastics labs that test every day. Every figure is traced to its source, and the standards remain the governing documents.</p>
+          </div>
+          <ol class="lm-inside lm-mt-32">
+            {INSIDE.map(([n, t, d]) => <li><span>{n}</span><div><b>{t}</b><em>{d}</em></div></li>)}
+          </ol>
+        </div>
+        <div style="position:sticky;top:96px;">
+          <div class="lm-card" style="padding:36px;">
+            <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;">Get the guide</div>
+            <p style="margin:8px 0 24px;font-size:15px;line-height:1.55;color:var(--text-muted);">Sent to your inbox as a PDF. Already did the Health Check? You have it.</p>
+            <GuideGate client:visible />
+          </div>
+          <div class="lcb lm-mt-24">
+            <div class="lm-teaser">
+              <ul class="lcb-checklist" aria-label="Preview of the pre-test checklist">
+                <li><span class="lcb-check-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span>Standard and edition named in the method</span></li>
+                <li><span class="lcb-check-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span>Specimen type chosen from the standard and fixed</span></li>
+                <li><span class="lcb-check-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span>Test speed taken from the standard, and recorded</span></li>
+                <li aria-hidden="true"><span class="lcb-check-box"></span><span>Modulus calculation defined</span></li>
+              </ul>
+              <div class="lm-teaser__fade"><span style="font-size:13px;font-weight:600;color:var(--lc-ink);">+ 15 more in the guide</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </PageSection>
+
+    <FAQ items={FAQS} />
+    <Related items={RELATED} />
+    <Footer />
+  </main>
+</Base>
+
+<style>
+  .lm-auto { border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--lc-line-inverse); }
+  .lm-auto__row { display: grid; grid-template-columns: 0.7fr 1fr 1fr; gap: 24px; padding: 18px 24px; border-top: 1px solid var(--lc-line-inverse); font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.6); }
+  .lm-auto__row span:first-child { color: #fff; font-weight: 600; }
+  .lm-auto__row span:last-child { color: #fff; }
+  .lm-auto__head { border-top: 0; background: rgba(255,255,255,0.05); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .lm-auto__head span, .lm-auto__head span:first-child, .lm-auto__head span:last-child { color: rgba(255,255,255,0.6); font-weight: 700; }
+  .lm-inside { list-style: none; margin: 0; padding: 0; }
+  .lm-inside li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--lc-line); }
+  .lm-inside li > span { font-size: 13px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .lm-inside b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--lc-ink); }
+  .lm-inside em { display: block; font-style: normal; font-size: 14.5px; color: var(--text-muted); margin-top: 4px; }
+  .lcb-checklist li[aria-hidden="true"] .lcb-check-box { background: #fff; }
+  @media (max-width: 860px) {
+    .lm-auto__row { grid-template-columns: 1fr; gap: 4px; }
+    .lm-auto__head { display: none; }
+  }
+  @media (max-width: 960px) { [style*="position:sticky"] { position: static !important; } }
+</style>
