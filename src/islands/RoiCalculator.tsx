@@ -12,6 +12,11 @@ import React from 'react';
 import { computeRoi, SHEET_DEFAULTS, usd, type RoiInputs, type Scenario } from '../lib/roi';
 import { wasUnlocked } from '../lib/leadCapture';
 import LeadGate from '../components/leadmagnet/LeadGate';
+import ThinkingModal, { recipients } from '../components/leadmagnet/ThinkingModal';
+import { RoiThinkVisual } from '../components/leadmagnet/ThinkVisuals';
+import type { LeadFields } from '../lib/leadCapture';
+
+const first = (name?: string) => (name || '').trim().split(/\s+/)[0] || '';
 
 const ASSET = 'roi-calculator';
 
@@ -146,6 +151,7 @@ export default function RoiCalculator() {
   const [inp, setInp] = React.useState<RoiInputs>(SHEET_DEFAULTS.replace);
   const [advanced, setAdvanced] = React.useState(false);
   const [unlocked, setUnlocked] = React.useState<{ name?: string } | null>(null);
+  const [thinking, setThinking] = React.useState<LeadFields | null>(null);
 
   React.useEffect(() => { setUnlocked(wasUnlocked(ASSET)); }, []);
 
@@ -264,6 +270,7 @@ export default function RoiCalculator() {
 
             {unlocked ? (
               <div className="lm-fade">
+                <p className="lm-hello">{first(unlocked.name) ? `${first(unlocked.name)}, here` : 'Here'} is your payback at {inp.samplesPerDay} specimens a day. Change any input and the report updates.</p>
                 <div className="lm-tiles">
                   <div className="lm-tile"><b>{Number.isFinite(r.paybackMonths) ? `${fmt(r.paybackMonths)} mo` : 'n/a'}</b><span>Payback period</span></div>
                   <div className="lm-tile"><b>{usd(r.savingsAnnual)}</b><span>Labour cost saved per year</span></div>
@@ -300,7 +307,7 @@ export default function RoiCalculator() {
                     Payback in months, yearly savings, a 5-year cash-flow chart with your break-even point and how payback moves with volume. Calculated from your inputs, instantly.
                   </p>
                   <LeadGate asset={ASSET} dark cta="Show my payback" tool={toolPayload} volume={volumeLabel} materials={material === 'plastics' ? 'Plastics' : 'Rubber'}
-                    onUnlocked={(f) => setUnlocked({ name: f.name })} />
+                    onUnlocked={(f) => setThinking(f)} />
                 </div>
               </div>
             )}
@@ -308,6 +315,23 @@ export default function RoiCalculator() {
           <p className="lm-caption">Estimate for budgeting. It counts technician time only: no maintenance, consumables, financing or extra capacity revenue. See how it is calculated below.</p>
         </aside>
       </div>
+      {thinking && (
+        <ThinkingModal
+          title={`Thanks${first(thinking.name) ? `, ${first(thinking.name)}` : ''}. Building your payback report.`}
+          steps={[
+            `Reading your lab: ${inp.samplesPerDay} specimens a day, ${scenario === 'replace' ? 'automating an existing process' : 'buying new, automated vs manual'}`,
+            `Manual hands-on time: ${fmt(r.manualHoursDaily)} h a day at ${inp.manualMinPerSample} min per specimen`,
+            `With the ${m.name}: ${fmt(r.autoHoursDaily)} h a day at ${inp.autoSecPerSample} s per specimen`,
+            `Pricing the ${fmt(r.hoursSavedDaily)} h difference at ${usd(inp.technicianCost)} per technician-year`,
+            `Projecting 60 months of cash flow against ${usd(r.netInvestment)}`,
+            'Finding your break-even month',
+            `Emailing the report to ${recipients(thinking.email, thinking.colleagues)}`,
+          ]}
+          doneLabel="Report ready."
+          visual={({ n, stepMs }) => <RoiThinkVisual n={n} stepMs={stepMs} manualH={r.manualHoursDaily} autoH={r.autoHoursDaily} series={r.fiveYear} payback={r.paybackMonths} />}
+          onDone={() => { setUnlocked({ name: thinking.name }); setThinking(null); }}
+        />
+      )}
     </div>
   );
 }

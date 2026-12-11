@@ -12,6 +12,9 @@
 import React from 'react';
 import { wasUnlocked } from '../lib/leadCapture';
 import LeadGate from '../components/leadmagnet/LeadGate';
+import ThinkingModal, { recipients } from '../components/leadmagnet/ThinkingModal';
+import { HealthThinkVisual } from '../components/leadmagnet/ThinkVisuals';
+import type { LeadFields } from '../lib/leadCapture';
 
 const ASSET = 'plastics-tensile-guide';
 
@@ -85,6 +88,9 @@ export default function LabHealthCheck() {
   const [i, setI] = React.useState(0);
   const [standard, setStandard] = React.useState<'ASTM D638' | 'ISO 527' | 'Both'>('Both');
   const [unlocked, setUnlocked] = React.useState(false);
+  const [scored, setScored] = React.useState(false);       // the analysis modal has run once
+  const [analysing, setAnalysing] = React.useState(false);
+  const [building, setBuilding] = React.useState<LeadFields | null>(null);
   const qRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => { setUnlocked(!!wasUnlocked(ASSET)); }, []);
@@ -105,6 +111,10 @@ export default function LabHealthCheck() {
   const autoGaps = gaps.filter((g) => g.automation !== 'no');
   const b = band(score);
   const q = QUESTIONS[i];
+  const stdLabel = standard === 'Both' ? 'ASTM D638 and ISO 527' : standard;
+
+  // The first time all ten are answered, show the analysis before the score.
+  React.useEffect(() => { if (done && !scored && !analysing) setAnalysing(true); }, [done, scored, analysing]);
 
   const choose = (v: number) => {
     setAns((p) => ({ ...p, [q.id]: v }));
@@ -152,11 +162,11 @@ export default function LabHealthCheck() {
       <aside className="lm-panel" aria-live="polite">
         <span className="lm-panel__glow" aria-hidden="true" />
         <div className="lm-kicker lm-kicker--light">Your tensile lab score</div>
-        {!done ? (
+        {!(done && scored) ? (
           <div style={{ marginTop: 18 }}>
             <div style={{ fontSize: 46, fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1 }}>{answered}<span style={{ fontSize: 22, color: 'rgba(255,255,255,0.45)' }}> / {QUESTIONS.length}</span></div>
             <p style={{ margin: '12px 0 0', fontSize: 14.5, lineHeight: 1.55, color: 'rgba(255,255,255,0.6)' }}>
-              Answer all ten to see your score. Each question is one of the ten errors that most often make two labs disagree on the same grade.
+              {done ? 'Scoring your answers.' : 'Answer all ten to see your score.'}{done ? '' : ' Each question is one of the ten errors that most often make two labs disagree on the same grade.'}
             </p>
             <div style={{ marginTop: 22, display: 'flex', flexDirection: 'column', gap: 10 }}>
               {AREAS.map((a) => {
@@ -231,12 +241,39 @@ export default function LabHealthCheck() {
                 </p>
                 <LeadGate asset={ASSET} dark cta="Unlock my report + guide" materials="Plastics"
                   tool={() => ({ standard, score, band: b.label, answers: ans, gaps: gaps.map((g) => g.id) })}
-                  onUnlocked={() => setUnlocked(true)} />
+                  onUnlocked={(f) => setBuilding(f)} />
               </div>
             )}
           </div>
         )}
       </aside>
+      {analysing && (
+        <ThinkingModal
+          title="Got all ten. Scoring your lab."
+          steps={[
+            `Checking your 10 answers against ${stdLabel}`,
+            'Weighting each gap by how far it can move your results',
+            'Checking which gaps sit in steps automation takes over',
+          ]}
+          doneLabel="Score ready."
+          visual={({ n, stepMs }) => <HealthThinkVisual n={n} stepMs={stepMs} answers={QUESTIONS.map((x) => ans[x.id] ?? 0)} />}
+          onDone={() => { setScored(true); setAnalysing(false); }}
+        />
+      )}
+      {building && (
+        <ThinkingModal
+          title={`Thanks${building.name.trim() ? `, ${building.name.trim().split(/\s+/)[0]}` : ''}. Building your report.`}
+          steps={[
+            gaps.length ? `Ranking your ${gaps.length} gap${gaps.length === 1 ? '' : 's'}, most costly first` : 'Confirming there are no gaps to rank',
+            'Matching each gap to its fix in the guide',
+            'Scoring Method, Specimens, Test setup and Data',
+            `Sending the guide and checklist to ${recipients(building.email, building.colleagues)}`,
+          ]}
+          doneLabel="Report ready."
+          visual={({ n, stepMs }) => <HealthThinkVisual n={n} stepMs={stepMs} answers={QUESTIONS.map((x) => ans[x.id] ?? 0)} ranked={gaps.map((g) => QUESTIONS.findIndex((x) => x.id === g.id))} />}
+          onDone={() => { setUnlocked(true); setBuilding(null); }}
+        />
+      )}
     </div>
   );
 }

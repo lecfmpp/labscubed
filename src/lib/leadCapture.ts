@@ -39,7 +39,11 @@ export function firstTouch(): Record<string, string> {
   return s;
 }
 
-export interface LeadFields { name: string; email: string; company: string; role: string; volume?: string; materials?: string }
+export interface LeadFields {
+  name: string; email: string; company: string; role: string; volume?: string; materials?: string;
+  /** Work emails the visitor asked us to send a copy of the report to. Report only: not leads, not added to marketing lists. */
+  colleagues?: string[];
+}
 
 export type SubmitOutcome = 'ok' | 'work-email' | 'error';
 
@@ -49,6 +53,7 @@ export async function submitLead(asset: string, f: LeadFields, tool: Record<stri
     email: f.email.trim(), name: f.name.trim(), company: f.company.trim(), role: f.role,
     volume: f.volume || '', materials: f.materials || '',
     asset, origin: 'astro-site', source: location.pathname, tool,
+    share_with: (f.colleagues || []).map((e) => e.trim().toLowerCase()).filter(Boolean).slice(0, 3),
     utm_source: ft.utm_source || '', utm_medium: ft.utm_medium || '', utm_campaign: ft.utm_campaign || '',
     utm_content: ft.utm_content || '', utm_term: ft.utm_term || '',
     referrer: ft.referrer || document.referrer || '',
@@ -58,7 +63,7 @@ export async function submitLead(asset: string, f: LeadFields, tool: Record<stri
     const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (r.status === 422) return 'work-email';
     if (r.ok || r.status === 502) {
-      track('generate_lead', { form: asset, asset });
+      track('generate_lead', { form: asset, asset, shared: body.share_with.length });
       try { localStorage.setItem(unlockKey(asset), JSON.stringify({ at: Date.now(), name: body.name, email: body.email })); } catch { /* private mode */ }
       return 'ok';
     }
