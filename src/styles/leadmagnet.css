@@ -396,3 +396,6 @@
 .roi__eq .roi__vol { color: var(--lc-ink); }
 .roi__eq-u { font-size: 15px; font-weight: 400; }
 @media (max-width: 560px) { .roi__steppers { grid-template-columns: 1fr; } }
+
+/* ROI calculator step 3: times as min + sec, the same format for both fields. */
+.roi__time { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

@@ -45,25 +45,36 @@ function Tip({ children }: { children: React.ReactNode }) {
   );
 }
 
-function NumField({ label, unit, value, onChange, min, max, step = 1, tip, placeholder, dark }: { label: string; unit: string; value: number; onChange: (n: number) => void; min: number; max: number; step?: number; tip?: React.ReactNode; placeholder?: string; dark?: boolean }) {
-  // With a placeholder, 0 means "not entered" and shows as an empty field.
-  const show = (v: number) => (placeholder && v === 0 ? '' : String(v));
-  const [text, setText] = React.useState(show(value));
-  React.useEffect(() => { setText(show(value)); }, [value]);
+/** One input box: digits only, committed on blur or Enter. */
+function MiniNum({ label, unit, value, onCommit }: { label: string; unit: string; value: number; onCommit: (n: number) => void }) {
+  const [text, setText] = React.useState(String(value));
+  React.useEffect(() => { setText(String(value)); }, [value]);
   const commit = (t: string) => {
-    if (placeholder && !t.trim()) { onChange(0); return; }
-    const n = parseFloat(t.replace(/[^0-9.]/g, ''));
-    if (Number.isFinite(n)) onChange(clamp(n, min, max)); else setText(show(value));
+    const n = parseInt(t.replace(/[^0-9]/g, ''), 10);
+    if (Number.isFinite(n)) onCommit(n); else setText(String(value));
   };
+  return (
+    <div className="lm-num">
+      <input inputMode="numeric" aria-label={label} value={text} onChange={(e) => setText(e.target.value)} onBlur={(e) => commit(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commit((e.target as HTMLInputElement).value); }} />
+      <span>{unit}</span>
+    </div>
+  );
+}
+
+/** A time per specimen as minutes + seconds, so both fields read the same way. Value in seconds. */
+function TimeField({ label, seconds, onChange, minSec, maxSec, tip }: { label: string; seconds: number; onChange: (sec: number) => void; minSec: number; maxSec: number; tip?: React.ReactNode }) {
+  const total = Math.round(seconds);
+  const m = Math.floor(total / 60), s = total % 60;
+  const set = (mm: number, ss: number) => onChange(clamp(mm * 60 + ss, minSec, maxSec));
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-        <span style={{ fontSize: 13.5, fontWeight: 500, color: dark ? '#fff' : 'var(--lc-ink)' }}>{label}</span>
+        <span style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--lc-ink)' }}>{label}</span>
         {tip && <Tip>{tip}</Tip>}
       </div>
-      <div className="lm-num">
-        <input inputMode="decimal" aria-label={label} placeholder={placeholder} value={text} onChange={(e) => setText(e.target.value)} onBlur={(e) => commit(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commit((e.target as HTMLInputElement).value); }} step={step} />
-        <span>{unit}</span>
+      <div className="roi__time">
+        <MiniNum label={`${label}, minutes`} unit="min" value={m} onCommit={(n) => set(n, s)} />
+        <MiniNum label={`${label}, seconds`} unit="sec" value={s} onCommit={(n) => set(m, Math.min(n, 59))} />
       </div>
     </div>
   );
@@ -251,9 +262,9 @@ export default function RoiCalculator() {
             <div className="roi__advbody" data-open={advanced}>
               <div>
                 <div className="lm-grid-2" style={{ gap: 16, paddingTop: 18 }}>
-                  <NumField label="Manual time per specimen" unit="min" value={inp.manualMinPerSample} onChange={set('manualMinPerSample')} min={0.5} max={30} step={0.5}
+                  <TimeField label="Manual time per specimen" seconds={inp.manualMinPerSample * 60} onChange={(sec) => setInp((p) => ({ ...p, manualMinPerSample: sec / 60 }))} minSec={30} maxSec={1800}
                     tip="Hands-on time for one specimen tested manually: measure, type in dimensions, load, attach the extensometer, run, unload, record. Customer time studies put it at 4–5 minutes." />
-                  <NumField label="Operator time with automation" unit="sec" value={inp.autoSecPerSample} onChange={set('autoSecPerSample')} min={5} max={300}
+                  <TimeField label="Operator time with automation" seconds={inp.autoSecPerSample} onChange={set('autoSecPerSample')} minSec={5} maxSec={300}
                     tip="Hands-on time per specimen once the system runs the test: placing it in the tray and reviewing the result. The machine's own cycle time is not technician time." />
                 </div>
                 <div className="roi__tc">
