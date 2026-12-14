@@ -14,7 +14,8 @@ import FAQ from '../../components/resource/FAQ.astro';
 import Related from '../../components/resource/Related.astro';
 import RoiCalculator from '../../islands/RoiCalculator.tsx';
 import RealClip from '../../components/leadmagnet/RealClip.astro';
-import { computeRoi, SHEET_DEFAULTS } from '../../lib/roi';
+import SourcesTable, { type SourceRow } from '../../components/leadmagnet/SourcesTable.astro';
+import { computeRoi, PAGE_DEFAULTS } from '../../lib/roi';
 import '../../styles/blog-assets.css';
 import '../../styles/leadmagnet.css';
 
@@ -24,8 +25,8 @@ const description =
   'Estimate how many technician hours automated tensile testing gives back to your lab every day, and how many months it takes to pay for itself. Free, instant, built from customer time studies.';
 
 // Worked example on the page = the spreadsheet's own first column.
-const ex = computeRoi(SHEET_DEFAULTS.replace);
-const exIn = SHEET_DEFAULTS.replace;
+const ex = computeRoi(PAGE_DEFAULTS.replace);
+const exIn = PAGE_DEFAULTS.replace;
 
 const FAQS: [string, string][] = [
   ['Where do the default numbers come from?', 'The technician cost and the manual time per specimen come from time studies with current LabsCubed customers. Manual time covers measuring, typing in dimensions, loading, attaching the extensometer, running, unloading and recording one specimen: 4 to 5 minutes is typical. Change any default to your own figure in step 3.'],
@@ -51,17 +52,28 @@ const jsonLd = [
     { '@type': 'ListItem', position: 3, name: 'ROI calculator', item: canonical } ] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
+
+// Every default and constant in the calculator, with its source (Sources section).
+const SOURCES: SourceRow[] = [
+  { data: 'Formulas (steps 01–05)', value: 'Hours, yearly cost, savings and payback as shown above', source: 'LabsCubed ROI model, built by our sales engineering team and ported cell by cell to this page; the formulas are published in full in "How it is calculated"', urls: [canonical + '#how-it-works'] },
+  { data: 'Technician cost (default)', value: '$70,000 a year, including overhead', source: 'LabsCubed customer time studies. Public cross-check: US median wage for chemical technicians $60,390 (May 2025); wages are 70.0 % of employer compensation costs in private industry (June 2026), so the loaded cost of a median technician is about $86,000. The default is below that.', urls: ['https://www.bls.gov/ooh/life-physical-and-social-science/chemical-technicians.htm', 'https://www.bls.gov/news.release/ecec.htm'] },
+  { data: 'Manual time per specimen (default)', value: '4 min (automating an existing process), 5 min (buying new); 4–5 min typical', source: 'LabsCubed customer time studies: measuring, typing in dimensions, loading, extensometer, running, unloading, recording. Internal data, not published.' },
+  { data: 'Operator time with automation (default)', value: '20 s per specimen', source: 'LabsCubed: time to place one specimen in the CubeTen tray (see the footage above). Internal measurement, not published.' },
+  { data: 'Hours in a technician-day', value: '8 h', source: 'Model convention: one full-time technician-day.' },
+  { data: 'Specimens per day (default)', value: '200 (existing process), 100 (buying new)', source: 'Worked examples in the LabsCubed ROI model. Replace with your own volume.' },
+  { data: 'System and manual frame prices', value: 'No default: you enter them', source: 'LabsCubed does not publish prices, which vary with configuration. Payback appears only once you enter the figures from your own quotes.' },
+];
 const n1 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const n2 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
-// Hero report chart: cumulative cash over 60 months, drawn from the worked example.
+// Hero report chart: cumulative technician-cost savings over 60 months, before any
+// system price (LabsCubed publishes no prices, so the hero never shows payback).
 const CH = (() => {
-  const w = 460, h = 132, pad = 8;
-  const ys = ex.fiveYear.map((p) => p.cumulative);
-  const lo = Math.min(...ys), hi = Math.max(...ys);
+  const w = 460, h = 132, top = 34;
+  const total = ex.savingsAnnual * 5;
   const x = (m: number) => (m / 60) * w;
-  const y = (v: number) => pad + (1 - (v - lo) / (hi - lo)) * (h - pad * 2);
-  const pts = ex.fiveYear.map((p) => `${x(p.month).toFixed(1)},${y(p.cumulative).toFixed(1)}`);
-  return { w, h, x, zero: y(0), line: `M${pts.join(' L')}`, area: `M0,${h} L${pts.join(' L')} L${w},${h} Z` };
+  const y = (v: number) => h - (v / total) * (h - top);
+  const pts = Array.from({ length: 61 }, (_, m) => `${x(m).toFixed(1)},${y((ex.savingsAnnual / 12) * m).toFixed(1)}`);
+  return { w, h, x, top, line: `M${pts.join(' L')}`, area: `M0,${h} L${pts.join(' L')} L${w},${h} Z` };
 })();
 const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 ---
@@ -76,7 +88,7 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
           <nav class="lm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources">Resources</a> / ROI calculator</nav>
           <span class="lm-eyebrow">Free ROI calculator · 60 seconds</span>
           <h1 class="lm-hero__h1">See exactly when automation <span class="roi-hl">pays for itself.</span></h1>
-          <p class="lm-hero__sub">Enter how many specimens your lab tests a day. Get your payback in months, savings per year, technician hours freed and a 5‑year cash-flow chart, built on the same model our team uses with customers.</p>
+          <p class="lm-hero__sub">Enter how many specimens your lab tests a day. See the technician hours you get back and your savings per year at once. Add the price from your quote for payback in months and a 5‑year cash-flow chart. Built on the same model our team uses with customers.</p>
           <div class="lm-hero__ctas">
             <Button variant="primary" href="#calculator">Calculate my ROI</Button>
             <Button variant="ghost" arrow={false} href="#how-it-works">How it is calculated</Button>
@@ -87,17 +99,17 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
             <div><b>PDF</b><span>report to share with finance</span></div>
           </div>
         </div>
-        <figure class="roi-report" aria-label={`Example ROI report: ${exIn.samplesPerDay} specimens a day pays back in ${n1(ex.paybackMonths)} months`}>
+        <figure class="roi-report" aria-label={`Example ROI report: ${exIn.samplesPerDay} specimens a day saves ${money(ex.savingsAnnual)} a year`}>
           <div class="roi-report__bar">
             <span class="roi-report__brand">[LABS<span>CUBED</span>] ROI report</span>
             <span class="roi-report__chip">Example · {exIn.samplesPerDay} specimens/day</span>
           </div>
           <div class="roi-report__hero">
-            <span class="roi-report__k">Payback</span>
-            <div class="roi-report__big">{n1(ex.paybackMonths)}<small>months</small></div>
+            <span class="roi-report__k">Saved per year</span>
+            <div class="roi-report__big">{money(ex.savingsAnnual)}</div>
           </div>
           <div class="roi-report__plot">
-          <span class="roi-report__be" style={`left:${(ex.paybackMonths / 60) * 100}%;top:${(CH.zero / CH.h) * 100}%`}>Break-even</span>
+          <span class="roi-report__be" style={`left:100%;top:${(CH.top / CH.h) * 100}%`}>{money(ex.savingsAnnual * 5)} in 5 years</span>
           <svg class="roi-report__chart" viewBox={`0 0 ${CH.w} ${CH.h}`} preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="roiFill" x1="0" y1="0" x2="0" y2="1">
@@ -105,21 +117,20 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
                 <stop offset="1" stop-color="#17ddc5" stop-opacity="0" />
               </linearGradient>
             </defs>
-            <line x1="0" x2={CH.w} y1={CH.zero} y2={CH.zero} class="roi-report__zero" />
             {[12, 24, 36, 48].map((m) => <line x1={CH.x(m)} x2={CH.x(m)} y1="0" y2={CH.h} class="roi-report__grid" />)}
+            <line x1="0" x2={CH.w} y1={CH.h} y2={CH.h} class="roi-report__zero" />
             <path d={CH.area} fill="url(#roiFill)" />
             <path d={CH.line} class="roi-report__line" />
-            <line x1={CH.x(ex.paybackMonths)} x2={CH.x(ex.paybackMonths)} y1={CH.zero} y2={CH.h} class="roi-report__mark" />
-            <circle cx={CH.x(ex.paybackMonths)} cy={CH.zero} r="5" class="roi-report__dot" />
+            <circle cx={CH.w} cy={CH.top} r="5" class="roi-report__dot" />
           </svg>
           </div>
           <div class="roi-report__axis"><span>Today</span><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4</span><span>Year 5</span></div>
           <div class="roi-report__tiles">
-            <div><b>{money(ex.savingsAnnual)}</b><span>saved per year</span></div>
             <div><b>{n1(ex.hoursSavedDaily)} h</b><span>back every day</span></div>
-            <div><b>{money(ex.fiveYear[60].cumulative)}</b><span>net after 5 years</span></div>
+            <div><b>{n1(ex.fteFreed)}</b><span>technicians freed</span></div>
+            <div class="is-quote"><b>Payback</b><span>add your quote</span></div>
           </div>
-          <figcaption class="roi-report__foot">From the model's default inputs. Yours will differ.</figcaption>
+          <figcaption class="roi-report__foot">From the model's default inputs, before the system price. Yours will differ.</figcaption>
         </figure>
       </div>
     </section>
@@ -134,8 +145,8 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
       <ol class="lm-howto lm-mt-48">
         <li><h3>Choose your situation</h3><p>Automating a process you already run, or buying new capacity where the alternative is a manual frame.</p></li>
         <li><h3>Set your daily volume</h3><p>Drag the slider or tap a preset. The hours your team gets back update as you move it.</p></li>
-        <li><h3>Fine-tune if you like</h3><p>Open step 3 to use your own technician cost, manual time per specimen and the investment from your quote.</p></li>
-        <li><h3>Unlock your report</h3><p>Payback months, yearly savings, a 5-year cash-flow chart with break-even and a volume sensitivity chart. Print it or save it as PDF.</p></li>
+        <li><h3>Fine-tune if you like</h3><p>Open step 3 to use your own technician cost and manual time per specimen, and add the price from your quote to see payback.</p></li>
+        <li><h3>Unlock your report</h3><p>Yearly savings and today's cost of manual testing. With your quoted price: payback months, a 5-year cash-flow chart with break-even and a volume sensitivity chart. Print it or save it as PDF.</p></li>
       </ol>
     </PageSection>
 
@@ -242,6 +253,9 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
       </div>
     </PageSection>
 
+    <!-- 07 · Sources -->
+    <SourcesTable rows={SOURCES} intro="Every default and constant in the calculator, with where it comes from. Public figures link to the page they were checked against; LabsCubed's own time studies are internal and marked as such. Change any default to your own figure." checked="Public sources checked December 2026." />
+
     <FAQ items={FAQS} />
     <Related items={RELATED} />
     <Footer />
@@ -260,19 +274,20 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
   .roi-report__k { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
   .roi-report__big { margin-top: 6px; font-size: 76px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
   .roi-report__big small { margin-left: 10px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255,255,255,0.6); }
-  .roi-report__plot { position: relative; margin-top: 20px; }
-  .roi-report__be { position: absolute; transform: translate(-50%, calc(-100% - 12px)); font-size: 11px; font-weight: 600; color: #000; background: var(--lc-teal); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .roi-report__plot { position: relative; margin-top: 16px; }
+  .roi-report__be { position: absolute; transform: translate(-100%, calc(-100% - 12px)); font-size: 11px; font-weight: 600; color: #000; background: var(--lc-teal); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
   .roi-report__chart { display: block; width: 100%; height: 132px; overflow: visible; }
-  .roi-report__zero { stroke: rgba(255,255,255,0.22); stroke-dasharray: 3 4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .roi-report__zero { stroke: rgba(255,255,255,0.22); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .roi-report__grid { stroke: rgba(255,255,255,0.05); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .roi-report__line { fill: none; stroke: var(--lc-teal); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-  .roi-report__mark { stroke: rgba(23,221,197,0.5); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .roi-report__dot { fill: #000; stroke: var(--lc-teal); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
   .roi-report__axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 10px; color: rgba(255,255,255,0.35); }
   .roi-report__tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
   .roi-report__tiles div { background: rgba(255,255,255,0.05); border-radius: 14px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .roi-report__tiles b { font-size: 21px; font-weight: 700; letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .roi-report__tiles span { font-size: 12px; color: rgba(255,255,255,0.55); }
+  .roi-report__tiles div.is-quote { background: rgba(23,221,197,0.08); box-shadow: inset 0 0 0 1px rgba(23,221,197,0.45); }
+  .roi-report__tiles div.is-quote b { color: var(--lc-teal); }
   .roi-report__foot { margin-top: 16px; font-size: 11.5px; color: rgba(255,255,255,0.38); }
   .roi-clip__t { margin: 18px 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--lc-ink); }
   .roi-clip__d { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
@@ -286,7 +301,7 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
     .lm-hero__meta { gap: 20px; }
     .lm-hero__meta b { font-size: 22px; }
     .roi-report__big { font-size: 58px; }
-    .roi-report__chart { height: 104px; }
+    .roi-report__chart { height: 112px; }
     .roi-report__tiles { grid-template-columns: 1fr 1fr; }
     .roi-report__tiles div:last-child { grid-column: 1 / -1; }
     .roi-report__tiles b { font-size: 19px; }
