@@ -2,7 +2,10 @@
    (ConfiguratorFlow.tsx) and the Get a Quote wizard (QuoteWizard.tsx) so the
    two can never drift. Logic mirrors the design handoff's pseudocode exactly:
      isRubber = selection has rubber AND no plastic
-     machine  = dailyIdx === 0 ? CubeGo : isRubber ? CubeOne : CubeTen
+     machine  = isRubber ? CubeOne : CubeTen
+   CubeGo is never recommended (Dec 2026): it is not sold through the website
+   or the quote wizard, only offered by sales as a fallback when a lab does
+   not go ahead with CubeTen/CubeOne, after they have talked it through.
      standard = first selected specimen's standard, else "Multi-standard"
 */
 import { getSample } from './samples';
@@ -69,7 +72,7 @@ export function recommendMachine(selected: string[], dailyIdx: number | null | u
   if (noAnswers || dailyIdx === null || dailyIdx === undefined) {
     return { name: null, standard: null, samples: sel, dailyLabel: null };
   }
-  const name = dailyIdx === 0 ? 'CubeGo' : isRubber ? 'CubeOne' : 'CubeTen';
+  const name = isRubber ? 'CubeOne' : 'CubeTen';
   const standard = sel[0] ? sel[0].standard : 'Multi-standard';
   const daily = DAILY_OPTIONS[dailyIdx];
   return { ...MACHINES[name], standard, samples: sel, dailyLabel: daily ? daily.label : null };
