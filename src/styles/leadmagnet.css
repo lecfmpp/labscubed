@@ -363,3 +363,11 @@
 .lg__add:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .lm-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) { .lg__mates { padding-left: 0; } }
+
+/* ROI calculator: technician cost line (estimated from the visitor's country). */
+.roi__cost { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.6); }
+.roi__cost b { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.roi__cost button { all: unset; cursor: pointer; font-size: 12.5px; color: var(--lc-teal); text-decoration: underline; text-underline-offset: 3px; }
+.roi__cost button:focus-visible, .roi__cost select:focus-visible { outline: 2px solid var(--lc-teal); outline-offset: 2px; }
+.roi__cost select { font: inherit; font-size: 13px; color: #fff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 6px 10px; }
+.roi__cost select option { color: #000; }

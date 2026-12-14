@@ -50,17 +50,17 @@ export interface RoiResult {
 /** Hours in one technician day. The sheet divides by 8 everywhere. */
 export const HOURS_PER_FTE_DAY = 8;
 
-/** What the page starts from: the sheet's own inputs without its prices. LabsCubed does
-    not publish prices (they vary with configuration), so payback appears only once the
-    visitor enters the figure from their own quote. The sheet's columns, prices included,
-    are kept only in scripts/test-roi.mjs, never in code shipped to the browser. */
+/** The sheet's own inputs without its prices. LabsCubed does not publish prices (they
+    vary with configuration) and the page asks for none. The calculator replaces
+    technicianCost with the estimate for the visitor's country (src/lib/techCost.ts);
+    the $70,000 here is the sheet's figure, used for the worked example on the page.
+    'replace' = automate the whole lab (4 min, 200/day); 'new' = replace ageing frames
+    (5 min, 100/day). The sheet's columns, prices included, are kept only in
+    scripts/test-roi.mjs, never in code shipped to the browser. */
 export const PAGE_DEFAULTS: Record<Scenario, RoiInputs> = {
   replace: { scenario: 'replace', technicianCost: 70000, manualMinPerSample: 4, autoSecPerSample: 20, samplesPerDay: 200, machinePrice: 0, manualMachinePrice: 0 },
   new: { scenario: 'new', technicianCost: 70000, manualMinPerSample: 5, autoSecPerSample: 20, samplesPerDay: 100, machinePrice: 0, manualMachinePrice: 0 },
 };
-
-/** True when the visitor has entered a price that leaves something to pay back. */
-export const hasInvestment = (i: RoiInputs) => i.machinePrice > 0 && computeRoi(i).netInvestment > 0;
 
 export function computeRoi(i: RoiInputs): RoiResult {
   const manualHoursDaily = (i.manualMinPerSample * i.samplesPerDay) / 60;                 // B12

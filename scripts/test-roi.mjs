@@ -13,8 +13,8 @@ const { computeRoi, PAGE_DEFAULTS } = await import('data:text/javascript;base64,
 // The sheet's two columns, verbatim (prices included). Kept here, not in src/lib/roi.ts,
 // so the prices never ship to the browser.
 const SHEET_DEFAULTS = {
-  replace: { ...PAGE_DEFAULTS.replace, machinePrice: 129000, manualMachinePrice: 0 },
-  new: { ...PAGE_DEFAULTS.new, machinePrice: 89000, manualMachinePrice: 60000 },
+  replace: { ...PAGE_DEFAULTS.replace, technicianCost: 70000, machinePrice: 129000, manualMachinePrice: 0 },
+  new: { ...PAGE_DEFAULTS.new, technicianCost: 70000, machinePrice: 89000, manualMachinePrice: 60000 },
 };
 const cents = (n) => Math.round(n * 100) / 100;
 const cases = [
