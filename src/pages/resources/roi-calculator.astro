@@ -99,35 +99,39 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
             <div><b>PDF</b><span>report to share with finance</span></div>
           </div>
         </div>
-        <figure class="roi-report" aria-label={`Example ROI report: ${exIn.samplesPerDay} specimens a day saves ${money(ex.savingsAnnual)} a year`}>
+        <figure class="roi-report" data-roi-anim data-w={CH.w} data-h={CH.h} data-top={CH.top} data-annual={ex.savingsAnnual} data-hours={ex.hoursSavedDaily} data-fte={ex.fteFreed} aria-label={`Example ROI report: ${exIn.samplesPerDay} specimens a day saves ${money(ex.savingsAnnual)} a year, ${money(ex.savingsAnnual * 5)} over 5 years`}>
           <div class="roi-report__bar">
             <span class="roi-report__brand">[LABS<span>CUBED</span>] ROI report</span>
             <span class="roi-report__chip">Example · {exIn.samplesPerDay} specimens/day</span>
           </div>
           <div class="roi-report__hero">
-            <span class="roi-report__k">Saved per year</span>
-            <div class="roi-report__big">{money(ex.savingsAnnual)}</div>
+            <span class="roi-report__k">Saved over 5 years</span>
+            <div class="roi-report__big" data-roi-big>{money(ex.savingsAnnual * 5)}</div>
+            <div class="roi-report__rate">{money(ex.savingsAnnual)} a year in technician time</div>
           </div>
           <div class="roi-report__plot">
-          <span class="roi-report__be" style={`left:100%;top:${(CH.top / CH.h) * 100}%`}>{money(ex.savingsAnnual * 5)} in 5 years</span>
+          <span class="roi-report__be" data-roi-chip aria-hidden="true" style={`left:100%;top:${(CH.top / CH.h) * 100}%`}>After 5 years</span>
           <svg class="roi-report__chart" viewBox={`0 0 ${CH.w} ${CH.h}`} preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="roiFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#17ddc5" stop-opacity="0.32" />
                 <stop offset="1" stop-color="#17ddc5" stop-opacity="0" />
               </linearGradient>
+              <clipPath id="roiReveal" clipPathUnits="userSpaceOnUse"><rect data-roi-clip x="-4" y="-10" width={CH.w + 8} height={CH.h + 20} /></clipPath>
             </defs>
             {[12, 24, 36, 48].map((m) => <line x1={CH.x(m)} x2={CH.x(m)} y1="0" y2={CH.h} class="roi-report__grid" />)}
             <line x1="0" x2={CH.w} y1={CH.h} y2={CH.h} class="roi-report__zero" />
-            <path d={CH.area} fill="url(#roiFill)" />
-            <path d={CH.line} class="roi-report__line" />
-            <circle cx={CH.w} cy={CH.top} r="5" class="roi-report__dot" />
+            <g clip-path="url(#roiReveal)">
+              <path d={CH.area} fill="url(#roiFill)" />
+              <path d={CH.line} class="roi-report__line" />
+            </g>
+            <circle data-roi-dot cx={CH.w} cy={CH.top} r="5" class="roi-report__dot" />
           </svg>
           </div>
           <div class="roi-report__axis"><span>Today</span><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4</span><span>Year 5</span></div>
           <div class="roi-report__tiles">
-            <div><b>{n1(ex.hoursSavedDaily)} h</b><span>back every day</span></div>
-            <div><b>{n1(ex.fteFreed)}</b><span>technicians freed</span></div>
+            <div><b data-roi-hours>{n1(ex.hoursSavedDaily)} h</b><span>back every day</span></div>
+            <div><b data-roi-fte>{n1(ex.fteFreed)}</b><span>technicians freed</span></div>
             <div class="is-quote"><b>Payback</b><span>add your quote</span></div>
           </div>
           <figcaption class="roi-report__foot">From the model's default inputs, before the system price. Yours will differ.</figcaption>
@@ -262,6 +266,83 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
   </main>
 </Base>
 
+<script>
+  /* Hero report: the 5-year savings curve grows as the visitor scrolls, and the
+     big figure (cumulative savings) grows with it. Hours and technicians count up
+     once when the card comes into view. The server
+     renders the finished state, so no-JS and reduced-motion visitors see it whole. */
+  const fig = document.querySelector<HTMLElement>('[data-roi-anim]');
+  if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const d = fig.dataset;
+    const w = +d.w!, h = +d.h!, top = +d.top!, annual = +d.annual!, hours = +d.hours!, fte = +d.fte!;
+    const total = annual * 5;
+    const plot = fig.querySelector<HTMLElement>('.roi-report__plot')!;
+    const clip = fig.querySelector<SVGRectElement>('[data-roi-clip]')!;
+    const dot = fig.querySelector<SVGCircleElement>('[data-roi-dot]')!;
+    const chip = fig.querySelector<HTMLElement>('[data-roi-chip]')!;
+    const big = fig.querySelector<HTMLElement>('[data-roi-big]')!;
+    const hoursEl = fig.querySelector<HTMLElement>('[data-roi-hours]')!;
+    const fteEl = fig.querySelector<HTMLElement>('[data-roi-fte]')!;
+    const usd = (v: number) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    const one = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const FLOOR = 0.04; // a sliver of curve is visible before any scroll
+
+    const drawChart = (p: number) => {
+      const m = p * 60, v = (annual / 12) * m;
+      const x = p * w, y = h - (v / total) * (h - top);
+      clip.setAttribute('width', String(x + 4));
+      dot.setAttribute('cx', String(x));
+      dot.setAttribute('cy', String(y));
+      chip.style.left = `${p * 100}%`;
+      chip.style.top = `${(y / h) * 100}%`;
+      chip.style.transform = `translate(${-p * 100}%, calc(-100% - 12px))`;
+      const mo = Math.max(1, Math.round(m));
+      chip.textContent = p > 0.995 ? 'After 5 years'
+        : m < 11.5 ? `After ${mo} month${mo > 1 ? 's' : ''}`
+        : `After ${one(m / 12)} years`;
+      big.textContent = usd(v);
+    };
+
+    // Scroll progress: 0 when the chart's bottom edge reaches the bottom of the
+    // viewport (or at the top of the page, if it is already visible), 1 after
+    // another ~third of a screen of scrolling.
+    const target = () => {
+      const r = plot.getBoundingClientRect();
+      const start = Math.max(0, r.bottom + scrollY - innerHeight);
+      const p = (scrollY - start) / (innerHeight * 0.3);
+      return FLOOR + (1 - FLOOR) * Math.min(1, Math.max(0, p));
+    };
+    let cur = 0, raf = 0;
+    const tick = () => {
+      const t = target();
+      cur += (t - cur) * 0.18;
+      if (Math.abs(t - cur) < 0.001) cur = t;
+      drawChart(cur);
+      raf = cur === t ? 0 : requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    drawChart(0);
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    kick();
+
+    // Count-up of the daily figures, once, when the card is first seen.
+    const count = () => {
+      const t0 = performance.now(), dur = 1100;
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        hoursEl.textContent = `${one(hours * e)} h`;
+        fteEl.textContent = one(fte * e);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    hoursEl.textContent = '0.0 h'; fteEl.textContent = '0.0';
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); count(); } }, { threshold: 0.4 });
+    io.observe(fig);
+  }
+</script>
+
 <style>
   .roi-hl { color: var(--lc-teal); }
   .roi-report { margin: 0; background: linear-gradient(180deg, #111214, #0a0a0b); border-radius: 24px; padding: 26px 28px 24px;
@@ -273,9 +354,10 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
   .roi-report__hero { margin-top: 22px; }
   .roi-report__k { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
   .roi-report__big { margin-top: 6px; font-size: 76px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+  .roi-report__rate { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.55); }
   .roi-report__big small { margin-left: 10px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255,255,255,0.6); }
   .roi-report__plot { position: relative; margin-top: 16px; }
-  .roi-report__be { position: absolute; transform: translate(-100%, calc(-100% - 12px)); font-size: 11px; font-weight: 600; color: #000; background: var(--lc-teal); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .roi-report__be { position: absolute; font-variant-numeric: tabular-nums; transform: translate(-100%, calc(-100% - 12px)); font-size: 11px; font-weight: 600; color: #000; background: var(--lc-teal); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
   .roi-report__chart { display: block; width: 100%; height: 132px; overflow: visible; }
   .roi-report__zero { stroke: rgba(255,255,255,0.22); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .roi-report__grid { stroke: rgba(255,255,255,0.05); stroke-width: 1; vector-effect: non-scaling-stroke; }
