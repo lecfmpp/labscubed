@@ -15,7 +15,7 @@ import Related from '../../components/resource/Related.astro';
 import RoiCalculator from '../../islands/RoiCalculator.tsx';
 import RealClip from '../../components/leadmagnet/RealClip.astro';
 import SourcesTable, { type SourceRow } from '../../components/leadmagnet/SourcesTable.astro';
-import { computeRoi, SHEET_DEFAULTS } from '../../lib/roi';
+import { computeRoi, PAGE_DEFAULTS } from '../../lib/roi';
 import '../../styles/blog-assets.css';
 import '../../styles/leadmagnet.css';
 
@@ -25,8 +25,8 @@ const description =
   'Estimate how many technician hours automated tensile testing gives back to your lab every day, and how many months it takes to pay for itself. Free, instant, built from customer time studies.';
 
 // Worked example on the page = the spreadsheet's own first column.
-const ex = computeRoi(SHEET_DEFAULTS.replace);
-const exIn = SHEET_DEFAULTS.replace;
+const ex = computeRoi(PAGE_DEFAULTS.replace);
+const exIn = PAGE_DEFAULTS.replace;
 
 const FAQS: [string, string][] = [
   ['Where do the default numbers come from?', 'The technician cost and the manual time per specimen come from time studies with current LabsCubed customers. Manual time covers measuring, typing in dimensions, loading, attaching the extensometer, running, unloading and recording one specimen: 4 to 5 minutes is typical. Change any default to your own figure in step 3.'],
@@ -61,8 +61,7 @@ const SOURCES: SourceRow[] = [
   { data: 'Operator time with automation (default)', value: '20 s per specimen', source: 'LabsCubed: time to place one specimen in the CubeTen tray (see the footage above). Internal measurement, not published.' },
   { data: 'Hours in a technician-day', value: '8 h', source: 'Model convention: one full-time technician-day.' },
   { data: 'Specimens per day (default)', value: '200 (existing process), 100 (buying new)', source: 'Worked examples in the LabsCubed ROI model. Replace with your own volume.' },
-  { data: 'Automated system price (default)', value: '$129,000 (existing process), $89,000 (buying new)', source: 'LabsCubed indicative figures for the model\'s two scenarios. Not a price offer; use the figure from your quote.' },
-  { data: 'Manual frame price (default, buying new)', value: '$60,000', source: 'LabsCubed indicative figure for a comparable manual frame. Use your own quote.' },
+  { data: 'System and manual frame prices', value: 'No default: you enter them', source: 'LabsCubed does not publish prices, which vary with configuration. Payback appears only once you enter the figures from your own quotes.' },
 ];
 const n1 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const n2 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
@@ -79,7 +78,7 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
           <nav class="lm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources">Resources</a> / ROI calculator</nav>
           <span class="lm-eyebrow">Free tool · 60 seconds</span>
           <h1 class="lm-hero__h1">What is manual testing really costing your lab.</h1>
-          <p class="lm-hero__sub">Move one slider and see how many technician hours automated tensile testing gives back every day. Then unlock your payback in months, yearly savings and a five-year cash-flow chart.</p>
+          <p class="lm-hero__sub">Move one slider and see how many technician hours automated tensile testing gives back every day. Then unlock your yearly savings and, with the price from your quote, payback in months and a five-year cash-flow chart.</p>
           <div class="lm-hero__ctas">
             <Button variant="primary" href="#calculator">Calculate my ROI</Button>
             <Button variant="ghost" arrow={false} href="#how-it-works">How it is calculated</Button>
@@ -107,8 +106,8 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
       <ol class="lm-howto lm-mt-48">
         <li><h3>Choose your situation</h3><p>Automating a process you already run, or buying new capacity where the alternative is a manual frame.</p></li>
         <li><h3>Set your daily volume</h3><p>Drag the slider or tap a preset. The hours your team gets back update as you move it.</p></li>
-        <li><h3>Fine-tune if you like</h3><p>Open step 3 to use your own technician cost, manual time per specimen and the investment from your quote.</p></li>
-        <li><h3>Unlock your report</h3><p>Payback months, yearly savings, a 5-year cash-flow chart with break-even and a volume sensitivity chart. Print it or save it as PDF.</p></li>
+        <li><h3>Fine-tune if you like</h3><p>Open step 3 to use your own technician cost and manual time per specimen, and add the price from your quote to see payback.</p></li>
+        <li><h3>Unlock your report</h3><p>Yearly savings and today's cost of manual testing. With your quoted price: payback months, a 5-year cash-flow chart with break-even and a volume sensitivity chart. Print it or save it as PDF.</p></li>
       </ol>
     </PageSection>
 

@@ -8,8 +8,14 @@ import ts from 'typescript';
 
 const src = readFileSync(fileURLToPath(new URL('../src/lib/roi.ts', import.meta.url)), 'utf8');
 const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 } }).outputText;
-const { computeRoi, SHEET_DEFAULTS } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+const { computeRoi, PAGE_DEFAULTS } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
 
+// The sheet's two columns, verbatim (prices included). Kept here, not in src/lib/roi.ts,
+// so the prices never ship to the browser.
+const SHEET_DEFAULTS = {
+  replace: { ...PAGE_DEFAULTS.replace, machinePrice: 129000, manualMachinePrice: 0 },
+  new: { ...PAGE_DEFAULTS.new, machinePrice: 89000, manualMachinePrice: 60000 },
+};
 const cents = (n) => Math.round(n * 100) / 100;
 const cases = [
   { name: 'Sheet column B (replacing existing machine)', input: SHEET_DEFAULTS.replace,

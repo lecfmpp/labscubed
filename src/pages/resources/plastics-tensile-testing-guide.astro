@@ -24,6 +24,7 @@ import RealClip from '../../components/leadmagnet/RealClip.astro';
 import LabHealthCheck from '../../islands/LabHealthCheck.tsx';
 import CrossSectionSim from '../../islands/CrossSectionSim.tsx';
 import GuideGate from '../../islands/GuideGate.tsx';
+import SourcesTable, { type SourceRow } from '../../components/leadmagnet/SourcesTable.astro';
 import { Sample, getSample } from '../../lib/samples';
 import '../../styles/blog-assets.css';
 import '../../styles/leadmagnet.css';
@@ -36,6 +37,33 @@ const description =
 const d638 = getSample('astm-d638-i');
 const iso = getSample('iso-527-1a');
 const PX = 300 / 170; // same px/mm for both: true relative scale (longest = 170 mm → 300 px)
+
+
+// Every figure on this page, its source and how far it has been checked (Sources section).
+// Status words: checked in the current edition / summary by an instrument maker or lab /
+// being verified against the licensed text. Keep in step with
+// labscubedportal docs/lead-magnets/plastics-tensile-guide-checks.md.
+const SOURCES: SourceRow[] = [
+  { data: 'Current editions', value: 'ASTM D638-22; ISO 527-1:2019; ISO 527-2:2025 (A1/A2 replace 1A/1B, per ISO 20753)', source: 'Checked in the current edition (public sample). ASTM and ISO catalogue pages and the ISO 527-2:2025 foreword.', urls: ['https://store.astm.org/d0638-22.html', 'https://www.iso.org/standard/75824.html', 'https://www.iso.org/standard/85822.html'] },
+  { data: 'D638 scope', value: 'Thickness up to 14 mm', source: 'Checked in the current edition (public sample). ASTM D638-22 abstract, 1.2.', urls: ['https://store.astm.org/d0638-22.html'] },
+  { data: 'D638 Type I specimen', value: '165 mm overall, 13 mm narrow width, 3.2 mm thick; 50 mm gauge length', source: 'Instrument-maker or lab summary of the standard. ASTM D638, Figure 1.', urls: ['https://www.shimadzu.com/an/industries/chemicals/film/plastics-astm-d638/'] },
+  { data: 'ISO A1 specimen: width', value: '10 mm narrow width', source: 'Checked in the current edition (public sample). ISO 20753:2023, 5.4.2 (A1 and A2 central section).', urls: ['https://cdn.standards.iteh.ai/samples/83642/3f31c860b40e4957b873a9fabbf2153d/ISO-20753-2023.pdf'] },
+  { data: 'ISO A1 specimen: length and thickness', value: '170 mm overall, 4 mm thick', source: 'Being verified against the licensed text; older-edition value. ISO 527-2:2025, 6.1 / ISO 20753; same as the former type 1A.', urls: ['https://www.shimadzu.com/an/industries/chemicals/film/plastics-iso-527/', 'https://cdn.standards.iteh.ai/samples/83642/3f31c860b40e4957b873a9fabbf2153d/ISO-20753-2023.pdf'] },
+  { data: 'ISO A1 gauge length', value: '75 mm preferred; 50 mm acceptable for quality control', source: 'Checked in the current edition (public sample). ISO 527-2:2025, 5.2.', urls: ['https://standards.iteh.ai/catalog/standards/iso/9d55cbc8-5096-4e1e-bb26-ce74eea5c4d9/iso-527-2-2025'] },
+  { data: 'ISO modulus test speed', value: '1 mm/min for A1 and A2', source: 'Instrument-maker or lab summary of the standard. ISO 527-2, test speed.', urls: ['https://www.zwickroell.com/industries/plastics/thermoplastics-and-thermosetting-molding-materials/tensile-test-iso-527-1-2/'] },
+  { data: 'D638 test speed', value: 'Lowest speed in Table 1 giving rupture in 0.5 to 5 min (5 mm/min for Type I, II, III rigid; 1 mm/min for Type V)', source: 'Checked in the current edition (public sample). ASTM D638-22, 8.2 and Table 1.', urls: ['https://standards.iteh.ai/catalog/standards/astm/6dbe2766-d0fa-4a6a-b3b0-120d9a626fb9/astm-d638-22'] },
+  { data: 'D638 modulus', value: 'Slope of the initial linear portion, with toe compensation', source: 'Checked in the current edition (public sample). ASTM D638-22, 11.1 and 11.4; Annex A1.', urls: ['https://standards.iteh.ai/catalog/standards/astm/6dbe2766-d0fa-4a6a-b3b0-120d9a626fb9/astm-d638-22'] },
+  { data: 'ISO modulus', value: 'Chord between 0.05 % and 0.25 % strain, or regression over that range', source: 'Checked in the current edition (public sample). ISO 527-1:2019, 10.3.2 and 10.3.3 (catalogue and table of contents).', urls: ['https://www.iso.org/standard/75824.html'] },
+  { data: 'D638 extensometer for modulus', value: 'ASTM E83 Class B-2', source: 'Instrument-maker or lab summary of the standard. ASTM D638, apparatus.', urls: ['https://www.shimadzu.com/an/industries/chemicals/film/plastics-astm-d638/'] },
+  { data: 'ISO extensometer for modulus', value: '±1 µm for gauge lengths of 50 mm or less', source: 'Checked in the current edition (public sample). ISO 527-1:2019 foreword (public preview).', urls: ['https://www.iso.org/standard/75824.html'] },
+  { data: 'D638 number of specimens', value: 'At least 5 (isotropic); 5 normal and 5 parallel to the principal axis (anisotropic)', source: 'Checked in the current edition (public sample). ASTM D638-22, 7.1 and 7.2.', urls: ['https://standards.iteh.ai/catalog/standards/astm/6dbe2766-d0fa-4a6a-b3b0-120d9a626fb9/astm-d638-22'] },
+  { data: 'ISO number of specimens', value: 'At least 5 per direction and property', source: 'Being verified against the licensed text; older-edition value. ISO 527-1:2019, 7.1.', urls: ['https://www.iso.org/standard/75824.html'] },
+  { data: 'D638 conditioning', value: 'D618 Procedure A: 23 °C, 50 % RH, at least 40 h (7 mm or less), 88 h (over 7 mm)', source: 'Checked in the current edition (public sample). D638-22, 9.1 requires D618 Procedure A. The hours are from a test lab summary of D618-21.', urls: ['https://standards.iteh.ai/catalog/standards/astm/6dbe2766-d0fa-4a6a-b3b0-120d9a626fb9/astm-d638-22', 'https://infinitalab.com/services/astm-d618-plastic-specimen-conditioning-testing/', 'https://store.astm.org/d0618-21.html'] },
+  { data: 'ISO conditioning', value: 'ISO 291: 23 °C / 50 % RH, at least 88 h unless specified; test in the same atmosphere', source: 'Checked in the current edition (public sample). ISO 291:2008, 8.1 and 8.2 (public sample).', urls: ['https://cdn.standards.iteh.ai/samples/50572/3ac8b9356c634588b016bbcffd911821/ISO-291-2008.pdf'] },
+  { data: 'ISO preload', value: 'Prestrain of 0.05 % or less', source: 'Being verified against the licensed text; older-edition value. ISO 527-1:2019, 9.4.', urls: ['https://www.iso.org/standard/75824.html'] },
+  { data: 'Specimen dimensions', value: 'Measured at the centre and near both ends of the gauge length, mean used (ISO 16012)', source: 'Being verified against the licensed text; older-edition value. ISO 527-1:2019, 9.2.', urls: ['https://www.iso.org/standard/75824.html'] },
+  { data: 'Invalid breaks', value: 'Breaks outside the gauge length discarded and replaced; no other data excluded', source: 'Being verified against the licensed text; older-edition value. ISO 527-1:2019, 7.2–7.3.', urls: ['https://www.iso.org/standard/75824.html'] },
+];
 
 const DIFFS: [string, string, string][] = [
   ['Preferred specimen', 'Type I · 165 mm overall, 13 mm narrow width, 3.2 mm thick', 'A1 (formerly 1A) · 170 mm overall, 10 mm narrow width, 4 mm thick'],
@@ -165,7 +193,7 @@ const e1 = 0.05, e2 = 0.25;
       <div class="lm-head">
         <div class="lm-kicker">Specimens · true relative scale</div>
         <h2 class="lm-h2" id="specimens">Two preferred specimens. Close, but not the same.</h2>
-        <p class="lm-lead">ASTM D638 Type I and ISO 527-2 Type 1A, drawn from the standard geometry at the same scale. A 3 mm difference in narrow width and 25 mm in gauge length is enough to keep the two data sets apart.</p>
+        <p class="lm-lead">ASTM D638 Type I and ISO 527-2 Type A1 (formerly 1A), drawn from the standard geometry at the same scale. A 3 mm difference in narrow width and 25 mm in gauge length is enough to keep the two data sets apart.</p>
       </div>
       <div class="lm-grid-2 lm-mt-48">
         <div class="lm-card" style="padding:36px;">
@@ -176,7 +204,7 @@ const e1 = 0.05, e2 = 0.25;
         </div>
         <div class="lm-card" style="padding:36px;">
           <div class="lm-kicker">ISO 527-2</div>
-          <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em;margin-top:6px;">Type 1A <span style="font-size:15px;font-weight:400;color:var(--text-muted);">· A1 in the 2025 edition</span></div>
+          <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em;margin-top:6px;">Type A1 <span style="font-size:15px;font-weight:400;color:var(--text-muted);">· formerly 1A</span></div>
           <div style="margin-top:28px;"><Sample spec={iso} callouts pxPerMm={PX} style={{ maxWidth: "100%", height: "auto" }} /></div>
           <p class="lm-caption">{iso.geom.LO} mm overall · {iso.geom.W} mm narrow width · {iso.geom.G} mm gauge · {iso.thickness}</p>
         </div>
@@ -312,6 +340,9 @@ const e1 = 0.05, e2 = 0.25;
         </div>
       </div>
     </PageSection>
+
+    <!-- 09 · Sources -->
+    <SourcesTable rows={SOURCES} intro="Every standard figure on this page, the clause it comes from and the public page it was checked against. ASTM and ISO texts are sold under licence, so we check against their public samples and catalogue pages first; rows marked as being verified use an older edition's value until the licensed text confirms it. The standards remain the governing documents." checked="Public sources checked December 2026." />
 
     <FAQ items={FAQS} />
     <Related items={RELATED} />
