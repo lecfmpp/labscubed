@@ -93,6 +93,25 @@ function DailyHoursBars({ manual, auto }: { manual: number; auto: number }) {
   );
 }
 
+/* ---- volume: batches × specimens per batch ------------------------------ */
+function Stepper({ label, hint, value, onChange, min, max }: { label: string; hint: string; value: number; onChange: (n: number) => void; min: number; max: number }) {
+  const [text, setText] = React.useState(String(value));
+  React.useEffect(() => { setText(String(value)); }, [value]);
+  const commit = (t: string) => { const n = Math.round(parseFloat(t)); if (Number.isFinite(n)) onChange(clamp(n, min, max)); else setText(String(value)); };
+  return (
+    <div className="roi__stepper">
+      <span className="roi__stepper-l">{label}</span>
+      <div className="roi__stepper-c">
+        <button type="button" aria-label={`Fewer: ${label}`} onClick={() => onChange(clamp(value - 1, min, max))} disabled={value <= min}>−</button>
+        <input inputMode="numeric" aria-label={label} value={text} onChange={(e) => setText(e.target.value)} onBlur={(e) => commit(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') commit((e.target as HTMLInputElement).value); }} />
+        <button type="button" aria-label={`More: ${label}`} onClick={() => onChange(clamp(value + 1, min, max))} disabled={value >= max}>+</button>
+      </div>
+      <span className="roi__stepper-h">{hint}</span>
+    </div>
+  );
+}
+
 /* ---- why are you buying ------------------------------------------------- */
 // Both paths buy a new automated system; they differ in why, which sets the
 // default manual time and what the report stresses. Keys stay 'replace' / 'new'
@@ -122,6 +141,8 @@ export default function RoiCalculator() {
   const [countryKnown, setCountryKnown] = React.useState(false);
   const [pickCountry, setPickCountry] = React.useState(false);
   const [inp, setInp] = React.useState<RoiInputs>({ ...PAGE_DEFAULTS.replace, technicianCost: techCostFor(FALLBACK_ISO).usd });
+  const [batches, setBatches] = React.useState(40);
+  const [perBatch, setPerBatch] = React.useState(5);
   const [advanced, setAdvanced] = React.useState(false);
   const [unlocked, setUnlocked] = React.useState<{ name?: string } | null>(null);
   const [thinking, setThinking] = React.useState<LeadFields | null>(null);
@@ -150,18 +171,20 @@ export default function RoiCalculator() {
     setInp((p) => ({ ...p, scenario: s, manualMinPerSample: PAGE_DEFAULTS[s].manualMinPerSample }));
   };
   const set = (k: keyof RoiInputs) => (v: number) => setInp((p) => ({ ...p, [k]: v }));
+  // Specimens a day = batches (or materials) tested a day × specimens per batch.
+  React.useEffect(() => { setInp((p) => ({ ...p, samplesPerDay: batches * perBatch })); }, [batches, perBatch]);
 
   const r = computeRoi(inp);
   const m = MACHINE[material];
   const why = WHY[scenario];
   const tc = techCostFor(country);
-  const fill = `${((inp.samplesPerDay - 10) / (400 - 10)) * 100}%`;
   const volumeLabel = inp.samplesPerDay < 20 ? '1–19 samples/day' : inp.samplesPerDay <= 50 ? '20–50 samples/day' : inp.samplesPerDay <= 150 ? '51–150 samples/day' : '150+ samples/day';
   const costLine = countryKnown || country !== FALLBACK_ISO ? `estimated for ${tc.country}` : `US estimate`;
 
   const toolPayload = () => ({
     material, machine: m.name, inputs: { ...inp, machinePrice: 0, manualMachinePrice: 0 },
     techCost: { country: tc.country, iso2: tc.iso2, usd: tc.usd },
+    volume: { batches, perBatch },
     results: {
       manualHoursDaily: +r.manualHoursDaily.toFixed(2), autoHoursDaily: +r.autoHoursDaily.toFixed(2), hoursSavedDaily: +r.hoursSavedDaily.toFixed(2),
       savingsAnnual: +r.savingsAnnual.toFixed(2), paybackMonths: null, netInvestment: null,
@@ -197,18 +220,15 @@ export default function RoiCalculator() {
           <section className="roi__step" aria-labelledby="roi-s2">
             <div className="roi__stepn">Step 2 of 3</div>
             <h3 id="roi-s2" className="roi__steph">How many specimens do you test a day?</h3>
-            <p className="roi__stepd">Tensile or tear specimens, across all shifts. This is the number that moves the result most.</p>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginTop: 18 }}>
-              <span className="roi__vol">{inp.samplesPerDay}</span>
-              <span style={{ fontSize: 15, color: 'var(--text-muted)' }}>specimens / day</span>
+            <p className="roi__stepd">Count the batches, lots or materials you test on a normal day, across all shifts, and how many specimens you pull from each.</p>
+            <div className="roi__steppers">
+              <Stepper label="Batches or materials a day" hint="Each lot, compound or material you test" value={batches} onChange={setBatches} min={1} max={200} />
+              <Stepper label="Specimens per batch" hint="ASTM D638 calls for at least 5" value={perBatch} onChange={setPerBatch} min={1} max={50} />
             </div>
-            <input className="lm-range" type="range" min={10} max={400} step={5} value={inp.samplesPerDay} style={{ ['--fill' as any]: fill, marginTop: 18 }}
-              aria-label="Specimens per day" onChange={(e) => set('samplesPerDay')(+e.target.value)} />
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--text-muted)', marginTop: 8 }}><span>10</span><span>400</span></div>
-            <div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap' }}>
-              {[25, 50, 100, 200].map((n) => (
-                <button key={n} type="button" className="roi__chip" aria-pressed={inp.samplesPerDay === n} onClick={() => set('samplesPerDay')(n)}>{n}/day</button>
-              ))}
+            <div className="roi__eq" aria-live="polite">
+              <span>{batches}</span><i>×</i><span>{perBatch}</span><i>=</i>
+              <b className="roi__vol">{inp.samplesPerDay}</b>
+              <span className="roi__eq-u">specimens / day</span>
             </div>
           </section>
 
