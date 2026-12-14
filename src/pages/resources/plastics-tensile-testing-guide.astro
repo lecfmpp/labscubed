@@ -144,7 +144,7 @@ const e1 = 0.05, e2 = 0.25;
         <div>
           <nav class="lm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources">Resources</a> / Plastics tensile testing guide</nav>
           <span class="lm-eyebrow">Free guide · 2-minute assessment</span>
-          <h1 class="lm-hero__h1">Same grade. Two labs. Two different numbers.</h1>
+          <h1 class="lm-hero__h1">Same grade. Two labs. <span class="lm-hl">Two different numbers.</span></h1>
           <p class="lm-hero__sub">Most tensile disagreements don't come from the material. They come from the method. Score your ASTM D638 / ISO 527 process against the ten errors that cause them, then get the guide that fixes each one.</p>
           <div class="lm-hero__ctas">
             <Button variant="primary" href="#health-check">Score my lab</Button>
@@ -157,14 +157,16 @@ const e1 = 0.05, e2 = 0.25;
           </div>
         </div>
         <div style="position:relative;display:flex;justify-content:center;">
-          <div class="lm-cover" aria-label="Guide cover">
-            <span class="lm-cover__page" aria-hidden="true"></span>
-            <div class="lm-cover__brand">[LABS<span>CUBED</span>]</div>
-            <div class="lm-cover__tag">Technical guide</div>
-            <p class="lm-cover__t">Tensile testing of plastics to ASTM D638 and ISO 527</p>
-            <p class="lm-cover__s">Specimen preparation, test speeds, common errors and where automation helps</p>
-            <div class="lm-cover__spec"><Sample spec={d638} callouts style={{ width: "100%", height: "auto" }} /></div>
-            <div class="lm-cover__foot"><span>ASTM D638-22 · ISO 527-2:2025</span><span>labscubed.com</span></div>
+          <div class="lm-tablet" aria-label="Guide cover shown on a tablet">
+            <span class="lm-tablet__cam" aria-hidden="true"></span>
+            <div class="lm-tablet__screen">
+              <img class="lm-tablet__art" src="/assets/img/resources/plastics-tensile-guide-cover.webp" width="800" height="1067" alt="" decoding="async" />
+              <div class="lm-cover__brand">[LABS<span>CUBED</span>]</div>
+              <div class="lm-cover__tag">Technical guide · Free PDF</div>
+              <p class="lm-cover__t">Tensile testing of plastics to ASTM D638 and ISO 527</p>
+              <p class="lm-cover__s">Specimen preparation, test speeds, common errors and where automation helps</p>
+              <div class="lm-cover__stds"><span>ASTM D638-22</span><span>ISO 527-2:2025</span></div>
+            </div>
           </div>
         </div>
       </div>

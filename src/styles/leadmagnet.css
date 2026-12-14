@@ -20,6 +20,7 @@
 .lm-eyebrow { display: inline-flex; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.78); border-radius: var(--radius-badge);
   padding: 5px 12px; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1; }
 .lm-hero__h1 { font-weight: 700; font-size: 64px; line-height: 1.06; letter-spacing: -0.03em; margin: 22px 0 0; text-wrap: balance; }
+.lm-hl { color: var(--lc-teal); }
 .lm-hero__sub { margin: 24px 0 0; max-width: 600px; font-weight: 300; font-size: 19px; line-height: 1.55; color: var(--text-inverse-muted); text-wrap: pretty; }
 .lm-hero__ctas { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
 .lm-hero__meta { display: flex; gap: 28px; margin-top: 44px; flex-wrap: wrap; }
@@ -207,6 +208,30 @@
 .lm-cover__foot { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--lc-line-strong); display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); }
 .lm-cover__page { position: absolute; z-index: -1; inset: 0; border-radius: 10px; background: #e9e9ec; transform: translate(14px, 10px) rotate(3deg); }
 
+/* Tablet mockup: the guide cover shown flat on an iPad-style device (no tilt).
+   The screen art is the real CubeTen product render
+   (plastics-tensile-guide-cover.webp, 3:4, no text in the image); brand,
+   title and standards are live HTML on top. */
+.lm-tablet { position: relative; width: 100%; max-width: 400px; justify-self: center; box-sizing: border-box; padding: 16px;
+  border-radius: 34px; background: #0c0d0f;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10), inset 0 0 0 3px #1b1d20, 0 0 0 1.5px #3a3d42, 0 0 0 2.5px #1a1b1e,
+    0 40px 90px rgba(0,0,0,0.6), 0 12px 30px rgba(0,0,0,0.45); }
+.lm-tablet__cam { position: absolute; top: 7px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #2c3440, #0a0c0f 70%); box-shadow: 0 0 0 1px rgba(255,255,255,0.05); }
+.lm-tablet__screen { position: relative; isolation: isolate; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden; background: #07090a; color: #fff;
+  padding: 28px 26px; box-sizing: border-box; display: flex; flex-direction: column; }
+.lm-tablet__art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.lm-tablet__screen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent 35%); }
+.lm-tablet .lm-cover__brand { color: #fff; }
+.lm-tablet .lm-cover__brand span { color: #3F9C8C; }
+.lm-tablet .lm-cover__tag { margin-top: 26px; color: rgba(255,255,255,0.55); }
+.lm-tablet .lm-cover__t { color: #fff; font-size: 25px; text-wrap: balance; }
+.lm-tablet .lm-cover__s { color: rgba(255,255,255,0.62); max-width: 32ch; }
+.lm-cover__stds { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.lm-cover__stds span { font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; padding: 5px 8px; border-radius: 999px;
+  color: #bfe7df; border: 1px solid rgba(63,156,140,0.7); background: rgba(63,156,140,0.14); }
+
 /* ---- Responsive ---------------------------------------------------------- */
 @media (max-width: 960px) {
   .lm-hero__inner { grid-template-columns: 1fr; padding: 132px 40px 80px; }
@@ -232,6 +257,12 @@
   .hc__q { padding: 22px; }
   .lm-cover { max-width: 280px; padding: 24px 22px; }
   .lm-cover__t { font-size: 20px; }
+  .lm-tablet { max-width: 300px; padding: 12px; border-radius: 28px; }
+  .lm-tablet__cam { top: 5px; }
+  .lm-tablet__screen { padding: 20px 18px; border-radius: 17px; }
+  .lm-tablet .lm-cover__tag { margin-top: 18px; }
+  .lm-tablet .lm-cover__t { font-size: 19px; }
+  .lm-tablet .lm-cover__s { display: none; }
   .lm-tiles { grid-template-columns: 1fr; }
   .lm-lock__ghost .lm-tile:nth-child(n+3) { display: none; }
 }
