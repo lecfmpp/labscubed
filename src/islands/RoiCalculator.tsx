@@ -252,7 +252,7 @@ export default function RoiCalculator() {
               <span>Technician cost <b>{usd(inp.technicianCost)}/yr</b>, {costLine} (salary + employer costs)</span>
               {pickCountry ? (
                 <select aria-label="Country of your lab" value={country} onChange={(e) => { applyCountry(e.target.value); setCountryKnown(true); setPickCountry(false); }}>
-                  {TECH_COSTS.map((c) => <option key={c.iso2} value={c.iso2}>{c.country}</option>)}
+                  {[...TECH_COSTS].sort((a, b) => a.country.localeCompare(b.country)).map((c) => <option key={c.iso2} value={c.iso2}>{c.country}</option>)}
                 </select>
               ) : (
                 <button type="button" onClick={() => setPickCountry(true)}>Not your country?</button>
