@@ -20,6 +20,7 @@
 .lm-eyebrow { display: inline-flex; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.78); border-radius: var(--radius-badge);
   padding: 5px 12px; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1; }
 .lm-hero__h1 { font-weight: 700; font-size: 64px; line-height: 1.06; letter-spacing: -0.03em; margin: 22px 0 0; text-wrap: balance; }
+.lm-hl { color: var(--lc-teal); }
 .lm-hero__sub { margin: 24px 0 0; max-width: 600px; font-weight: 300; font-size: 19px; line-height: 1.55; color: var(--text-inverse-muted); text-wrap: pretty; }
 .lm-hero__ctas { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
 .lm-hero__meta { display: flex; gap: 28px; margin-top: 44px; flex-wrap: wrap; }
