@@ -1,4 +1,4 @@
-/* RoiCalculator — /roi-calculator. Guyth's ROI spreadsheet as a three-step
+/* RoiCalculator — /resources/roi-calculator. Guyth's ROI spreadsheet as a three-step
    interactive tool. The math lives in src/lib/roi.ts (cell-by-cell port,
    tested against the sheet by scripts/test-roi.mjs); this file is only UI.
 
