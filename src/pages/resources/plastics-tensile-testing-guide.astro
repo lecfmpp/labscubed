@@ -292,17 +292,16 @@ const e1 = 0.05, e2 = 0.25;
 
     <!-- 07 · Automation, real footage -->
     <PageSection bg="dark" pad={120}>
-      <div class="lm-grid-2" style="gap:56px;align-items:center;">
-        <div>
-          <div class="lm-kicker lm-kicker--light">Where automation helps</div>
-          <h2 class="lm-h2 lm-h2--light">Remove the operator from the result. Not the method.</h2>
-          <p class="lm-lead lm-lead--light">Several of the ten errors sit in the manual sequence around the test, not in the test machine. That is the part automation takes over. A wrong method, the wrong extensometer class or a badly moulded specimen still has to be fixed in the procedure.</p>
-        </div>
-        <div>
-          <RealClip src="/assets/img/plastic-testing/pp-live-test.mp4" poster="/assets/img/plastic-testing/pp-live-test-poster.webp" alt="A real CubeTen tensile test on a polypropylene specimen" />
-          <p class="lm-caption lm-caption--light">A real CubeTen test, unedited.</p>
-        </div>
+      <div style="max-width:820px;">
+        <div class="lm-kicker lm-kicker--light">Where automation helps</div>
+        <h2 class="lm-h2 lm-h2--light">Remove the operator from the result. Not the method.</h2>
+        <p class="lm-lead lm-lead--light">Several of the ten errors sit in the manual sequence around the test, not in the test machine. That is the part automation takes over. A wrong method, the wrong extensometer class or a badly moulded specimen still has to be fixed in the procedure.</p>
       </div>
+      <div class="lm-mt-48">
+        <RealClip src="/assets/img/plastic-testing/pp-live-test.mp4" poster="/assets/img/plastic-testing/pp-live-test-poster.webp" alt="A real CubeTen tensile test on a polypropylene specimen" ratio="1280 / 380" />
+        <p class="lm-caption lm-caption--light">A real CubeTen test, unedited.</p>
+      </div>
+
       <div class="lm-mt-48 lm-auto">
         <div class="lm-auto__row lm-auto__head"><span>Step</span><span>Manual source of variability</span><span>With automation</span></div>
         {AUTO_ROWS.map(([a, b, c]) => <div class="lm-auto__row"><span>{a}</span><span>{b}</span><span>{c}</span></div>)}
