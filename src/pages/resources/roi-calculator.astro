@@ -14,6 +14,7 @@ import FAQ from '../../components/resource/FAQ.astro';
 import Related from '../../components/resource/Related.astro';
 import RoiCalculator from '../../islands/RoiCalculator.tsx';
 import RealClip from '../../components/leadmagnet/RealClip.astro';
+import SourcesTable, { type SourceRow } from '../../components/leadmagnet/SourcesTable.astro';
 import { computeRoi, SHEET_DEFAULTS } from '../../lib/roi';
 import '../../styles/blog-assets.css';
 import '../../styles/leadmagnet.css';
@@ -50,6 +51,18 @@ const jsonLd = [
     { '@type': 'ListItem', position: 2, name: 'Resources', item: 'https://labscubed.com/resources' },
     { '@type': 'ListItem', position: 3, name: 'ROI calculator', item: canonical } ] },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+
+// Every default and constant in the calculator, with its source (Sources section).
+const SOURCES: SourceRow[] = [
+  { data: 'Formulas (steps 01–05)', value: 'Hours, yearly cost, savings and payback as shown above', source: 'LabsCubed ROI model, built by our sales engineering team and ported cell by cell to this page; the formulas are published in full in "How it is calculated"', urls: [canonical + '#how-it-works'] },
+  { data: 'Technician cost (default)', value: '$70,000 a year, including overhead', source: 'LabsCubed customer time studies. Public cross-check: US median wage for chemical technicians $60,390 (May 2025); wages are 70.0 % of employer compensation costs in private industry (June 2026), so the loaded cost of a median technician is about $86,000. The default is below that.', urls: ['https://www.bls.gov/ooh/life-physical-and-social-science/chemical-technicians.htm', 'https://www.bls.gov/news.release/ecec.htm'] },
+  { data: 'Manual time per specimen (default)', value: '4 min (automating an existing process), 5 min (buying new); 4–5 min typical', source: 'LabsCubed customer time studies: measuring, typing in dimensions, loading, extensometer, running, unloading, recording. Internal data, not published.' },
+  { data: 'Operator time with automation (default)', value: '20 s per specimen', source: 'LabsCubed: time to place one specimen in the CubeTen tray (see the footage above). Internal measurement, not published.' },
+  { data: 'Hours in a technician-day', value: '8 h', source: 'Model convention: one full-time technician-day.' },
+  { data: 'Specimens per day (default)', value: '200 (existing process), 100 (buying new)', source: 'Worked examples in the LabsCubed ROI model. Replace with your own volume.' },
+  { data: 'Automated system price (default)', value: '$129,000 (existing process), $89,000 (buying new)', source: 'LabsCubed indicative figures for the model\'s two scenarios. Not a price offer; use the figure from your quote.' },
+  { data: 'Manual frame price (default, buying new)', value: '$60,000', source: 'LabsCubed indicative figure for a comparable manual frame. Use your own quote.' },
 ];
 const n1 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const n2 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
@@ -201,6 +214,9 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
         </ul>
       </div>
     </PageSection>
+
+    <!-- 07 · Sources -->
+    <SourcesTable rows={SOURCES} intro="Every default and constant in the calculator, with where it comes from. Public figures link to the page they were checked against; LabsCubed's own time studies are internal and marked as such. Change any default to your own figure." checked="Public sources checked December 2026." />
 
     <FAQ items={FAQS} />
     <Related items={RELATED} />
