@@ -247,28 +247,22 @@ function CubeTenShowcase({ model, focus }: any) {
   const SIDE = m ? 150 : 470;
   const tenN = S * 1.10,tenF = S * 1.265;
   const oneN = S * 1.0,oneF = S * 1.15;
-  const goN = S * 1.0,goF = S * 1.15;
   const base = { ty: 0, b: 1, o: 1, bl: 0 };
+  /* CubeGo is not sold on the site (sales-only fallback), so the lineup shows
+     just CubeTen and CubeOne; the focused machine sits in front. */
+  const HALF = SIDE / 2;
   const STATES: any = {
     neutral: {
-      go: { ...base, tx: -SIDE, s: goN, z: 2 },
-      ten: { ...base, tx: 0, s: tenN, z: 3 },
-      one: { ...base, tx: SIDE + 10, s: oneN, z: 2 }
-    },
-    CubeGo: {
-      go: { ...base, tx: -20, s: goF, z: 3 },
-      ten: { ...base, tx: -SIDE, s: tenN, z: 2 },
-      one: { ...base, tx: SIDE + 10, s: oneN, z: 2 }
+      ten: { ...base, tx: -HALF, s: tenN, z: 3 },
+      one: { ...base, tx: HALF + 10, s: oneN, z: 2 }
     },
     CubeTen: {
-      ten: { ...base, tx: 0, s: tenF, z: 3 },
-      go: { ...base, tx: -SIDE, s: goN, z: 2 },
-      one: { ...base, tx: SIDE + 10, s: oneN, z: 2 }
+      ten: { ...base, tx: -HALF, s: tenF, z: 3 },
+      one: { ...base, tx: HALF + 10, s: oneN, z: 2 }
     },
     CubeOne: {
-      one: { ...base, tx: 0, s: oneF, z: 3 },
-      go: { ...base, tx: -SIDE, s: goN, z: 2 },
-      ten: { ...base, tx: SIDE, s: tenN, z: 2 }
+      one: { ...base, tx: HALF, s: oneF, z: 3 },
+      ten: { ...base, tx: -HALF - 10, s: tenN, z: 2 }
     }
   };
   const key = STATES[focus] ? focus : "neutral";
@@ -305,7 +299,6 @@ function CubeTenShowcase({ model, focus }: any) {
         </div>
         {!m &&
         <div style={{ position: "relative", width: "100%", height: H, maxWidth: 973, margin: "34px auto 0", marginBottom: -(H * OVERLAP), zIndex: 3 }}>
-          {machine(st.go, "/assets/img/media/machine-cubego-v3.webp", "CubeGo portable tensile testing machine", 446, 206, 4)}
           {machine(st.ten, "/assets/img/media/machine-cubeten.webp", "CubeTen automated tensile testing machine", 1653, 900)}
           {machine(st.one, "/assets/img/media/machine-cubeone.webp", "CubeOne automated tensile testing machine", 2396, 900, 4)}
         </div>
