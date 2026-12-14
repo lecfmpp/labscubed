@@ -53,6 +53,16 @@ const jsonLd = [
 ];
 const n1 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const n2 = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+// Hero report chart: cumulative cash over 60 months, drawn from the worked example.
+const CH = (() => {
+  const w = 460, h = 132, pad = 8;
+  const ys = ex.fiveYear.map((p) => p.cumulative);
+  const lo = Math.min(...ys), hi = Math.max(...ys);
+  const x = (m: number) => (m / 60) * w;
+  const y = (v: number) => pad + (1 - (v - lo) / (hi - lo)) * (h - pad * 2);
+  const pts = ex.fiveYear.map((p) => `${x(p.month).toFixed(1)},${y(p.cumulative).toFixed(1)}`);
+  return { w, h, x, zero: y(0), line: `M${pts.join(' L')}`, area: `M0,${h} L${pts.join(' L')} L${w},${h} Z` };
+})();
 const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 ---
 <Base title={title} description={description} canonical={canonical} ogImage="https://labscubed.com/assets/img/resources/thumb-roi-calculator.webp" jsonLd={jsonLd} preloadHero={false} noindex>
@@ -64,23 +74,53 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
       <div class="lm-hero__inner">
         <div>
           <nav class="lm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources">Resources</a> / ROI calculator</nav>
-          <span class="lm-eyebrow">Free tool · 60 seconds</span>
-          <h1 class="lm-hero__h1">What is manual testing really costing your lab.</h1>
-          <p class="lm-hero__sub">Move one slider and see how many technician hours automated tensile testing gives back every day. Then unlock your payback in months, yearly savings and a five-year cash-flow chart.</p>
+          <span class="lm-eyebrow">Free ROI calculator · 60 seconds</span>
+          <h1 class="lm-hero__h1">See exactly when automation <span class="roi-hl">pays for itself.</span></h1>
+          <p class="lm-hero__sub">Enter how many specimens your lab tests a day. Get your payback in months, savings per year, technician hours freed and a 5‑year cash-flow chart, built on the same model our team uses with customers.</p>
           <div class="lm-hero__ctas">
             <Button variant="primary" href="#calculator">Calculate my ROI</Button>
             <Button variant="ghost" arrow={false} href="#how-it-works">How it is calculated</Button>
           </div>
+          <div class="lm-hero__meta">
+            <div><b>1 input</b><span>to your first result</span></div>
+            <div><b>5 formulas</b><span>no black box</span></div>
+            <div><b>PDF</b><span>report to share with finance</span></div>
+          </div>
         </div>
-        <div class="roi-hero-card" aria-hidden="true">
-          <div class="roi-hero-card__k">Example lab · {exIn.samplesPerDay} specimens a day</div>
-          <div class="roi-hero-card__row"><span>Manual hands-on time</span><b>{n1(ex.manualHoursDaily)} h/day</b></div>
-          <div class="roi-hero-card__bar"><i style="width:100%"></i></div>
-          <div class="roi-hero-card__row"><span>With automation</span><b>{n1(ex.autoHoursDaily)} h/day</b></div>
-          <div class="roi-hero-card__bar"><i class="is-auto" style={`width:${(ex.autoHoursDaily / ex.manualHoursDaily) * 100}%`}></i></div>
-          <div class="roi-hero-card__big">{n1(ex.hoursSavedDaily)}<small> hours back, every day</small></div>
-          <div class="roi-hero-card__foot">From the model's default inputs. Yours will differ.</div>
-        </div>
+        <figure class="roi-report" aria-label={`Example ROI report: ${exIn.samplesPerDay} specimens a day pays back in ${n1(ex.paybackMonths)} months`}>
+          <div class="roi-report__bar">
+            <span class="roi-report__brand">[LABS<span>CUBED</span>] ROI report</span>
+            <span class="roi-report__chip">Example · {exIn.samplesPerDay} specimens/day</span>
+          </div>
+          <div class="roi-report__hero">
+            <span class="roi-report__k">Payback</span>
+            <div class="roi-report__big">{n1(ex.paybackMonths)}<small>months</small></div>
+          </div>
+          <div class="roi-report__plot">
+          <span class="roi-report__be" style={`left:${(ex.paybackMonths / 60) * 100}%;top:${(CH.zero / CH.h) * 100}%`}>Break-even</span>
+          <svg class="roi-report__chart" viewBox={`0 0 ${CH.w} ${CH.h}`} preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="roiFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#17ddc5" stop-opacity="0.32" />
+                <stop offset="1" stop-color="#17ddc5" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <line x1="0" x2={CH.w} y1={CH.zero} y2={CH.zero} class="roi-report__zero" />
+            {[12, 24, 36, 48].map((m) => <line x1={CH.x(m)} x2={CH.x(m)} y1="0" y2={CH.h} class="roi-report__grid" />)}
+            <path d={CH.area} fill="url(#roiFill)" />
+            <path d={CH.line} class="roi-report__line" />
+            <line x1={CH.x(ex.paybackMonths)} x2={CH.x(ex.paybackMonths)} y1={CH.zero} y2={CH.h} class="roi-report__mark" />
+            <circle cx={CH.x(ex.paybackMonths)} cy={CH.zero} r="5" class="roi-report__dot" />
+          </svg>
+          </div>
+          <div class="roi-report__axis"><span>Today</span><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4</span><span>Year 5</span></div>
+          <div class="roi-report__tiles">
+            <div><b>{money(ex.savingsAnnual)}</b><span>saved per year</span></div>
+            <div><b>{n1(ex.hoursSavedDaily)} h</b><span>back every day</span></div>
+            <div><b>{money(ex.fiveYear[60].cumulative)}</b><span>net after 5 years</span></div>
+          </div>
+          <figcaption class="roi-report__foot">From the model's default inputs. Yours will differ.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -209,21 +249,46 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
 </Base>
 
 <style>
-  .roi-hero-card { background: #0b0b0c; border-radius: var(--radius-card); padding: 34px; box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
-  .roi-hero-card__k { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 26px; }
-  .roi-hero-card__row { display: flex; justify-content: space-between; font-size: 14px; color: rgba(255,255,255,0.65); margin-top: 16px; }
-  .roi-hero-card__row b { color: #fff; font-variant-numeric: tabular-nums; }
-  .roi-hero-card__bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); margin-top: 10px; overflow: hidden; }
-  .roi-hero-card__bar i { display: block; height: 100%; border-radius: 999px; background: rgba(255,255,255,0.35); }
-  .roi-hero-card__bar i.is-auto { background: #fff; min-width: 6px; }
-  .roi-hero-card__big { margin-top: 34px; font-size: 64px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: #fff; }
-  .roi-hero-card__big small { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255,255,255,0.6); }
-  .roi-hero-card__foot { margin-top: 18px; font-size: 12px; color: rgba(255,255,255,0.4); }
+  .roi-hl { color: var(--lc-teal); }
+  .roi-report { margin: 0; background: linear-gradient(180deg, #111214, #0a0a0b); border-radius: 24px; padding: 26px 28px 24px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.09), 0 40px 80px -30px rgba(23,221,197,0.25), 0 30px 60px -20px rgba(0,0,0,0.8); }
+  .roi-report__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .roi-report__brand { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: rgba(255,255,255,0.8); white-space: nowrap; }
+  .roi-report__brand span { color: var(--lc-teal); }
+  .roi-report__chip { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.07); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
+  .roi-report__hero { margin-top: 22px; }
+  .roi-report__k { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .roi-report__big { margin-top: 6px; font-size: 76px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+  .roi-report__big small { margin-left: 10px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255,255,255,0.6); }
+  .roi-report__plot { position: relative; margin-top: 20px; }
+  .roi-report__be { position: absolute; transform: translate(-50%, calc(-100% - 12px)); font-size: 11px; font-weight: 600; color: #000; background: var(--lc-teal); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .roi-report__chart { display: block; width: 100%; height: 132px; overflow: visible; }
+  .roi-report__zero { stroke: rgba(255,255,255,0.22); stroke-dasharray: 3 4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .roi-report__grid { stroke: rgba(255,255,255,0.05); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .roi-report__line { fill: none; stroke: var(--lc-teal); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .roi-report__mark { stroke: rgba(23,221,197,0.5); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .roi-report__dot { fill: #000; stroke: var(--lc-teal); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .roi-report__axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 10px; color: rgba(255,255,255,0.35); }
+  .roi-report__tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+  .roi-report__tiles div { background: rgba(255,255,255,0.05); border-radius: 14px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .roi-report__tiles b { font-size: 21px; font-weight: 700; letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .roi-report__tiles span { font-size: 12px; color: rgba(255,255,255,0.55); }
+  .roi-report__foot { margin-top: 16px; font-size: 11.5px; color: rgba(255,255,255,0.38); }
   .roi-clip__t { margin: 18px 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--lc-ink); }
   .roi-clip__d { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
   .roi-assume { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .roi-assume li { padding: 20px 0; border-bottom: 1px solid var(--lc-line-inverse); font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.6); }
   .roi-assume li:first-child { padding-top: 0; }
   .roi-assume b { color: #fff; font-weight: 600; display: block; margin-bottom: 4px; }
-  @media (max-width: 760px) { .roi-hero-card { padding: 26px 22px; } .roi-hero-card__big { font-size: 48px; } }
+  @media (max-width: 760px) {
+    .roi-report { padding: 20px 18px; border-radius: 20px; }
+    .roi-report__chip { display: none; }
+    .lm-hero__meta { gap: 20px; }
+    .lm-hero__meta b { font-size: 22px; }
+    .roi-report__big { font-size: 58px; }
+    .roi-report__chart { height: 104px; }
+    .roi-report__tiles { grid-template-columns: 1fr 1fr; }
+    .roi-report__tiles div:last-child { grid-column: 1 / -1; }
+    .roi-report__tiles b { font-size: 19px; }
+  }
 </style>
