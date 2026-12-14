@@ -2,16 +2,20 @@
    interactive tool. The math lives in src/lib/roi.ts (cell-by-cell port,
    tested against the sheet by scripts/test-roi.mjs); this file is only UI.
 
+   The visitor picks why they are buying (automating the whole lab, or replacing
+   ageing frames) and their volume. Technician cost is never asked: it is
+   estimated for the visitor's country (src/lib/techCost.ts). No prices are asked
+   or shown; payback is worked out with the visitor in a Lab Assessment.
+
    What is free and what is gated:
      free   — hours your team gets back per day, FTE equivalent, daily-hours bar
-              chart (the hook: it needs no prices to be true)
-     gated  — annual savings and today's cost of manual testing; with a price the
-              visitor enters from their own quote, also payback months, 5-year net,
-              the cash-flow chart and volume sensitivity. LabsCubed publishes no
-              prices, so the price fields start empty. Locked values are never
-              rendered into the DOM before unlock (only blurred placeholders). */
+              chart (the hook)
+     gated  — savings per year and over 5 years, and today's cost of manual
+              testing. Locked values are never rendered into the DOM before unlock
+              (only blurred placeholders). */
 import React from 'react';
-import { computeRoi, PAGE_DEFAULTS, hasInvestment, usd, type RoiInputs, type Scenario } from '../lib/roi';
+import { computeRoi, PAGE_DEFAULTS, usd, type RoiInputs, type Scenario } from '../lib/roi';
+import { TECH_COSTS, techCostFor, detectCountry, FALLBACK_ISO } from '../lib/techCost';
 import { wasUnlocked } from '../lib/leadCapture';
 import LeadGate from '../components/leadmagnet/LeadGate';
 import ThinkingModal, { recipients } from '../components/leadmagnet/ThinkingModal';
@@ -89,113 +93,101 @@ function DailyHoursBars({ manual, auto }: { manual: number; auto: number }) {
   );
 }
 
-function CashChart({ series, payback }: { series: { month: number; cumulative: number }[]; payback: number }) {
-  const W = 560, H = 230, L = 58, R = 12, T = 14, B = 34;
-  const ys = series.map((p) => p.cumulative);
-  const yMin = Math.min(0, ...ys), yMax = Math.max(0, ...ys);
-  const x = (m: number) => L + (m / 60) * (W - L - R);
-  const y = (v: number) => T + (1 - (v - yMin) / (yMax - yMin || 1)) * (H - T - B);
-  const d = series.map((p, i) => `${i ? 'L' : 'M'}${x(p.month).toFixed(1)},${y(p.cumulative).toFixed(1)}`).join(' ');
-  // "Nice" tick step (1, 2 or 5 × 10^n) so zero is always a labelled line.
-  const raw = (yMax - yMin) / 4 || 1;
-  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
-  const step = [1, 2, 5, 10].map((f) => f * mag).find((v) => v >= raw) as number;
-  const yTicks: number[] = [];
-  for (let v = Math.ceil(yMin / step) * step; v <= yMax + 1e-6; v += step) yTicks.push(v);
-  const k = (v: number) => (Math.abs(v) >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : `${Math.round(v / 1000)}k`);
+/* ---- volume: batches × specimens per batch ------------------------------ */
+function Stepper({ label, hint, value, onChange, min, max }: { label: string; hint: string; value: number; onChange: (n: number) => void; min: number; max: number }) {
+  const [text, setText] = React.useState(String(value));
+  React.useEffect(() => { setText(String(value)); }, [value]);
+  const commit = (t: string) => { const n = Math.round(parseFloat(t)); if (Number.isFinite(n)) onChange(clamp(n, min, max)); else setText(String(value)); };
   return (
-    <div className="lm-chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Cumulative net cash position over five years; break-even at ${fmt(payback)} months`}>
-        {yTicks.map((v, i) => (
-          <g key={i}>
-            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="rgba(255,255,255,0.08)" />
-            <text x={L - 10} y={y(v) + 4} textAnchor="end" fontSize="11" fill="rgba(255,255,255,0.45)">{v === 0 ? '$0' : `${v < 0 ? '−' : ''}$${k(Math.abs(v))}`}</text>
-          </g>
-        ))}
-        <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} stroke="rgba(255,255,255,0.35)" />
-        {[0, 12, 24, 36, 48, 60].map((m) => <text key={m} x={x(m)} y={H - 10} textAnchor="middle" fontSize="11" fill="rgba(255,255,255,0.45)">{m === 0 ? 'Today' : `Yr ${m / 12}`}</text>)}
-        <path d={`${d} L${x(60)},${y(0)} L${x(0)},${y(0)} Z`} fill="rgba(255,255,255,0.06)" />
-        <path d={d} fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        {payback <= 60 && (
-          <g>
-            <line x1={x(payback)} x2={x(payback)} y1={T} y2={H - B} stroke="rgba(255,255,255,0.4)" strokeDasharray="3 4" />
-            <circle cx={x(payback)} cy={y(0)} r="5.5" fill="#000" stroke="var(--lc-teal)" strokeWidth="2.5" />
-            <text x={x(payback) + (payback > 44 ? -10 : 10)} y={T + 12} textAnchor={payback > 44 ? 'end' : 'start'} fontSize="12" fontWeight="600" fill="#fff">Break-even · month {fmt(payback)}</text>
-          </g>
-        )}
-      </svg>
+    <div className="roi__stepper">
+      <span className="roi__stepper-l">{label}</span>
+      <div className="roi__stepper-c">
+        <button type="button" aria-label={`Fewer: ${label}`} onClick={() => onChange(clamp(value - 1, min, max))} disabled={value <= min}>−</button>
+        <input inputMode="numeric" aria-label={label} value={text} onChange={(e) => setText(e.target.value)} onBlur={(e) => commit(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') commit((e.target as HTMLInputElement).value); }} />
+        <button type="button" aria-label={`More: ${label}`} onClick={() => onChange(clamp(value + 1, min, max))} disabled={value >= max}>+</button>
+      </div>
+      <span className="roi__stepper-h">{hint}</span>
     </div>
   );
 }
 
-function Sensitivity({ base }: { base: RoiInputs }) {
-  const W = 560, H = 190, L = 44, R = 12, T = 12, B = 34;
-  const pts: { s: number; p: number }[] = [];
-  for (let s = 20; s <= 400; s += 10) pts.push({ s, p: computeRoi({ ...base, samplesPerDay: s }).paybackMonths });
-  const yMax = 48;
-  const x = (s: number) => L + ((s - 20) / 380) * (W - L - R);
-  const y = (p: number) => T + (1 - Math.min(p, yMax) / yMax) * (H - T - B);
-  const d = pts.map((q, i) => `${i ? 'L' : 'M'}${x(q.s).toFixed(1)},${y(q.p).toFixed(1)}`).join(' ');
-  const cur = clamp(base.samplesPerDay, 20, 400);
-  const curP = computeRoi(base).paybackMonths;
-  return (
-    <div className="lm-chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Payback in months against specimens per day">
-        {[0, 12, 24, 36, 48].map((v) => (
-          <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="rgba(255,255,255,0.08)" /><text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="rgba(255,255,255,0.45)">{v === 48 ? '48+' : v}</text></g>
-        ))}
-        {[20, 100, 200, 300, 400].map((s) => <text key={s} x={x(s)} y={H - 10} textAnchor="middle" fontSize="11" fill="rgba(255,255,255,0.45)">{s}/day</text>)}
-        <path d={d} fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="2" />
-        {Number.isFinite(curP) && <circle cx={x(cur)} cy={y(curP)} r="6" fill="var(--lc-teal)" />}
-      </svg>
-    </div>
-  );
-}
-
-/* ---- price fields (empty until the visitor enters their quote) ---------- */
-function PriceFields({ inp, scenario, machine, set, dark }: { inp: RoiInputs; scenario: Scenario; machine: string; set: (k: keyof RoiInputs) => (v: number) => void; dark?: boolean }) {
-  return (
-    <>
-      <NumField dark={dark} label={scenario === 'new' ? `${machine} price from your quote` : 'System price from your quote'} unit="USD" value={inp.machinePrice} onChange={set('machinePrice')} min={0} max={10000000}
-        placeholder="Your quote" tip="Prices vary with configuration, so the calculator has no default. Use the figure from your quote; leave it empty to see hours and savings only." />
-      {scenario === 'new' && (
-        <NumField dark={dark} label="Manual frame you'd buy instead" unit="USD" value={inp.manualMachinePrice} onChange={set('manualMachinePrice')} min={0} max={10000000}
-          placeholder="Its quote" tip="If you need a new frame either way, only the difference in price has to be paid back by the time saved." />
-      )}
-    </>
-  );
-}
+/* ---- why are you buying ------------------------------------------------- */
+// Both paths buy a new automated system; they differ in why, which sets the
+// default manual time and what the report stresses. Keys stay 'replace' / 'new'
+// so stored payloads and the e-mail function keep working:
+//   'replace' = automate the whole lab (an organised manual process today, 4 min)
+//   'new'     = replace ageing frames (older frames, more by hand, 5 min)
+const WHY: Record<Scenario, { tag: string; title: string; desc: string; short: string; extra: string }> = {
+  replace: {
+    tag: 'Company goal', title: 'Automate the whole lab',
+    desc: 'Automation is a company goal: more capacity with the same team, and data that goes straight to your LIMS.',
+    short: 'automating the whole lab',
+    extra: 'Not in this number: unattended runs outside working hours, and the capacity they add without hiring.',
+  },
+  new: {
+    tag: 'Ageing equipment', title: 'Replace ageing test frames',
+    desc: 'Your frames are old: slow, typed-in data, hard to service. Replace them with one that runs the test itself.',
+    short: 'replacing ageing test frames',
+    extra: 'Not in this number: downtime, repairs and recalibration of ageing frames, and software that is no longer supported.',
+  },
+};
 
 /* ---- main ---------------------------------------------------------------- */
 export default function RoiCalculator() {
   const [scenario, setScenario] = React.useState<Scenario>('replace');
   const [material, setMaterial] = React.useState<Material>('plastics');
-  const [inp, setInp] = React.useState<RoiInputs>(PAGE_DEFAULTS.replace);
+  const [country, setCountry] = React.useState<string>(FALLBACK_ISO);
+  const [countryKnown, setCountryKnown] = React.useState(false);
+  const [pickCountry, setPickCountry] = React.useState(false);
+  const [inp, setInp] = React.useState<RoiInputs>({ ...PAGE_DEFAULTS.replace, technicianCost: techCostFor(FALLBACK_ISO).usd });
+  const [batches, setBatches] = React.useState(40);
+  const [perBatch, setPerBatch] = React.useState(5);
   const [advanced, setAdvanced] = React.useState(false);
   const [unlocked, setUnlocked] = React.useState<{ name?: string } | null>(null);
   const [thinking, setThinking] = React.useState<LeadFields | null>(null);
 
+  const applyCountry = (iso: string) => {
+    const c = techCostFor(iso);
+    setCountry(c.iso2);
+    setInp((p) => ({ ...p, technicianCost: c.usd }));
+  };
+
   React.useEffect(() => { setUnlocked(wasUnlocked(ASSET)); }, []);
+  React.useEffect(() => {
+    let live = true;
+    detectCountry().then((iso) => {
+      if (!live || !iso) return;
+      const c = techCostFor(iso);
+      if (c.iso2 === iso) setCountryKnown(true);
+      applyCountry(iso);
+    });
+    return () => { live = false; };
+  }, []);
 
   const pickScenario = (s: Scenario) => {
     setScenario(s);
-    // Keep the lab's own volume, costs and any price they entered; swap only the
-    // scenario's default manual time.
-    setInp((p) => ({ ...p, scenario: s, manualMinPerSample: PAGE_DEFAULTS[s].manualMinPerSample, manualMachinePrice: s === 'new' ? p.manualMachinePrice : 0 }));
+    // Keep the lab's own volume and times; swap only the path's default manual time.
+    setInp((p) => ({ ...p, scenario: s, manualMinPerSample: PAGE_DEFAULTS[s].manualMinPerSample }));
   };
   const set = (k: keyof RoiInputs) => (v: number) => setInp((p) => ({ ...p, [k]: v }));
+  // Specimens a day = batches (or materials) tested a day × specimens per batch.
+  React.useEffect(() => { setInp((p) => ({ ...p, samplesPerDay: batches * perBatch })); }, [batches, perBatch]);
 
   const r = computeRoi(inp);
-  const priced = hasInvestment(inp);
   const m = MACHINE[material];
-  const fill = `${((inp.samplesPerDay - 10) / (400 - 10)) * 100}%`;
+  const why = WHY[scenario];
+  const tc = techCostFor(country);
   const volumeLabel = inp.samplesPerDay < 20 ? '1–19 samples/day' : inp.samplesPerDay <= 50 ? '20–50 samples/day' : inp.samplesPerDay <= 150 ? '51–150 samples/day' : '150+ samples/day';
+  const costLine = countryKnown || country !== FALLBACK_ISO ? `estimated for ${tc.country}` : `US estimate`;
 
   const toolPayload = () => ({
-    material, machine: m.name, inputs: inp,
+    material, machine: m.name, inputs: { ...inp, machinePrice: 0, manualMachinePrice: 0 },
+    techCost: { country: tc.country, iso2: tc.iso2, usd: tc.usd },
+    volume: { batches, perBatch },
     results: {
       manualHoursDaily: +r.manualHoursDaily.toFixed(2), autoHoursDaily: +r.autoHoursDaily.toFixed(2), hoursSavedDaily: +r.hoursSavedDaily.toFixed(2),
-      savingsAnnual: +r.savingsAnnual.toFixed(2), paybackMonths: priced ? +r.paybackMonths.toFixed(2) : null, netInvestment: priced ? r.netInvestment : null,
+      savingsAnnual: +r.savingsAnnual.toFixed(2), paybackMonths: null, netInvestment: null,
     },
   });
 
@@ -206,18 +198,15 @@ export default function RoiCalculator() {
         <div className="roi__inputs">
           <section className="roi__step" aria-labelledby="roi-s1">
             <div className="roi__stepn">Step 1 of 3</div>
-            <h3 id="roi-s1" className="roi__steph">What are you deciding?</h3>
+            <h3 id="roi-s1" className="roi__steph">Why are you looking at automation?</h3>
             <div className="lm-grid-2 lm-mt-24" style={{ gap: 12 }}>
-              <button type="button" className="lm-opt" aria-pressed={scenario === 'replace'} onClick={() => pickScenario('replace')}>
-                <span className="lm-opt__tag">Most labs</span>
-                <span className="lm-opt__t">Automate an existing process</span>
-                <span className="lm-opt__d">You already test manually. Payback is the full system cost against the technician time it frees.</span>
-              </button>
-              <button type="button" className="lm-opt" aria-pressed={scenario === 'new'} onClick={() => pickScenario('new')}>
-                <span className="lm-opt__tag">New capacity</span>
-                <span className="lm-opt__t">Buy new: automated vs manual</span>
-                <span className="lm-opt__d">You need a frame anyway. Payback counts only the price difference over a manual machine.</span>
-              </button>
+              {(['replace', 'new'] as Scenario[]).map((k) => (
+                <button key={k} type="button" className="lm-opt" aria-pressed={scenario === k} onClick={() => pickScenario(k)}>
+                  <span className="lm-opt__tag">{WHY[k].tag}</span>
+                  <span className="lm-opt__t">{WHY[k].title}</span>
+                  <span className="lm-opt__d">{WHY[k].desc}</span>
+                </button>
+              ))}
             </div>
             <div style={{ marginTop: 20, display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>Material you test</span>
@@ -231,18 +220,15 @@ export default function RoiCalculator() {
           <section className="roi__step" aria-labelledby="roi-s2">
             <div className="roi__stepn">Step 2 of 3</div>
             <h3 id="roi-s2" className="roi__steph">How many specimens do you test a day?</h3>
-            <p className="roi__stepd">Tensile or tear specimens, across all shifts. This is the number that moves the result most.</p>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginTop: 18 }}>
-              <span className="roi__vol">{inp.samplesPerDay}</span>
-              <span style={{ fontSize: 15, color: 'var(--text-muted)' }}>specimens / day</span>
+            <p className="roi__stepd">Count the batches, lots or materials you test on a normal day, across all shifts, and how many specimens you pull from each.</p>
+            <div className="roi__steppers">
+              <Stepper label="Batches or materials a day" hint="Each lot, compound or material you test" value={batches} onChange={setBatches} min={1} max={200} />
+              <Stepper label="Specimens per batch" hint="ASTM D638 calls for at least 5" value={perBatch} onChange={setPerBatch} min={1} max={50} />
             </div>
-            <input className="lm-range" type="range" min={10} max={400} step={5} value={inp.samplesPerDay} style={{ ['--fill' as any]: fill, marginTop: 18 }}
-              aria-label="Specimens per day" onChange={(e) => set('samplesPerDay')(+e.target.value)} />
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--text-muted)', marginTop: 8 }}><span>10</span><span>400</span></div>
-            <div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap' }}>
-              {[25, 50, 100, 200].map((n) => (
-                <button key={n} type="button" className="roi__chip" aria-pressed={inp.samplesPerDay === n} onClick={() => set('samplesPerDay')(n)}>{n}/day</button>
-              ))}
+            <div className="roi__eq" aria-live="polite">
+              <span>{batches}</span><i>×</i><span>{perBatch}</span><i>=</i>
+              <b className="roi__vol">{inp.samplesPerDay}</b>
+              <span className="roi__eq-u">specimens / day</span>
             </div>
           </section>
 
@@ -252,20 +238,17 @@ export default function RoiCalculator() {
               <h3 id="roi-s3" className="roi__steph" style={{ margin: 0 }}>Fine-tune to your lab</h3>
               <span className="roi__advicon" aria-hidden="true">{advanced ? '−' : '+'}</span>
             </button>
-            <p className="roi__stepd">Defaults come from time studies with current customers. Change any of them to your own numbers, and add the price from your quote to see payback.</p>
+            <p className="roi__stepd">Times come from studies with current customers. Change them to your own numbers if you have them.</p>
             <div className="roi__advbody" data-open={advanced}>
               <div>
                 <div className="lm-grid-2" style={{ gap: 16, paddingTop: 18 }}>
-                  <NumField label="Technician cost" unit="USD / yr" value={inp.technicianCost} onChange={set('technicianCost')} min={10000} max={300000}
-                    tip="Salary plus overhead (benefits, payroll taxes, space) for one full-time technician. The model turns hours into money with this figure." />
                   <NumField label="Manual time per specimen" unit="min" value={inp.manualMinPerSample} onChange={set('manualMinPerSample')} min={0.5} max={30} step={0.5}
                     tip="Hands-on time for one specimen tested manually: measure, type in dimensions, load, attach the extensometer, run, unload, record. Customer time studies put it at 4–5 minutes." />
                   <NumField label="Operator time with automation" unit="sec" value={inp.autoSecPerSample} onChange={set('autoSecPerSample')} min={5} max={300}
                     tip="Hands-on time per specimen once the system runs the test: placing it in the tray and reviewing the result. The machine's own cycle time is not technician time." />
-                  <PriceFields inp={inp} scenario={scenario} machine={m.name} set={set} />
                 </div>
                 <button type="button" className="hc__link" style={{ marginTop: 14, fontSize: 13, color: 'var(--text-muted)' }}
-                  onClick={() => setInp((p) => ({ ...PAGE_DEFAULTS[scenario], samplesPerDay: p.samplesPerDay }))}>Reset to defaults</button>
+                  onClick={() => setInp((p) => ({ ...p, manualMinPerSample: PAGE_DEFAULTS[scenario].manualMinPerSample, autoSecPerSample: PAGE_DEFAULTS[scenario].autoSecPerSample }))}>Reset to defaults</button>
               </div>
             </div>
           </section>
@@ -285,34 +268,35 @@ export default function RoiCalculator() {
             <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.04em', color: 'rgba(255,255,255,0.55)', marginBottom: 14 }}>Hands-on hours per day</div>
             <DailyHoursBars manual={r.manualHoursDaily} auto={r.autoHoursDaily} />
             <hr className="lm-rule" />
+            <div className="roi__cost">
+              <span>Technician cost <b>{usd(inp.technicianCost)}/yr</b>, {costLine} (salary + employer costs)</span>
+              {pickCountry ? (
+                <select aria-label="Country of your lab" value={country} onChange={(e) => { applyCountry(e.target.value); setCountryKnown(true); setPickCountry(false); }}>
+                  {[...TECH_COSTS].sort((a, b) => a.country.localeCompare(b.country)).map((c) => <option key={c.iso2} value={c.iso2}>{c.country}</option>)}
+                </select>
+              ) : (
+                <button type="button" onClick={() => setPickCountry(true)}>Not your country?</button>
+              )}
+            </div>
+            <hr className="lm-rule" />
 
             {unlocked ? (
               <div className="lm-fade">
                 <p className="lm-hello">{first(unlocked.name) ? `${first(unlocked.name)}, here` : 'Here'} is your report at {inp.samplesPerDay} specimens a day. Change any input and it updates.</p>
                 <div className="lm-tiles">
                   <div className="lm-tile"><b>{usd(r.savingsAnnual)}</b><span>Labour cost saved per year</span></div>
+                  <div className="lm-tile"><b>{usd(r.savingsAnnual * 5)}</b><span>Labour cost saved over 5 years</span></div>
                   <div className="lm-tile"><b>{usd(r.manualCostAnnual)}</b><span>What manual testing costs you per year today</span></div>
-                  {priced && <div className="lm-tile"><b>{Number.isFinite(r.paybackMonths) ? `${fmt(r.paybackMonths)} mo` : 'n/a'}</b><span>Payback period</span></div>}
-                  {priced && <div className="lm-tile"><b>{usd(r.savingsAnnual * 5 - r.netInvestment)}</b><span>Net position after 5 years</span></div>}
+                  <div className="lm-tile"><b>{fmt(r.fteFreed, 2)}</b><span>Technicians freed for other work</span></div>
                 </div>
-                {priced ? (
-                  <>
-                    <div style={{ marginTop: 26, fontSize: 12, fontWeight: 600, letterSpacing: '0.04em', color: 'rgba(255,255,255,0.55)' }}>Cumulative cash position</div>
-                    <div style={{ marginTop: 12 }}><CashChart series={r.fiveYear} payback={r.paybackMonths} /></div>
-                    <div style={{ marginTop: 22, fontSize: 12, fontWeight: 600, letterSpacing: '0.04em', color: 'rgba(255,255,255,0.55)' }}>Payback (months) if your volume changes</div>
-                    <div style={{ marginTop: 12 }}><Sensitivity base={inp} /></div>
-                  </>
-                ) : (
-                  <div style={{ marginTop: 24, padding: '20px 22px', borderRadius: 16, background: 'rgba(255,255,255,0.06)' }}>
-                    <div style={{ fontSize: 15, fontWeight: 600, color: '#fff' }}>Payback needs your price</div>
-                    <p style={{ margin: '6px 0 16px', fontSize: 14, lineHeight: 1.55, color: 'rgba(255,255,255,0.65)' }}>
-                      System prices vary with configuration, so we don't publish them. Enter the figure from your quote for payback, the 5-year cash flow and volume sensitivity, or book a Lab Assessment and we'll work it out with your real specimen mix.
-                    </p>
-                    <div className="lm-grid-2" style={{ gap: 16 }}><PriceFields inp={inp} scenario={scenario} machine={m.name} set={set} dark /></div>
-                  </div>
-                )}
+                <div style={{ marginTop: 24, padding: '20px 22px', borderRadius: 16, background: 'rgba(255,255,255,0.06)' }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: '#fff' }}>Payback, worked out with you</div>
+                  <p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.55, color: 'rgba(255,255,255,0.65)' }}>
+                    {why.extra} System prices depend on configuration, so payback comes from a Lab Assessment with your real specimen mix and shifts.
+                  </p>
+                </div>
                 <div style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                  <a className="roi__cta" href="/get-a-quote">{priced ? `Get a quote for the ${m.name}` : 'Book a Lab Assessment'}</a>
+                  <a className="roi__cta" href="/get-a-quote">Book a Lab Assessment</a>
                   <button type="button" className="roi__ghost" onClick={() => window.print()}>Print or save as PDF</button>
                 </div>
               </div>
@@ -322,9 +306,9 @@ export default function RoiCalculator() {
                   <div className="lm-lock__ghost" aria-hidden="true">
                     <div className="lm-tiles">
                       <div className="lm-tile"><b>$000,000</b><span>Labour cost saved per year</span></div>
+                      <div className="lm-tile"><b>$000,000</b><span>Saved over 5 years</span></div>
                       <div className="lm-tile"><b>$000,000</b><span>Cost of manual testing today</span></div>
-                      <div className="lm-tile"><b>00.0 mo</b><span>Payback period</span></div>
-                      <div className="lm-tile"><b>$000,000</b><span>Net position after 5 years</span></div>
+                      <div className="lm-tile"><b>0.00</b><span>Technicians freed</span></div>
                     </div>
                   </div>
                 </div>
@@ -334,7 +318,7 @@ export default function RoiCalculator() {
                     Unlock your savings report
                   </div>
                   <p style={{ margin: '10px 0 18px', fontSize: 14.5, lineHeight: 1.55, color: 'rgba(255,255,255,0.6)' }}>
-                    Yearly savings and what manual testing costs you today. Add the price from your quote for payback, a 5-year cash-flow chart and how payback moves with volume. Calculated from your inputs, instantly.
+                    Savings per year and over 5 years, and what manual testing costs you today. Calculated from your inputs, instantly, and e-mailed to you.
                   </p>
                   <LeadGate asset={ASSET} dark cta="Show my savings" tool={toolPayload} volume={volumeLabel} materials={material === 'plastics' ? 'Plastics' : 'Rubber'}
                     onUnlocked={(f) => setThinking(f)} />
@@ -349,15 +333,16 @@ export default function RoiCalculator() {
         <ThinkingModal
           title={`Thanks${first(thinking.name) ? `, ${first(thinking.name)}` : ''}. Building your savings report.`}
           steps={[
-            `Reading your lab: ${inp.samplesPerDay} specimens a day, ${scenario === 'replace' ? 'automating an existing process' : 'buying new, automated vs manual'}`,
+            `Reading your lab: ${inp.samplesPerDay} specimens a day, ${why.short}`,
             `Manual hands-on time: ${fmt(r.manualHoursDaily)} h a day at ${inp.manualMinPerSample} min per specimen`,
             `With the ${m.name}: ${fmt(r.autoHoursDaily)} h a day at ${inp.autoSecPerSample} s per specimen`,
-            `Pricing the ${fmt(r.hoursSavedDaily)} h difference at ${usd(inp.technicianCost)} per technician-year`,
-            ...(priced ? [`Projecting 60 months of cash flow against ${usd(r.netInvestment)}`, 'Finding your break-even month'] : [`Totalling a year of manual testing: ${usd(r.manualCostAnnual)}`, `Yearly labour saving: ${usd(r.savingsAnnual)}`]),
+            `Pricing the ${fmt(r.hoursSavedDaily)} h difference at ${usd(inp.technicianCost)} per technician-year (${tc.country})`,
+            `Totalling a year of manual testing: ${usd(r.manualCostAnnual)}`,
+            `Labour saving: ${usd(r.savingsAnnual)} a year, ${usd(r.savingsAnnual * 5)} over 5 years`,
             `Emailing the report to ${recipients(thinking.email, thinking.colleagues)}`,
           ]}
           doneLabel="Report ready."
-          visual={({ n, stepMs }) => <RoiThinkVisual n={n} stepMs={stepMs} manualH={r.manualHoursDaily} autoH={r.autoHoursDaily} series={r.fiveYear} payback={priced ? r.paybackMonths : Infinity} />}
+          visual={({ n, stepMs }) => <RoiThinkVisual n={n} stepMs={stepMs} manualH={r.manualHoursDaily} autoH={r.autoHoursDaily} series={r.fiveYear} payback={Infinity} />}
           onDone={() => { setUnlocked({ name: thinking.name }); setThinking(null); }}
         />
       )}
