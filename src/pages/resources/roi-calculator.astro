@@ -99,17 +99,18 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
             <div><b>PDF</b><span>report to share with finance</span></div>
           </div>
         </div>
-        <figure class="roi-report" data-roi-anim data-w={CH.w} data-h={CH.h} data-top={CH.top} data-annual={ex.savingsAnnual} data-hours={ex.hoursSavedDaily} data-fte={ex.fteFreed} aria-label={`Example ROI report: ${exIn.samplesPerDay} specimens a day saves ${money(ex.savingsAnnual)} a year`}>
+        <figure class="roi-report" data-roi-anim data-w={CH.w} data-h={CH.h} data-top={CH.top} data-annual={ex.savingsAnnual} data-hours={ex.hoursSavedDaily} data-fte={ex.fteFreed} aria-label={`Example ROI report: ${exIn.samplesPerDay} specimens a day saves ${money(ex.savingsAnnual)} a year, ${money(ex.savingsAnnual * 5)} over 5 years`}>
           <div class="roi-report__bar">
             <span class="roi-report__brand">[LABS<span>CUBED</span>] ROI report</span>
             <span class="roi-report__chip">Example · {exIn.samplesPerDay} specimens/day</span>
           </div>
           <div class="roi-report__hero">
-            <span class="roi-report__k">Saved per year</span>
-            <div class="roi-report__big" data-roi-big>{money(ex.savingsAnnual)}</div>
+            <span class="roi-report__k">Saved over 5 years</span>
+            <div class="roi-report__big" data-roi-big>{money(ex.savingsAnnual * 5)}</div>
+            <div class="roi-report__rate">{money(ex.savingsAnnual)} a year in technician time</div>
           </div>
           <div class="roi-report__plot">
-          <span class="roi-report__be" data-roi-chip aria-hidden="true" style={`left:100%;top:${(CH.top / CH.h) * 100}%`}>{money(ex.savingsAnnual * 5)} in 5 years</span>
+          <span class="roi-report__be" data-roi-chip aria-hidden="true" style={`left:100%;top:${(CH.top / CH.h) * 100}%`}>After 5 years</span>
           <svg class="roi-report__chart" viewBox={`0 0 ${CH.w} ${CH.h}`} preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="roiFill" x1="0" y1="0" x2="0" y2="1">
@@ -267,7 +268,8 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
 
 <script>
   /* Hero report: the 5-year savings curve grows as the visitor scrolls, and the
-     headline figures count up once when the card comes into view. The server
+     big figure (cumulative savings) grows with it. Hours and technicians count up
+     once when the card comes into view. The server
      renders the finished state, so no-JS and reduced-motion visitors see it whole. */
   const fig = document.querySelector<HTMLElement>('[data-roi-anim]');
   if (fig && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -294,10 +296,11 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
       chip.style.left = `${p * 100}%`;
       chip.style.top = `${(y / h) * 100}%`;
       chip.style.transform = `translate(${-p * 100}%, calc(-100% - 12px))`;
-      const when = p > 0.995 ? 'in 5 years'
-        : m < 11.5 ? `in ${Math.max(1, Math.round(m))} month${Math.round(m) > 1 ? 's' : ''}`
-        : `in ${one(m / 12)} years`;
-      chip.textContent = `${usd(v)} ${when}`;
+      const mo = Math.max(1, Math.round(m));
+      chip.textContent = p > 0.995 ? 'After 5 years'
+        : m < 11.5 ? `After ${mo} month${mo > 1 ? 's' : ''}`
+        : `After ${one(m / 12)} years`;
+      big.textContent = usd(v);
     };
 
     // Scroll progress: 0 when the chart's bottom edge reaches the bottom of the
@@ -323,19 +326,18 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
     addEventListener('resize', kick);
     kick();
 
-    // Count-up of the per-year figures, once, when the card is first seen.
+    // Count-up of the daily figures, once, when the card is first seen.
     const count = () => {
       const t0 = performance.now(), dur = 1100;
       const step = (now: number) => {
         const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        big.textContent = usd(annual * e);
         hoursEl.textContent = `${one(hours * e)} h`;
         fteEl.textContent = one(fte * e);
         if (k < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     };
-    big.textContent = usd(0); hoursEl.textContent = '0.0 h'; fteEl.textContent = '0.0';
+    hoursEl.textContent = '0.0 h'; fteEl.textContent = '0.0';
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); count(); } }, { threshold: 0.4 });
     io.observe(fig);
   }
@@ -352,6 +354,7 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
   .roi-report__hero { margin-top: 22px; }
   .roi-report__k { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
   .roi-report__big { margin-top: 6px; font-size: 76px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+  .roi-report__rate { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.55); }
   .roi-report__big small { margin-left: 10px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255,255,255,0.6); }
   .roi-report__plot { position: relative; margin-top: 16px; }
   .roi-report__be { position: absolute; font-variant-numeric: tabular-nums; transform: translate(-100%, calc(-100% - 12px)); font-size: 11px; font-weight: 600; color: #000; background: var(--lc-teal); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
