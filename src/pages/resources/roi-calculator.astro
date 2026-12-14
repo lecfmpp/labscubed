@@ -80,7 +80,9 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
 <Base title={title} description={description} canonical={canonical} ogImage="https://labscubed.com/assets/img/resources/og-roi-calculator.jpg" jsonLd={jsonLd} preloadHero={false}>
   <Nav client:load />
   <main class="lc-page">
-    <!-- 01 · Hero -->
+    <!-- 01 · Hero. The script pins it (sticky) for a stretch of scroll so the
+         savings curve completes before the page moves on. -->
+    <div class="roi-pin" data-roi-pin>
     <section class="lm-hero">
       <span class="lm-hero__glow" aria-hidden="true"></span>
       <div class="lm-hero__inner">
@@ -138,6 +140,7 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
         </figure>
       </div>
     </section>
+    </div>
 
     <!-- 02 · How to use it -->
     <PageSection bg="white" pad={112}>
@@ -303,13 +306,25 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
       big.textContent = usd(v);
     };
 
-    // Scroll progress: 0 when the chart's bottom edge reaches the bottom of the
-    // viewport (or at the top of the page, if it is already visible), 1 after
-    // another ~third of a screen of scrolling.
+    // Scroll progress. The hero is pinned (position: sticky) for PIN pixels of
+    // scroll: the curve goes from 0 to 5 years over that stretch, and only then
+    // does the page move on. When the hero is taller than the window (phones,
+    // short laptops) it scrolls normally until its bottom edge, where the card
+    // sits, reaches the bottom of the window, and pins there. Plain sticky
+    // positioning: wheel, keyboard and scrollbar are never captured.
+    const pin = document.querySelector<HTMLElement>('[data-roi-pin]')!;
+    const hero = pin.querySelector<HTMLElement>('.lm-hero')!;
+    let pinLen = 0, pinStart = 0;
+    const layout = () => {
+      pin.classList.add('is-pinned');
+      pinLen = Math.round(innerHeight * 0.7);
+      const over = Math.max(0, hero.offsetHeight - innerHeight);
+      hero.style.top = `${-over}px`;
+      pin.style.height = `${hero.offsetHeight + pinLen}px`;
+      pinStart = pin.offsetTop + over;
+    };
     const target = () => {
-      const r = plot.getBoundingClientRect();
-      const start = Math.max(0, r.bottom + scrollY - innerHeight);
-      const p = (scrollY - start) / (innerHeight * 0.3);
+      const p = (scrollY - pinStart) / pinLen;
       return FLOOR + (1 - FLOOR) * Math.min(1, Math.max(0, p));
     };
     let cur = 0, raf = 0;
@@ -321,9 +336,11 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
       raf = cur === t ? 0 : requestAnimationFrame(tick);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    layout();
     drawChart(0);
     addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', kick);
+    let rz = 0;
+    addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { layout(); kick(); }, 150); });
     kick();
 
     // Count-up of the daily figures, once, when the card is first seen.
@@ -345,6 +362,12 @@ const money = (v: number) => v.toLocaleString('en-US', { style: 'currency', curr
 
 <style>
   .roi-hl { color: var(--lc-teal); }
+  /* Pinned hero (set by the script): the wrapper is the hero's height plus the
+     pin length; the hero sticks to the top and fills the screen meanwhile. */
+  .roi-pin { background: #000; }
+  .roi-pin.is-pinned > .lm-hero { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+  .roi-pin.is-pinned > .lm-hero > .lm-hero__inner { width: 100%; }
+  @media (min-width: 1025px) { .roi-pin.is-pinned > .lm-hero > .lm-hero__inner { padding-top: 112px; padding-bottom: 56px; } }
   .roi-report { margin: 0; background: linear-gradient(180deg, #111214, #0a0a0b); border-radius: 24px; padding: 26px 28px 24px;
     box-shadow: 0 0 0 1px rgba(255,255,255,0.09), 0 40px 80px -30px rgba(23,221,197,0.25), 0 30px 60px -20px rgba(0,0,0,0.8); }
   .roi-report__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); }
