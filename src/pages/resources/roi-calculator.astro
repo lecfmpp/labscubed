@@ -1,24 +1,24 @@
 ---
-// /roi-calculator — interactive automation ROI calculator (lead magnet).
+// /resources/roi-calculator — interactive automation ROI calculator (lead magnet).
 // The model is Guyth's ROI spreadsheet, ported cell by cell to src/lib/roi.ts
 // and checked against it by scripts/test-roi.mjs. Page order follows the
 // design system's page recipe: black hero → how to use (white) → calculator
 // (subtle) → how it is calculated (white) → assumptions (dark) → FAQ →
 // related → footer CTA band.
-import Base from '../layouts/Base.astro';
-import Nav from '../islands/Nav.tsx';
-import Footer from '../components/Footer.astro';
-import Button from '../components/Button.astro';
-import PageSection from '../components/resource/PageSection.astro';
-import FAQ from '../components/resource/FAQ.astro';
-import Related from '../components/resource/Related.astro';
-import RoiCalculator from '../islands/RoiCalculator.tsx';
-import RealClip from '../components/leadmagnet/RealClip.astro';
-import { computeRoi, SHEET_DEFAULTS } from '../lib/roi';
-import '../styles/blog-assets.css';
-import '../styles/leadmagnet.css';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../islands/Nav.tsx';
+import Footer from '../../components/Footer.astro';
+import Button from '../../components/Button.astro';
+import PageSection from '../../components/resource/PageSection.astro';
+import FAQ from '../../components/resource/FAQ.astro';
+import Related from '../../components/resource/Related.astro';
+import RoiCalculator from '../../islands/RoiCalculator.tsx';
+import RealClip from '../../components/leadmagnet/RealClip.astro';
+import { computeRoi, SHEET_DEFAULTS } from '../../lib/roi';
+import '../../styles/blog-assets.css';
+import '../../styles/leadmagnet.css';
 
-const canonical = 'https://labscubed.com/roi-calculator';
+const canonical = 'https://labscubed.com/resources/roi-calculator';
 const title = 'Tensile Testing Automation ROI Calculator | LabsCubed';
 const description =
   'Estimate how many technician hours automated tensile testing gives back to your lab every day, and how many months it takes to pay for itself. Free, instant, built from customer time studies.';

@@ -56,6 +56,10 @@
 /astm-d638-iso527-tensile-testing   /resources/astm-d638-iso-527-2-plastic-tensile-testing   301
 /astm-d412-iso37-how-to-run-tensile-testing-for-rubber   /resources/astm-d412-iso-37-rubber-tensile-testing   301
 
+# The ROI calculator moved under Resources (Dec 2026); keep the first URL working.
+/roi-calculator    /resources/roi-calculator   301
+/roi-calculator/   /resources/roi-calculator   301
+
 # The last pages that only existed on Webflow, retired at the migration
 # cutover (2026-09-18) with a 301 to their closest Astro page so any links and
 # rankings they had carry over. The old quote thank-you page is replaced by the
