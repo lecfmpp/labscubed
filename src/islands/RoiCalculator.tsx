@@ -45,25 +45,36 @@ function Tip({ children }: { children: React.ReactNode }) {
   );
 }
 
-function NumField({ label, unit, value, onChange, min, max, step = 1, tip, placeholder, dark }: { label: string; unit: string; value: number; onChange: (n: number) => void; min: number; max: number; step?: number; tip?: React.ReactNode; placeholder?: string; dark?: boolean }) {
-  // With a placeholder, 0 means "not entered" and shows as an empty field.
-  const show = (v: number) => (placeholder && v === 0 ? '' : String(v));
-  const [text, setText] = React.useState(show(value));
-  React.useEffect(() => { setText(show(value)); }, [value]);
+/** One input box: digits only, committed on blur or Enter. */
+function MiniNum({ label, unit, value, onCommit }: { label: string; unit: string; value: number; onCommit: (n: number) => void }) {
+  const [text, setText] = React.useState(String(value));
+  React.useEffect(() => { setText(String(value)); }, [value]);
   const commit = (t: string) => {
-    if (placeholder && !t.trim()) { onChange(0); return; }
-    const n = parseFloat(t.replace(/[^0-9.]/g, ''));
-    if (Number.isFinite(n)) onChange(clamp(n, min, max)); else setText(show(value));
+    const n = parseInt(t.replace(/[^0-9]/g, ''), 10);
+    if (Number.isFinite(n)) onCommit(n); else setText(String(value));
   };
+  return (
+    <div className="lm-num">
+      <input inputMode="numeric" aria-label={label} value={text} onChange={(e) => setText(e.target.value)} onBlur={(e) => commit(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commit((e.target as HTMLInputElement).value); }} />
+      <span>{unit}</span>
+    </div>
+  );
+}
+
+/** A time per specimen as minutes + seconds, so both fields read the same way. Value in seconds. */
+function TimeField({ label, seconds, onChange, minSec, maxSec, tip }: { label: string; seconds: number; onChange: (sec: number) => void; minSec: number; maxSec: number; tip?: React.ReactNode }) {
+  const total = Math.round(seconds);
+  const m = Math.floor(total / 60), s = total % 60;
+  const set = (mm: number, ss: number) => onChange(clamp(mm * 60 + ss, minSec, maxSec));
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-        <span style={{ fontSize: 13.5, fontWeight: 500, color: dark ? '#fff' : 'var(--lc-ink)' }}>{label}</span>
+        <span style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--lc-ink)' }}>{label}</span>
         {tip && <Tip>{tip}</Tip>}
       </div>
-      <div className="lm-num">
-        <input inputMode="decimal" aria-label={label} placeholder={placeholder} value={text} onChange={(e) => setText(e.target.value)} onBlur={(e) => commit(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commit((e.target as HTMLInputElement).value); }} step={step} />
-        <span>{unit}</span>
+      <div className="roi__time">
+        <MiniNum label={`${label}, minutes`} unit="min" value={m} onCommit={(n) => set(n, s)} />
+        <MiniNum label={`${label}, seconds`} unit="sec" value={s} onCommit={(n) => set(m, Math.min(n, 59))} />
       </div>
     </div>
   );
@@ -139,7 +150,6 @@ export default function RoiCalculator() {
   const [material, setMaterial] = React.useState<Material>('plastics');
   const [country, setCountry] = React.useState<string>(FALLBACK_ISO);
   const [countryKnown, setCountryKnown] = React.useState(false);
-  const [pickCountry, setPickCountry] = React.useState(false);
   const [inp, setInp] = React.useState<RoiInputs>({ ...PAGE_DEFAULTS.replace, technicianCost: techCostFor(FALLBACK_ISO).usd });
   const [batches, setBatches] = React.useState(40);
   const [perBatch, setPerBatch] = React.useState(5);
@@ -151,6 +161,16 @@ export default function RoiCalculator() {
     const c = techCostFor(iso);
     setCountry(c.iso2);
     setInp((p) => ({ ...p, technicianCost: c.usd }));
+  };
+
+  // "Change country" in the results panel opens Step 3 and moves focus to the country picker.
+  const openCost = () => {
+    setAdvanced(true);
+    requestAnimationFrame(() => {
+      const el = document.getElementById('roi-country') as HTMLSelectElement | null;
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el?.focus({ preventScroll: true });
+    });
   };
 
   React.useEffect(() => { setUnlocked(wasUnlocked(ASSET)); }, []);
@@ -238,14 +258,24 @@ export default function RoiCalculator() {
               <h3 id="roi-s3" className="roi__steph" style={{ margin: 0 }}>Fine-tune to your lab</h3>
               <span className="roi__advicon" aria-hidden="true">{advanced ? '−' : '+'}</span>
             </button>
-            <p className="roi__stepd">Times come from studies with current customers. Change them to your own numbers if you have them.</p>
+            <p className="roi__stepd">Times come from studies with current customers, and technician cost from official wage data for your country. Change them if you have your own figures.</p>
             <div className="roi__advbody" data-open={advanced}>
               <div>
                 <div className="lm-grid-2" style={{ gap: 16, paddingTop: 18 }}>
-                  <NumField label="Manual time per specimen" unit="min" value={inp.manualMinPerSample} onChange={set('manualMinPerSample')} min={0.5} max={30} step={0.5}
+                  <TimeField label="Manual time per specimen" seconds={inp.manualMinPerSample * 60} onChange={(sec) => setInp((p) => ({ ...p, manualMinPerSample: sec / 60 }))} minSec={30} maxSec={1800}
                     tip="Hands-on time for one specimen tested manually: measure, type in dimensions, load, attach the extensometer, run, unload, record. Customer time studies put it at 4–5 minutes." />
-                  <NumField label="Operator time with automation" unit="sec" value={inp.autoSecPerSample} onChange={set('autoSecPerSample')} min={5} max={300}
+                  <TimeField label="Operator time with automation" seconds={inp.autoSecPerSample} onChange={set('autoSecPerSample')} minSec={5} maxSec={300}
                     tip="Hands-on time per specimen once the system runs the test: placing it in the tray and reviewing the result. The machine's own cycle time is not technician time." />
+                </div>
+                <div className="roi__tc">
+                  <label htmlFor="roi-country" className="roi__tc-l">Technician cost: country of your lab</label>
+                  <div className="roi__tc-row">
+                    <select id="roi-country" value={country} onChange={(e) => { applyCountry(e.target.value); setCountryKnown(true); }}>
+                      {[...TECH_COSTS].sort((a, b) => a.country.localeCompare(b.country)).map((c) => <option key={c.iso2} value={c.iso2}>{c.country}</option>)}
+                    </select>
+                    <span className="roi__tc-v"><b>{usd(inp.technicianCost)}</b> / technician-year</span>
+                  </div>
+                  <p className="roi__tc-h">{tc.basis} Not listed? We use the US figure. Sources are listed below the calculator.</p>
                 </div>
                 <button type="button" className="hc__link" style={{ marginTop: 14, fontSize: 13, color: 'var(--text-muted)' }}
                   onClick={() => setInp((p) => ({ ...p, manualMinPerSample: PAGE_DEFAULTS[scenario].manualMinPerSample, autoSecPerSample: PAGE_DEFAULTS[scenario].autoSecPerSample }))}>Reset to defaults</button>
@@ -270,13 +300,7 @@ export default function RoiCalculator() {
             <hr className="lm-rule" />
             <div className="roi__cost">
               <span>Technician cost <b>{usd(inp.technicianCost)}/yr</b>, {costLine} (salary + employer costs)</span>
-              {pickCountry ? (
-                <select aria-label="Country of your lab" value={country} onChange={(e) => { applyCountry(e.target.value); setCountryKnown(true); setPickCountry(false); }}>
-                  {[...TECH_COSTS].sort((a, b) => a.country.localeCompare(b.country)).map((c) => <option key={c.iso2} value={c.iso2}>{c.country}</option>)}
-                </select>
-              ) : (
-                <button type="button" onClick={() => setPickCountry(true)}>Not your country?</button>
-              )}
+              <button type="button" onClick={openCost}>Change country in Step 3</button>
             </div>
             <hr className="lm-rule" />
 
