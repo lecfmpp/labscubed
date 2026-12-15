@@ -25,6 +25,7 @@ import ProductHero from '../components/product/ProductHero.astro';
 import ProductSection from '../components/product/ProductSection.astro';
 import ProductHeading from '../components/product/ProductHeading.astro';
 import ProductCTA from '../components/product/ProductCTA.astro';
+import ProductAsset from '../components/product/ProductAsset.astro';
 import VideoFacadeStatic from '../components/product/VideoFacadeStatic.astro';
 import FAQ from '../components/FAQ.astro';
 import SpecimenLibrary from '../islands/SpecimenLibrary.tsx';
@@ -409,6 +410,17 @@ const jsonLd = [
         ))}
       </div>
     </ProductSection>
+
+    <!-- 10b — the page's one gated asset: the ROI calculator -->
+    <ProductAsset
+      eyebrow="Free tool"
+      heading="See what automation gives back to your lab."
+      body="Enter your daily specimens and technician time: see how many hours automation returns every day, and the payback in months."
+      label="Try the ROI calculator"
+      href="/resources/roi-calculator"
+      imgSrc="/assets/img/resources/thumb-roi-calculator.webp?v=20261214b"
+      imgAlt="Automation ROI calculator showing technician hours recovered and payback"
+    />
 
     <!-- 11 — FAQ -->
     <FAQ items={SOLUTIONS_FAQ_DATA} />
