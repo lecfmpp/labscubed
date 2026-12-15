@@ -3,7 +3,7 @@
    each answered Always / Sometimes / Not yet. Free: an overall score and the
    number of gaps. Gated: the score by area, every gap ranked with the fix from
    the guide, which gaps automation takes over (guide section 6) and which stay
-   method work, plus the 11-page guide itself.
+   method work, plus the 12-page guide itself.
 
    Scoring is deliberately simple and shown on the page: Always = 2,
    Sometimes = 1, Not yet = 0, weighted by how directly the error moves the
@@ -237,7 +237,7 @@ export default function LabHealthCheck() {
                   </div>
                 </div>
                 <p style={{ margin: '16px 0 16px', fontSize: 14.5, lineHeight: 1.55, color: 'rgba(255,255,255,0.65)' }}>
-                  Unlock your report: score by area, every gap ranked with its fix, which ones automation removes, and the 11-page guide with the pre-test checklist.
+                  Unlock your report: score by area, every gap ranked with its fix, which ones automation removes, and the 12-page guide with the pre-test checklist.
                 </p>
                 <LeadGate asset={ASSET} dark cta="Unlock my report + guide" materials="Plastics"
                   tool={() => ({ standard, score, band: b.label, answers: ans, gaps: gaps.map((g) => g.id) })}
