@@ -13,8 +13,15 @@
    - the benefits icons image is not readable from the doc, so the three cards
      use the three benefits its paragraph names, with figures the doc itself
      gives (95% in the meta description, 40% in the FAQ);
-   - CubeFlex has no photo: its row shows the flexure bar drawings.
-   "Book a Lab Assessment" goes to /get-a-quote, as on /solutions. */
+   - CubeFlex: the render from its brochure (see MachineCompare).
+   "Book a Lab Assessment" goes to /get-a-quote, as on /solutions.
+
+   Dec 2026 redesign (design critique): two-line hero over a video, logos,
+   the eight stages as a who-does-what swimlane, steps on video, a real
+   synced test (LiveTestDemo), one comparison table for the three systems
+   (cards keep the #cubeone / #cubeten / #cubeflex anchors), the hands-on
+   time chart in the benefits band, measurement methods, testimonials.
+   The per-machine feature lists live on in the comparison table rows. */
 import Base from '../../layouts/Base.astro';
 import Nav from '../../islands/Nav.tsx';
 import Footer from '../../components/Footer.astro';
@@ -24,9 +31,19 @@ import ProductSection from '../../components/product/ProductSection.astro';
 import ProductHeading from '../../components/product/ProductHeading.astro';
 import ProductCTA from '../../components/product/ProductCTA.astro';
 import VideoFacadeStatic from '../../components/product/VideoFacadeStatic.astro';
+import ProductSteps from '../../components/product/ProductSteps.astro';
+import SpecimenRail from '../../components/SpecimenRail.astro';
+import Measurement from '../../components/Measurement.astro';
+import HandsOnChart from '../../components/solutions/HandsOnChart.astro';
+import LogoStrip from '../../components/solutions/LogoStrip.astro';
+import MachineCompare from '../../components/solutions/MachineCompare.astro';
+import WorkflowLanes from '../../components/solutions/WorkflowLanes.astro';
+import LiveTestDemo from '../../islands/LiveTestDemo.tsx';
+import TestimonialSlider from '../../islands/TestimonialSlider.tsx';
+import { PP_LIVE_TEST } from '../../data/ppLiveTest';
+import { CUBEONE_TESTIMONIALS } from '../../data/testimonials';
 import CompareTable from '../../components/resource/CompareTable.astro';
 import FAQ from '../../components/FAQ.astro';
-import { getSample, Sample } from '../../lib/samples';
 import { AUTOMATED_TESTING_FAQ_DATA } from '../../lib/faq';
 import { SITE_URL } from '../../site.mjs';
 
@@ -38,139 +55,36 @@ const description =
 const MEDIA = '/assets/img/media/';
 const ASSESS = '/get-a-quote';
 
-const stages = [
-  'Specimen preparation and handling', 'Measurement', 'Positioning', 'Gripping',
-  'Testing', 'Deformation measurement', 'Analysis', 'Reporting',
-];
-const autoSteps = [
-  'Specimen pickup', 'Positioning', 'Gripping', 'Measurement',
-  'Testing', 'Deformation measurement', 'Analysis', 'Reporting',
-];
+const RAIL_IDS = ['astm-d412-c', 'astm-d624-c', 'astm-d638-i', 'iso-527-1a', 'astm-d790'];
 
-const cards = [
-  { name: 'CubeOne', line: 'Automated tensile and tear testing for rubber and elastomers.', href: '#cubeone', img: { src: MEDIA + 'machine-cubeone.webp', w: 2396, h: 900, alt: 'CubeOne automated rubber tensile testing machine' } },
-  { name: 'CubeTen', line: 'Automated tensile testing for plastics, up to 10 kN and 15 specimens per tray.', href: '#cubeten', img: { src: MEDIA + 'machine-cubeten.webp', w: 1653, h: 900, alt: 'CubeTen automated plastic tensile testing machine' } },
-  { name: 'CubeFlex', line: 'Automated tensile and flexural testing for rigid and semi-rigid plastics.', href: '#cubeflex', img: null },
-];
-
-type Machine = {
-  id: string; eyebrow: string; heading: string; intro: string;
-  features: [string, string][]; specs: [string, string][];
-  specimens?: { tensile: string[]; flexural?: string[] };
-  note: string; cta: string; link?: { href: string; label: string };
-  img: { src: string; w: number; h: number; alt: string } | null;
-};
-const machines: Machine[] = [
-  {
-    id: 'cubeone', eyebrow: 'CubeOne · Rubber',
-    heading: 'CubeOne: automated tensile testing for rubber.',
-    intro: 'CubeOne is an automated testing system designed specifically for rubber and elastomers, with configurations supporting tensile and tear testing. Its standard 12-position specimen tray accommodates different rubber compounds within the same batch, helping laboratories improve testing consistency and operational efficiency.',
-    features: [
-      ['Specimen capacity', 'Accommodates up to 12 tensile and tear specimens per tray.'],
-      ['Automated thickness measurement', 'Measures specimen thickness automatically as part of the testing workflow.'],
-      ['Video extensometer', 'Uses non-contact optical measurement to track specimen strain without physically contacting the specimen.'],
-      ['Crosshead displacement measurement', 'Integrated measurement system calibrated to meet applicable ASTM requirements.'],
-      ['Testing standards', 'Supports ASTM D412, ASTM D624, ISO 37 and ISO 34-1, with specimen compatibility configured according to laboratory requirements.'],
-      ['Flexible testing', 'Accommodates different rubber compounds, specimen thicknesses and supported specimen types within the same batch. Compatible configurations allow tensile and tear testing without manual hardware changeovers.'],
-      ['Integrated data management', 'Automated data collection, analysis, and reporting, with access to the LabsCubed Portal.'],
-    ],
-    specs: [
-      ['Force capacity', 'Up to 1 kN'],
-      ['Maximum elongation', '1000%'],
-      ['Maximum speed', '150 mm/s'],
-      ['Specimen capacity', '12 positions per standard tray; partial loading supported'],
-      ['Dimensions (L × W × H)', '1,268 × 520 × 420 mm'],
-      ['Weight', '75 kg'],
-    ],
-    note: 'For specimen types beyond those listed, customization may be required. Contact LabsCubed to verify compatibility with your testing requirements.',
-    cta: 'Request CubeOne Demo',
-    link: { href: '/rubber-testing', label: 'Automated rubber testing' },
-    img: { src: MEDIA + 'cubeone-02.webp', w: 3840, h: 2160, alt: 'CubeOne automated rubber tensile testing system' },
-  },
-  {
-    id: 'cubeten', eyebrow: 'CubeTen · Plastics',
-    heading: 'CubeTen: automated tensile testing for plastics.',
-    intro: 'CubeTen is an automated tensile testing system designed for plastics laboratories. With a force capacity of up to 10 kN and the ability to accommodate 15 specimens per tray, CubeTen supports a wide range of plastic materials, specimen geometries, and testing requirements.',
-    features: [
-      ['Specimen capacity', 'Accommodates up to 15 tensile specimens per tray, including different materials and compounds.'],
-      ['Automated thickness and width measurement', 'Measures specimen dimensions automatically as part of the testing workflow.'],
-      ['Automated physical extensometer', 'Provides automated strain measurement to support consistent and repeatable test results.'],
-      ['Video extensometer', 'Enables precise, non-contact strain measurement without physically contacting the specimen.'],
-      ['Crosshead displacement measurement', 'Integrated measurement system calibrated to meet applicable ASTM requirements.'],
-      ['Testing standards', 'Supports ASTM D638, ISO 527, DIN, and JIS testing methods.'],
-      ['Customizable applications', 'Can be configured for additional testing applications, including single lap shear and T-peel adhesive testing, subject to customization.'],
-      ['Integrated data management', 'Automated data collection, analysis, and reporting, with access to the LabsCubed Portal.'],
-    ],
-    specs: [
-      ['Force capacity', 'Up to 10 kN'],
-      ['Maximum elongation', 'Up to 1000%'],
-      ['Specimen capacity', 'Up to 15 per tray'],
-      ['Weight', '115 kg'],
-      ['Standard dimensions (L × W × H)', '910 × 600 × 460 mm'],
-      ['Extended dimensions (L × W × H)', '1,370 × 600 × 460 mm'],
-    ],
-    specimens: { tensile: ['ASTM D638: Types I, II, and IV', 'ISO 527-2: Types 1A and 1B'] },
-    note: 'Other specimen types may require customization. Contact LabsCubed to verify compatibility with your testing requirements.',
-    cta: 'Request CubeTen Demo',
-    link: { href: '/plastic-testing', label: 'Automated plastics testing' },
-    img: { src: MEDIA + 'cubeten-02.webp', w: 3840, h: 2160, alt: 'CubeTen automated plastic tensile testing system' },
-  },
-  {
-    id: 'cubeflex', eyebrow: 'CubeFlex · Plastics',
-    heading: 'CubeFlex: automated tensile and flexural testing for plastics.',
-    intro: 'CubeFlex combines automated tensile and flexural testing in a single system for rigid and semi-rigid plastics. Capable of accommodating both tensile and flexural specimens within the same tray, CubeFlex eliminates the need for manual fixture changes between testing methods, providing greater flexibility for laboratories with diverse testing requirements.',
-    features: [
-      ['Fully automated 2-in-1 testing', 'Performs tensile and flexural testing within a single automated workflow.'],
-      ['Zero-touch test changeover', 'Automatically transitions between tensile and flexural tests without manual grip or fixture changes.'],
-      ['Specimen capacity', 'Accommodates up to 15 specimens per tray, supporting different materials and compounds.'],
-      ['Automated thickness and width measurement', 'Measures specimen dimensions automatically as part of the testing workflow.'],
-      ['Automated physical extensometer', 'Provides automated strain measurement to support consistent and repeatable tensile testing results.'],
-      ['Video extensometer', 'Enables precise, non-contact strain measurement.'],
-      ['Crosshead displacement measurement', 'Integrated measurement system calibrated to meet applicable ASTM and ISO requirements.'],
-      ['Testing standards', 'Supports ASTM, ISO, DIN, and JIS testing methods.'],
-      ['Integrated data management', 'Automated data collection, analysis, and reporting, with access to the LabsCubed Portal.'],
-    ],
-    specs: [
-      ['Force capacity', 'Up to 10 kN'],
-      ['Maximum elongation', 'Up to 1000%'],
-      ['Specimen capacity', 'Up to 15 per tray'],
-      ['Weight', '115 kg'],
-      ['Standard dimensions (L × W × H)', '910 × 600 × 460 mm'],
-      ['Extended dimensions (L × W × H)', '1,370 × 600 × 460 mm'],
-    ],
-    specimens: {
-      tensile: ['ASTM D638 – Types I, II, and IV', 'ISO 527-2 – Types 1A and 1B'],
-      flexural: ['ASTM D790 – Type I', 'ASTM D7264 – Type A', 'ISO 14125 – Type A', 'ISO 178'],
-    },
-    note: 'Other specimen types may require customization. Contact LabsCubed to verify compatibility with your testing requirements.',
-    cta: 'Request CubeFlex Demo',
-    img: null,
-  },
+// Steps on video (same clips as the product pages) plus the mechanism still.
+const steps = [
+  { vid: MEDIA + 'step1-load-samples.mp4', poster: MEDIA + 'step1-load-samples-poster.webp', w: 312, h: 176, title: 'Prepare, load, press Start', body: 'Technicians prepare and load the specimens, select the testing procedure and press Start. That is the last manual step.' },
+  { img: '/assets/img/resources/step-mechanism.webp', alt: 'The LabsCubed mechanism picking up and gripping a specimen', w: 1200, h: 658, title: 'The machine takes over', body: 'Specimen pickup, positioning, gripping, measurement, testing and deformation measurement run automatically, one specimen after another.' },
+  { vid: MEDIA + 'short-easy-steps.mp4', poster: MEDIA + 'short-easy-steps-poster.webp', w: 276, h: 156, title: 'Analysis and reporting, done', body: 'Results are analysed and reported automatically, ready in the LabsCubed Portal or your own laboratory software.' },
 ];
 
 const benefits = [
-  { stat: 'Up to 40%', title: 'More consistent results', body: 'Standardized testing procedures reduce operator-dependent variation, so your laboratory can rely on its results with more confidence.' },
-  { stat: 'More capacity', title: 'Increase testing capacity', body: 'Loaded specimens are tested in sequence without manual intervention between tests, so capacity depends less on technician availability.' },
-  { stat: 'Up to 95%', title: 'More time for your team', body: 'Recover technician time from repetitive testing tasks and apply your team’s expertise where it matters most.' },
+  { stat: 'Up to 40%', title: 'More consistent results' },
+  { stat: 'Up to 15', title: 'Specimens per unattended run' },
+  { stat: 'Up to 95%', title: 'Technician time recovered' },
 ];
 
 const dataFeatures: [string, string][] = [
-  ['Centralized data access', 'Access and manage your testing results through the LabsCubed Portal.'],
-  ['Data visualization', 'Visualize stress-strain curves and relevant material properties to support technical analysis and interpretation.'],
-  ['Comparative analysis', 'Compare test results across specimens, materials, compounds, and batches to evaluate material performance and consistency.'],
-  ['Historical data', 'Access previous testing results to identify trends, monitor material performance, and support quality control and material development.'],
-  ['Flexible data export', 'Export testing results in Excel, PDF, CSV, and other formats according to your laboratory’s requirements.'],
-  ['Laboratory software integration', 'Connect your automated testing systems with platforms such as Alpha Workbench, Uncountable, SAP, and other laboratory information management systems (LIMS), with integrations configured around your specific requirements.'],
-  ['Remote data access', 'Access your testing results through the LabsCubed Portal from connected devices without being physically present in the laboratory.'],
-  ['Offline testing', 'Continue performing tests without an internet connection. Internet connectivity is required for cloud-based data access and online services.'],
+  ['Centralized data access', 'Access and manage your results in the LabsCubed Portal.'],
+  ['Data visualization', 'Stress-strain curves and material properties for technical analysis.'],
+  ['Comparative analysis', 'Compare results across specimens, materials, compounds and batches.'],
+  ['Historical data', 'Access previous results to identify trends and monitor material performance.'],
+  ['Flexible data export', 'Export results in Excel, PDF, CSV and other formats.'],
+  ['Software integration', 'Connect to Alpha Workbench, Uncountable, SAP and other LIMS, configured around your requirements.'],
+  ['Remote data access', 'See your results from any connected device, away from the lab.'],
+  ['Offline testing', 'Keep testing without an internet connection; cloud access needs connectivity.'],
 ];
 
+// Handling, measurement, positioning/gripping, test execution and deformation
+// measurement are shown stage by stage in the WorkflowLanes diagram above,
+// so the table keeps the rows about outcomes.
 const compareRows: string[][] = [
-  ['Specimen handling', 'Manual handling and loading of individual specimens.', 'Automated specimen pickup and loading from a preloaded tray.'],
-  ['Specimen measurement', 'Manual measurement of specimen dimensions before testing.', 'Automated measurement of specimen dimensions according to testing requirements.'],
-  ['Specimen positioning and gripping', 'Dependent on the technician’s positioning, alignment, and gripping technique.', 'Standardized automated positioning, alignment, and gripping.'],
-  ['Test execution', 'Technician initiates and manages individual tests.', 'Automatic execution of successive tests according to predefined testing procedures.'],
-  ['Deformation measurement', 'May require manual extensometer positioning, attachment, or removal.', 'Automated deformation measurement using integrated extensometer technology.'],
   ['Testing consistency', 'Susceptible to differences in operator techniques and testing procedures.', 'Greater consistency through standardized testing procedures.'],
   ['Human error', 'Multiple manual touchpoints introduce opportunities for human error.', 'Reduced opportunities for human error through minimal manual intervention.'],
   ['Data collection', 'May require manual recording and data entry.', 'Automated data collection.'],
@@ -184,11 +98,11 @@ const compareRows: string[][] = [
 ];
 
 const support: [string, string][] = [
-  ['Customized testing solutions', 'We evaluate your materials, specimen geometries, testing methods, and operational requirements to configure a system that meets your laboratory’s needs.'],
-  ['Seamless laboratory integration', 'Our compact benchtop systems fit into existing laboratory environments and require only a standard power outlet. Our team configures the necessary software integrations and testing procedures to minimize disruption to your established laboratory operations.'],
-  ['Installation and training', 'Machine installation, software configuration, and on-site operator training are completed within one day, helping your team get started with automated testing quickly.'],
-  ['Annual calibration and maintenance', 'We provide annual calibration and maintenance services to help maintain equipment accuracy, testing consistency, and reliable performance in accordance with applicable ASTM and ISO requirements.'],
-  ['Worldwide technical support', 'Our engineers are available for remote assistance and on-site service worldwide through LabsCubed and its regional partners.'],
+  ['Customized testing solutions', 'A system configured around your materials, specimen geometries and testing methods.'],
+  ['Seamless laboratory integration', 'Compact benchtop systems that need only a standard power outlet; we configure the integrations.'],
+  ['Installation and training', 'Installation, software configuration and on-site operator training in one day.'],
+  ['Annual calibration and maintenance', 'Annual calibration and maintenance in line with applicable ASTM and ISO requirements.'],
+  ['Worldwide technical support', 'Remote assistance and on-site service worldwide, with our regional partners.'],
 ];
 
 const assessment: [string, string][] = [
@@ -237,204 +151,130 @@ const jsonLd = [
   ogImage={`${SITE_URL}/assets/img/media/cubeten-01.webp`}
   jsonLd={jsonLd}
   preloadHero={false}
-  preloadImage="/assets/img/rubber-testing/cubeone-hero-1100.webp"
+  preloadImage="/assets/img/yt/nolj-RJQMeg.webp"
 >
   <Nav client:load />
   <main class="lc-page">
-    <!-- 01 — Hero -->
+    <!-- 01 — Hero: two-line H1, one sentence, the mechanism on video -->
     <ProductHero
       eyebrow="Solutions · Automated materials testing"
-      heading="Automated materials testing for rubber and plastics laboratories."
-      sub="Testing materials shouldn't mean spending valuable laboratory time on repetitive manual tasks. LabsCubed develops automated materials testing systems that manage the entire testing workflow, from specimen handling and measurement to testing, analysis, and reporting."
-      img={{ src: '/assets/img/rubber-testing/cubeone-hero-1100.webp', alt: 'CubeOne automated materials testing system with its touchscreen', width: 1100, height: 532 }}
+      heading="Automated materials testing for rubber and plastics."
+      sub="Systems that manage the entire workflow, from specimen handling and measurement to testing, analysis and reporting."
+      wide
+      videoId="nolj-RJQMeg"
+      videoTitle="Automated tensile testing for elastomers and rubber"
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
-      secondary={{ label: 'Explore our testing systems', href: '#systems' }}
+      secondary={{ label: 'Compare our systems', href: '#systems' }}
     />
 
-    <!-- 02 — Variation in manual testing: the 8 stages -->
-    <ProductSection bg="#fff">
-      <ProductHeading
-        eyebrow="Manual testing"
-        heading="Every step in manual testing is an opportunity for variation."
-        sub="Manual tensile testing involves much more than operating a testing machine. Every specimen passes through eight stages."
-      />
-      <ol class="amt-stages" aria-label="The eight stages of a manual tensile test">
-        {stages.map((s, i) => (
-          <li class="amt-stage">
-            <span class="amt-stage__n">{String(i + 1).padStart(2, '0')}</span>
-            <span class="amt-stage__t">{s}</span>
-            <span class="amt-stage__hand">Manual</span>
-          </li>
-        ))}
-      </ol>
-      <div class="amt-cols">
-        <p>Each stage requires attention from the technician, and each introduces another opportunity for differences in how the test is performed. When this process is repeated across multiple specimens, the workload grows, and maintaining consistency becomes increasingly demanding.</p>
-        <p>The challenge goes beyond the number of steps. Our analysis identifies seven sources of variation that can influence manual tensile testing, from specimen dimensions and environmental conditions to gripping, deformation measurement, human execution, and data analysis.</p>
-        <p>Even small differences at individual stages can accumulate and affect the final reported properties. A specimen may be measured slightly differently, positioned or gripped inconsistently, or analysed using different interpretations. These variations can be difficult to identify when reviewing the final report, yet they can influence how confidently laboratories compare results.</p>
-      </div>
-      <a class="amt-textlink" href="/post/hidden-cost-of-manual-plastics-testing">The hidden cost of manual tensile testing <span aria-hidden="true">→</span></a>
-    </ProductSection>
+    <section class="amt-rail" aria-label="Specimens our machines test">
+      <div class="amt-rail__label">Specimens our machines test</div>
+      <SpecimenRail ids={RAIL_IDS} />
+    </section>
 
-    <!-- 03 — Automate the whole workflow: the Cube with the 8 steps around it -->
+    <LogoStrip />
+
+    <!-- 02 — The eight stages: who does each one, manual vs automated -->
     <ProductSection bg="var(--lc-gray-100)">
-      <ProductHeading
-        center
-        eyebrow="Full workflow automation"
-        heading="Automate the entire testing workflow, not just parts of it."
-        sub="What if your technicians no longer had to manage every step of the testing process?"
-      />
-      <div class="amt-ring">
-        <ol class="amt-ring__col">
-          {autoSteps.slice(0, 4).map((s, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{s}</li>)}
-        </ol>
-        <img class="amt-ring__img" src={MEDIA + 'machine-cubeten.webp'} alt="CubeTen automated materials testing machine" width="1653" height="900" loading="lazy" />
-        <ol class="amt-ring__col amt-ring__col--right" start="5">
-          {autoSteps.slice(4).map((s, i) => <li><span>{String(i + 5).padStart(2, '0')}</span>{s}</li>)}
-        </ol>
+      <div class="amt-headrow">
+        <ProductHeading
+          eyebrow="Manual testing"
+          heading="Every step in manual testing is an opportunity for variation."
+          sub="Every specimen passes through eight stages. By hand, each one needs the technician, and each one can introduce differences in how the test is performed."
+        />
+        <p class="amt-aside">Our analysis identifies <b>seven sources of variation</b> in manual tensile testing, from specimen dimensions and environmental conditions to gripping, deformation measurement, human execution and data analysis. <a href="/post/hidden-cost-of-manual-plastics-testing">The hidden cost of manual tensile testing →</a></p>
       </div>
-      <div class="amt-cols amt-cols--center">
-        <p>LabsCubed takes materials testing automation beyond simply operating the testing machine. Our systems automate the entire workflow, from specimen pickup, positioning, and gripping to measurement, testing, analysis, and reporting.</p>
-        <p>Once technicians prepare and load the specimens, select the testing procedure, and press Start, the machine takes care of the remaining steps. This reduces manual handling, minimizes opportunities for operator-dependent variation, and allows laboratory teams to focus their time and expertise on more important tasks.</p>
-      </div>
+      <div class="amt-lanes"><WorkflowLanes /></div>
     </ProductSection>
 
-    <!-- 04 — Three systems -->
+    <!-- 03 — The automated workflow, on video -->
+    <ProductSteps
+      heading="Automate the entire testing workflow, not just parts of it."
+      sub="Once technicians load the specimens and press Start, the machine takes care of the remaining steps."
+      steps={steps}
+    />
+
+    <!-- 04 — A real test, synced to its data -->
+    <ProductSection bg="var(--lc-gray-100)" id="real-test">
+      <ProductHeading
+        eyebrow="Real test · Polypropylene"
+        heading="Watch a real automated test, synced to its data."
+        sub="Specimen 01 of a 10-specimen polypropylene run on the CubeTen: 1 mm/min for modulus, then 50 mm/min until break. Every specimen measured, gripped and tested without a technician."
+      />
+      <LiveTestDemo
+        client:visible
+        data={PP_LIVE_TEST}
+        video={{ src: '/assets/img/plastic-testing/pp-live-test.mp4', poster: '/assets/img/plastic-testing/pp-live-test-poster.webp', width: 1920, height: 570 }}
+        overlay={{ src: '/assets/img/plastic-testing/pp-stress-strain-overlay.webp', width: 1800, height: 481 }}
+      />
+    </ProductSection>
+
+    <!-- 05 — Three systems on one comparison table -->
     <ProductSection bg="#fff" id="systems">
       <ProductHeading
         eyebrow="Our testing systems"
         heading="One automation approach. Three dedicated testing solutions."
-        sub="Every laboratory has different materials, testing requirements, and workflows. That's why LabsCubed offers three dedicated automated materials testing systems for rubber and plastics laboratories."
+        sub="All three measure specimens automatically, analyse and report results, and fit on a benchtop. Each is configured around your procedures."
       />
-      <div class="amt-cards">
-        {cards.map((c) => (
-          <a class="amt-card" href={c.href}>
-            <div class="amt-card__media">
-              {c.img
-                ? <img src={c.img.src} alt={c.img.alt} width={c.img.w} height={c.img.h} loading="lazy" />
-                : <Sample spec={getSample('astm-d790')} variant="fill" style={{ width: '78%', maxHeight: 90 }} />}
-            </div>
-            <h3 class="amt-card__h3">{c.name}</h3>
-            <p class="amt-card__body">{c.line}</p>
-            <span class="amt-card__link">See {c.name} <span aria-hidden="true">→</span></span>
-          </a>
-        ))}
-      </div>
-      <p class="amt-note">Designed to support testing in accordance with applicable ASTM and ISO standards, all three systems feature automated specimen measurement, integrated data analysis and reporting, intuitive touchscreen operation, and a compact benchtop design. Each system can be configured around your laboratory's specific testing procedures and operational requirements.</p>
+      <MachineCompare anchors bg="#fff" cta={{ label: 'Request a demo', href: ASSESS }} />
     </ProductSection>
 
-    <!-- 05 — One section per system -->
-    {machines.map((m, i) => (
-      <ProductSection bg={i % 2 === 0 ? 'var(--lc-gray-100)' : '#fff'} id={m.id}>
-        <div class="amt-sys">
-          <div class="amt-sys__intro">
-            <ProductHeading eyebrow={m.eyebrow} heading={m.heading} sub={m.intro} />
-            {m.link && <a class="amt-textlink" href={m.link.href}>{m.link.label} <span aria-hidden="true">→</span></a>}
-          </div>
-          <div class="amt-sys__media">
-            {m.img
-              ? <img src={m.img.src} alt={m.img.alt} width={m.img.w} height={m.img.h} loading="lazy" />
-              : (
-                <div class="amt-flex">
-                  <div class="amt-flex__item"><Sample spec={getSample('astm-d638-i')} variant="fill" style={{ width: '100%', maxHeight: 60 }} /><span>Tensile · ASTM D638 Type I</span></div>
-                  <div class="amt-flex__item"><Sample spec={getSample('astm-d790')} variant="fill" style={{ width: '100%', maxHeight: 60 }} /><span>Flexural · ASTM D790</span></div>
-                </div>
-              )}
-          </div>
-        </div>
-        <div class="amt-sys__grid">
-          <div>
-            <h3 class="amt-h3">Key features</h3>
-            <dl class="amt-feat">
-              {m.features.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-            </dl>
-          </div>
-          <div>
-            <h3 class="amt-h3">Technical specifications</h3>
-            <dl class="amt-spec">
-              {m.specs.map(([k, v]) => <div class="amt-spec__row"><dt>{k}</dt><dd>{v}</dd></div>)}
-            </dl>
-            {m.specimens && (
-              <>
-                <h3 class="amt-h3 amt-h3--gap">Supported specimen types</h3>
-                <div class:list={['amt-specimens', { 'amt-specimens--two': m.specimens.flexural }]}>
-                  <div>
-                    {m.specimens.flexural && <div class="amt-specimens__label">Tensile testing</div>}
-                    <ul>{m.specimens.tensile.map((s) => <li>{s}</li>)}</ul>
-                  </div>
-                  {m.specimens.flexural && (
-                    <div>
-                      <div class="amt-specimens__label">Flexural testing</div>
-                      <ul>{m.specimens.flexural.map((s) => <li>{s}</li>)}</ul>
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
-            <p class="amt-small">{m.note}</p>
-            <div class="amt-ctas"><Button variant="dark" href={ASSESS}>{m.cta}</Button></div>
-          </div>
-        </div>
-      </ProductSection>
-    ))}
-
-    <!-- 06 — Benefits (dark band) -->
+    <!-- 06 — Benefits: the dark band, with the hands-on time chart -->
     <ProductSection bg="#000">
-      <ProductHeading
-        light
-        eyebrow="Benefits"
-        heading="More consistent results. More time for your laboratory."
-        sub="Your laboratory's performance is not just about how many tests you complete, but also how confidently you can rely on the results and how effectively you use your team's expertise."
-      />
       <div class="amt-ben">
-        {benefits.map((b) => (
-          <div class="amt-ben__item">
-            <div class="amt-ben__stat">{b.stat}</div>
-            <h3 class="amt-ben__h3">{b.title}</h3>
-            <p class="amt-ben__body">{b.body}</p>
-          </div>
-        ))}
-      </div>
-      <div class="amt-ben__foot">
-        <p>Materials testing automation helps laboratories achieve greater consistency, increase testing capacity, and make better use of their available time and resources. <a href="/white-paper-automation-vs-manual-testing">Manual vs. automated testing</a>: read the white paper.</p>
-        <Button variant="primary" href={ASSESS}>Book a Lab Assessment</Button>
+        <div>
+          <ProductHeading
+            light
+            eyebrow="Benefits"
+            heading="More consistent results. More time for your laboratory."
+            sub="Performance is not only how many tests you complete, but how confidently you can rely on the results."
+          />
+          <dl class="amt-ben__stats">
+            {benefits.map((b) => <div><dt>{b.title}</dt><dd>{b.stat}</dd></div>)}
+          </dl>
+          <p class="amt-ben__wp"><a href="/white-paper-automation-vs-manual-testing">Manual vs. automated testing: read the white paper →</a></p>
+        </div>
+        <HandsOnChart />
       </div>
     </ProductSection>
 
-    <!-- 07 — Data -->
-    <ProductSection bg="#fff">
+    <!-- 07 — Strain measurement methods (technical detail) -->
+    <Measurement
+      padTop
+      heading="Three ways to measure strain, chosen per material"
+      sub="Crosshead displacement, automated physical extensometers and non-contact video extensometers, all integrated and calibrated."
+    />
+
+    <!-- 08 — Data -->
+    <ProductSection bg="var(--lc-gray-100)">
       <div class="amt-data">
         <div>
           <ProductHeading
             eyebrow="Data"
             heading="Your testing data, connected to your laboratory."
-            sub="Completing a test is only part of the process. Accessing, organizing, comparing, and interpreting the results is just as important."
+            sub="Results are collected, processed and reported automatically, with no manual data entry."
           />
-          <div class="amt-cols amt-cols--one">
-            <p>LabsCubed automated materials testing systems simplify data management by automatically collecting, processing, and reporting test results, reducing manual data entry and helping laboratories maintain a more consistent and organized testing database.</p>
-            <p>Through the LabsCubed Portal, your team can access testing data, evaluate material performance, and track historical results, while our flexible software integrations allow you to continue working within your existing laboratory software environment.</p>
-          </div>
-        </div>
-        <div class="amt-data__media">
-          <img src={MEDIA + 'dashboard.webp'} alt="LabsCubed Portal showing test results and a stress-strain curve" width="1080" height="541" loading="lazy" />
-          <div class="amt-logos">
+          <div class="amt-integ">
             <img src={MEDIA + 'integ-alpha.webp'} alt="Alpha Technologies Workbench" width="211" height="136" loading="lazy" />
             <img src={MEDIA + 'integ-uncountable.webp'} alt="Uncountable" width="211" height="136" loading="lazy" />
             <img src={MEDIA + 'integ-sap.webp'} alt="SAP" width="211" height="136" loading="lazy" />
           </div>
         </div>
+        <div class="amt-data__media">
+          <img src={MEDIA + 'dashboard_01.webp'} alt="LabsCubed Portal with test results and stress-strain curves" width="1600" height="900" loading="lazy" />
+        </div>
       </div>
-      <dl class="amt-datafeat">
-        {dataFeatures.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
-      <div class="amt-ctas"><Button variant="dark" href={ASSESS}>Book a Lab Assessment</Button></div>
+      <ul class="amt-feats">
+        {dataFeatures.map(([t, b]) => <li><h3>{t}</h3><p>{b}</p></li>)}
+      </ul>
     </ProductSection>
 
-    <!-- 08 — Manual vs automated -->
-    <ProductSection bg="var(--lc-gray-100)">
+    <!-- 09 — Manual vs automated table -->
+    <ProductSection bg="#fff">
       <ProductHeading
         eyebrow="Comparison"
         heading="Manual vs. automated materials testing: what changes in your lab?"
-        sub="The difference between manual and automated materials testing goes beyond how a test is performed. It changes how your technicians spend their time, how consistently testing procedures are executed, and how efficiently your laboratory operates."
+        sub="It changes how your technicians spend their time, how consistently procedures are executed, and how efficiently your laboratory operates."
       />
       <div class="amt-compare">
         <CompareTable columns={['Manual materials testing', 'LabsCubed automated materials testing']} rows={compareRows} />
@@ -442,71 +282,59 @@ const jsonLd = [
       <p class="amt-quote">Automation does not replace the expertise of your laboratory technicians. It allows them to apply that expertise where it matters most.</p>
     </ProductSection>
 
-    <!-- 09 — Robotic arm -->
+    <!-- 10 — Testimonials -->
+    <ProductSection bg="var(--lc-gray-100)">
+      <ProductHeading heading="Trusted by quality teams worldwide." sub="Real words from labs running LabsCubed automation every day." />
+      <TestimonialSlider client:visible items={CUBEONE_TESTIMONIALS} />
+    </ProductSection>
+
+    <!-- 11 — See it in action: live demo + robotic arm -->
     <ProductSection bg="#fff">
-      <div class="amt-data">
+      <ProductHeading
+        eyebrow="Demo"
+        heading="See automated materials testing in action."
+        sub="A full CubeTen demonstration, and the next step: a robotic arm that loads successive trays so testing continues across batches."
+      />
+      <div class="amt-videos">
         <div>
-          <ProductHeading
-            eyebrow="Robotic materials testing"
-            heading="Taking materials testing automation a step further."
-            sub="What if your laboratory could move from testing one batch at a time to running multiple batches automatically?"
-          />
-          <div class="amt-cols amt-cols--one">
-            <p>By integrating robotic materials testing capabilities with LabsCubed automated testing systems, laboratories can take another step towards autonomous operation. A robotic arm automatically loads successive specimen trays into the testing machine, allowing testing to continue across multiple batches without manual tray replacement.</p>
-            <p>This further reduces technician involvement, increases testing capacity, and supports a more continuous laboratory workflow.</p>
-          </div>
-          <div class="amt-ctas"><Button variant="dark" href={ASSESS}>Book a Lab Assessment</Button></div>
+          <VideoFacadeStatic id="jAvVuV87lsQ" title="CubeTen live demo" />
+          <h3 class="amt-videos__h3">CubeTen live demo</h3>
+          <p class="amt-videos__body">Watch the CubeTen handle a full tray of plastic specimens, end to end.</p>
         </div>
-        <div class="amt-video"><VideoFacadeStatic id="RILG7TXhc-w" title="LabsCubed Robotic Arm" /></div>
+        <div>
+          <VideoFacadeStatic id="RILG7TXhc-w" title="LabsCubed Robotic Arm" />
+          <h3 class="amt-videos__h3">Taking automation a step further</h3>
+          <p class="amt-videos__body">A robotic arm loads successive specimen trays into the machine, so testing continues across multiple batches without manual tray replacement.</p>
+        </div>
       </div>
     </ProductSection>
 
-    <!-- 10 — Built around your lab -->
-    <ProductSection bg="var(--lc-gray-100)">
+    <!-- 12 — Implementation + free lab assessment -->
+    <ProductSection bg="var(--lc-gray-100)" id="lab-assessment">
       <ProductHeading
         eyebrow="Implementation"
         heading="Built around your laboratory's testing requirements."
-        sub="Introducing automated materials testing equipment shouldn't mean redesigning your laboratory or changing the way your team works. From the initial lab assessment to installation, training, and ongoing technical support, our team works with you to ensure a smooth transition to automated materials testing."
+        sub="Automation shouldn't mean redesigning your laboratory. We work with you from the first assessment to ongoing support."
       />
-      <div class="amt-support">
-        {support.map(([t, b]) => (
-          <div class="amt-support__card">
-            <h3 class="amt-support__h3">{t}</h3>
-            <p class="amt-support__body">{b}</p>
-          </div>
-        ))}
-      </div>
-    </ProductSection>
-
-    <!-- 11 — Demo video -->
-    <ProductSection bg="#fff">
-      <ProductHeading
-        center
-        eyebrow="Demo"
-        heading="See automated materials testing in action."
-        sub="See how materials testing automation works in practice. Explore our machine demonstrations and discover how LabsCubed systems handle different materials and testing applications."
-      />
-      <div class="amt-demo"><VideoFacadeStatic id="jAvVuV87lsQ" title="CubeTen Live Demo" /></div>
-    </ProductSection>
-
-    <!-- 12 — Lab assessment -->
-    <ProductSection bg="var(--lc-gray-100)" id="lab-assessment">
+      <ul class="amt-support">
+        {support.map(([t, b]) => <li><h3>{t}</h3><p>{b}</p></li>)}
+      </ul>
       <div class="amt-assess">
-        <div>
-          <ProductHeading
-            eyebrow="Free lab assessment"
-            heading="Find the right automated materials testing solution for your lab."
-            sub="Every laboratory has its own testing requirements, challenges, and priorities. Before recommending an automated materials testing system, we take the time to understand how your laboratory operates, what materials you test, and where automation can make the greatest difference."
-          />
-          <p class="amt-assess__p">Through our free lab assessment, we help you evaluate how materials testing automation can improve testing consistency, increase capacity, and recover valuable laboratory time.</p>
+        <div class="amt-assess__media">
+          <img src="/assets/img/assessment/cover-lab-office.webp" alt="A LabsCubed customer laboratory" width="2400" height="1350" loading="lazy" />
+          <div class="amt-assess__cap">
+            <span>Free lab assessment</span>
+            <b>Find the right solution for your lab.</b>
+          </div>
         </div>
         <div class="amt-assess__box">
-          <h3 class="amt-h3">What does your lab assessment include?</h3>
+          <h3 class="amt-h3">What your lab assessment includes</h3>
           <ol class="amt-assess__list">
             {assessment.map(([t, b], i) => (
               <li><span class="amt-assess__n">{String(i + 1).padStart(2, '0')}</span><div><strong>{t}</strong><p>{b}</p></div></li>
             ))}
           </ol>
+          <Button variant="dark" href={ASSESS}>Book a Free Lab Assessment</Button>
         </div>
       </div>
     </ProductSection>
@@ -525,127 +353,95 @@ const jsonLd = [
 </Base>
 
 <style>
-  .amt-stages { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; counter-reset: none; }
-  .amt-stage { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 20px 16px; border-radius: 16px; background: var(--lc-gray-100); min-height: 140px; }
-  .amt-stage__n { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--lc-teal-deep); }
-  .amt-stage__t { font-weight: 500; font-size: 15px; line-height: 1.3; color: var(--lc-ink); flex: 1; }
-  .amt-stage__hand { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); padding: 4px 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+  .amt-rail { background: #000; color: #fff; }
+  .amt-rail__label { max-width: 1312px; margin: 0 auto; padding: 24px 64px 20px; box-sizing: border-box; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .amt-rail :global(.hero-rail-outer) { padding-bottom: 110px; }
 
-  .amt-cols { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .amt-cols p { margin: 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
-  .amt-cols--center { grid-template-columns: 1fr 1fr; max-width: 980px; margin-left: auto; margin-right: auto; }
-  .amt-cols--one { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
-  .amt-textlink { display: inline-block; margin-top: 28px; font-weight: 600; font-size: 14px; color: var(--lc-ink); text-decoration: none; }
-  .amt-textlink:hover { text-decoration: underline; }
+  .amt-headrow { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; align-items: end; }
+  .amt-aside { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); padding-left: 24px; border-left: 2px solid rgba(0,0,0,0.1); }
+  .amt-aside b { color: var(--lc-ink); font-weight: 600; }
+  .amt-aside a { display: inline-block; margin-top: 10px; color: var(--lc-ink); font-weight: 600; text-decoration: none; }
+  .amt-aside a:hover { text-decoration: underline; }
+  .amt-lanes { margin-top: 56px; }
 
-  .amt-ring { margin-top: 56px; display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 40px; align-items: center; }
-  .amt-ring__img { width: 100%; height: auto; display: block; }
-  .amt-ring__col { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-  .amt-ring__col li { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-edge); font-weight: 500; font-size: 15px; color: var(--lc-ink); }
-  .amt-ring__col li span { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--lc-teal-deep); }
-  .amt-ring__col--right li { flex-direction: row-reverse; justify-content: flex-start; text-align: right; }
+  .amt-ben { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .amt-ben > *, .amt-data > *, .amt-headrow > * { min-width: 0; }
+  .amt-ben :global(.pp-head__h2) { font-size: 44px; }
+  .amt-ben__stats { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,0.14); }
+  .amt-ben__stats div { padding: 24px 16px 0 0; }
+  .amt-ben__stats div + div { padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.14); }
+  .amt-ben__stats dd { margin: 0; order: -1; font-weight: 700; font-size: 40px; letter-spacing: -0.04em; line-height: 1; color: #fff; white-space: nowrap; }
+  .amt-ben__stats div { display: flex; flex-direction: column; gap: 10px; }
+  .amt-ben__stats dt { font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.6); }
+  .amt-ben__wp { margin: 36px 0 0; }
+  .amt-ben__wp a { color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .amt-ben__wp a:hover { text-decoration: underline; }
 
-  .amt-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
-  .amt-card { display: flex; flex-direction: column; padding: 28px; border-radius: 32px; background: #fff; box-shadow: var(--shadow-edge); color: inherit; text-decoration: none; transition: transform 0.22s ease, box-shadow 0.22s ease; }
-  .amt-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-edge), 0 30px 60px rgba(0,0,0,0.08); }
-  .amt-card__media { height: 170px; border-radius: 16px; background: var(--lc-gray-100); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .amt-card__media img { max-width: 88%; max-height: 150px; width: auto; height: auto; object-fit: contain; }
-  .amt-card__h3 { margin: 24px 0 0; font-weight: 500; font-size: 28px; letter-spacing: -0.01em; color: var(--lc-ink); }
-  .amt-card__body { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); flex: 1; }
-  .amt-card__link { margin-top: 20px; font-weight: 600; font-size: 14px; color: var(--lc-ink); }
-  .amt-note { margin: 36px 0 0; max-width: 820px; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
-
-  .amt-sys { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-  .amt-sys :global(.pp-head__h2) { font-size: 44px; }
-  .amt-sys__media { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: var(--shadow-edge); }
-  .amt-sys__media img { width: 100%; height: auto; display: block; }
-  .amt-flex { display: grid; gap: 36px; padding: 64px 56px; }
-  .amt-flex__item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .amt-flex__item span { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
-
-  .amt-sys__grid { margin-top: 64px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; align-items: start; }
-  .amt-h3 { margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--lc-ink); }
-  .amt-h3--gap { margin-top: 40px; }
-  .amt-feat { margin: 20px 0 0; display: grid; gap: 18px; }
-  .amt-feat dt { font-weight: 600; font-size: 15px; color: var(--lc-ink); }
-  .amt-feat dd { margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
-  .amt-spec { margin: 20px 0 0; display: flex; flex-direction: column; gap: 16px; }
-  .amt-spec__row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 14px; border-bottom: 1px solid rgba(0,0,0,0.08); }
-  .amt-spec__row dt { font-weight: 300; font-size: 15px; color: var(--text-muted); }
-  .amt-spec__row dd { margin: 0; font-weight: 500; font-size: 15px; color: var(--lc-ink); text-align: right; }
-  .amt-specimens { margin-top: 16px; display: grid; gap: 20px; }
-  .amt-specimens--two { grid-template-columns: 1fr 1fr; }
-  .amt-specimens__label { font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
-  .amt-specimens ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .amt-specimens li { padding: 7px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1); font-size: 13px; font-weight: 500; color: var(--lc-ink); }
-  .amt-small { margin: 24px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
-  .amt-ctas { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
-
-  .amt-ben { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .amt-ben__item { padding: 36px 32px; border-radius: 24px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
-  .amt-ben__stat { font-weight: 700; font-size: 48px; letter-spacing: -0.04em; line-height: 1; color: #fff; }
-  .amt-ben__h3 { margin: 20px 0 0; font-weight: 500; font-size: 22px; color: #fff; }
-  .amt-ben__body { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.6); }
-  .amt-ben__foot { margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-  .amt-ben__foot p { margin: 0; max-width: 680px; font-size: 17px; line-height: 1.55; font-weight: 300; color: rgba(255,255,255,0.7); }
-  .amt-ben__foot a { color: #fff; font-weight: 500; }
-
-  .amt-data { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-  .amt-data__media > img { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: var(--shadow-edge); }
-  .amt-logos { margin-top: 18px; display: flex; gap: 12px; }
-  .amt-logos img { width: 110px; height: auto; border-radius: 12px; box-shadow: var(--shadow-edge); }
-  .amt-datafeat { margin: 64px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .amt-datafeat > div { padding: 24px; border-radius: 24px; background: var(--lc-gray-100); }
-  .amt-datafeat dt { font-weight: 500; font-size: 17px; color: var(--lc-ink); }
-  .amt-datafeat dd { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+  .amt-data { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: center; }
+  .amt-data :global(.pp-head__h2) { font-size: 44px; }
+  .amt-data__media { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: var(--shadow-edge), 0 30px 60px rgba(0,0,0,0.08); }
+  .amt-data__media img { width: 100%; height: auto; display: block; }
+  .amt-integ { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .amt-integ img { width: 104px; height: auto; border-radius: 12px; box-shadow: var(--shadow-edge); }
+  .amt-feats { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid rgba(0,0,0,0.08); }
+  .amt-feats li { padding: 24px 24px 24px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+  .amt-feats li:not(:nth-child(4n+1)) { padding-left: 24px; border-left: 1px solid rgba(0,0,0,0.08); }
+  .amt-feats h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--lc-ink); }
+  .amt-feats p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
 
   .amt-compare { margin-top: 48px; }
-  .amt-compare :global(.rs-compare__table th[scope="row"]) { font-weight: 600; color: var(--lc-ink); white-space: nowrap; }
-  .amt-compare :global(.rs-compare__table td) { color: var(--text-muted); line-height: 1.5; }
-  .amt-compare :global(.rs-compare__table td:last-child) { color: var(--lc-ink); }
-  .amt-quote { margin: 48px auto 0; max-width: 760px; text-align: center; font-weight: 500; font-size: 26px; line-height: 1.35; letter-spacing: -0.01em; color: var(--lc-ink); text-wrap: balance; }
+  .amt-quote { margin: 48px auto 0; max-width: 720px; text-align: center; font-size: 22px; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; color: var(--lc-ink); text-wrap: balance; }
 
-  .amt-video :global(.lc-vf), .amt-demo :global(.lc-vf) { border-radius: 16px; overflow: hidden; }
-  .amt-demo { margin: 48px auto 0; max-width: 960px; }
+  .amt-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+  .amt-videos :global(.lc-vf) { border-radius: 16px; overflow: hidden; }
+  .amt-videos__h3 { margin: 22px 0 0; font-weight: 600; font-size: 20px; color: var(--lc-ink); }
+  .amt-videos__body { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); max-width: 520px; }
 
-  .amt-support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
-  .amt-support__card { padding: 32px; border-radius: 24px; background: #fff; box-shadow: var(--shadow-edge); }
-  .amt-support__h3 { margin: 0; font-weight: 500; font-size: 21px; letter-spacing: -0.01em; color: var(--lc-ink); }
-  .amt-support__body { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+  .amt-support { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .amt-support li { padding: 24px 22px; border-radius: 20px; background: #fff; box-shadow: var(--shadow-edge); }
+  .amt-support h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--lc-ink); }
+  .amt-support p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
 
-  .amt-assess { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
-  .amt-assess__p { margin: 24px 0 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); max-width: 620px; }
-  .amt-assess__box { padding: 36px; border-radius: 32px; background: #fff; box-shadow: var(--shadow-edge); }
-  .amt-assess__list { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 18px; }
-  .amt-assess__list li { display: flex; gap: 16px; }
-  .amt-assess__n { flex: none; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--lc-teal-deep); padding-top: 2px; }
-  .amt-assess__list strong { font-weight: 600; font-size: 15px; color: var(--lc-ink); }
-  .amt-assess__list p { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+  .amt-assess { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .amt-assess__media { position: relative; border-radius: var(--radius-panel); overflow: hidden; min-height: 420px; }
+  .amt-assess__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .amt-assess__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.75) 100%); }
+  .amt-assess__cap { position: absolute; left: 32px; right: 32px; bottom: 30px; z-index: 1; display: grid; gap: 8px; color: #fff; }
+  .amt-assess__cap span { font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+  .amt-assess__cap b { font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+  .amt-assess__box { padding: 36px; border-radius: var(--radius-panel); background: #fff; box-shadow: var(--shadow-edge); }
+  .amt-h3 { margin: 0; font-weight: 600; font-size: 20px; color: var(--lc-ink); }
+  .amt-assess__list { list-style: none; padding: 0; margin: 20px 0 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+  .amt-assess__list li { display: flex; gap: 12px; }
+  .amt-assess__n { flex: none; font-size: 12px; font-weight: 700; color: var(--text-muted); padding-top: 2px; }
+  .amt-assess__list strong { font-size: 15px; font-weight: 600; color: var(--lc-ink); }
+  .amt-assess__list p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
 
-  @media (max-width: 1100px) {
-    .amt-stages { grid-template-columns: repeat(4, 1fr); }
-    .amt-datafeat { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 1080px) {
+    .amt-support { grid-template-columns: repeat(3, 1fr); }
+    .amt-feats { grid-template-columns: 1fr 1fr; }
+    .amt-feats li:not(:nth-child(4n+1)) { padding-left: 0; border-left: 0; }
+    .amt-feats li:nth-child(2n) { padding-left: 24px; border-left: 1px solid rgba(0,0,0,0.08); }
   }
   @media (max-width: 960px) {
-    .amt-cards, .amt-support, .amt-ben { grid-template-columns: 1fr; }
-    .amt-ring { grid-template-columns: 1fr 1fr; }
-    .amt-ring__img { grid-column: 1 / -1; order: -1; max-width: 560px; margin: 0 auto; }
-    .amt-ring__col--right li { flex-direction: row; text-align: left; }
+    .amt-headrow, .amt-ben, .amt-data, .amt-assess { grid-template-columns: 1fr; gap: 40px; }
   }
   @media (max-width: 760px) {
-    .amt-stages { grid-template-columns: 1fr 1fr; }
-    .amt-stage { min-height: 0; }
-    .amt-cols, .amt-cols--center { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
-    .amt-ring { grid-template-columns: 1fr; gap: 12px; }
-    .amt-sys, .amt-sys__grid, .amt-data, .amt-assess { grid-template-columns: 1fr; gap: 32px; }
-    .amt-sys__grid { margin-top: 40px; }
-    .amt-sys :global(.pp-head__h2) { font-size: 30px; }
-    .amt-specimens--two { grid-template-columns: 1fr; }
-    .amt-datafeat { grid-template-columns: 1fr; margin-top: 40px; }
-    .amt-ben__stat { font-size: 40px; }
-    .amt-quote { font-size: 20px; }
-    .amt-flex { padding: 40px 24px; }
-    .amt-assess__box { padding: 26px; }
-    .amt-compare :global(.rs-compare__table th[scope="row"]) { white-space: normal; }
+    .amt-rail__label { padding: 16px 20px 16px; }
+    .amt-rail :global(.hero-rail-outer) { padding-bottom: 64px; }
+    .amt-lanes { margin-top: 36px; }
+    .amt-ben :global(.pp-head__h2), .amt-data :global(.pp-head__h2) { font-size: 32px; }
+    .amt-ben__stats { grid-template-columns: 1fr; }
+    .amt-ben__stats div, .amt-ben__stats div + div { flex-direction: row; align-items: baseline; justify-content: space-between; padding: 16px 0; border-left: 0; border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .amt-ben__stats dd { font-size: 32px; order: 2; }
+    .amt-feats { grid-template-columns: 1fr; }
+    .amt-feats li:nth-child(2n) { padding-left: 0; border-left: 0; }
+    .amt-videos { grid-template-columns: 1fr; }
+    .amt-support { grid-template-columns: 1fr 1fr; }
+    .amt-assess__media { min-height: 300px; }
+    .amt-assess__cap b { font-size: 24px; }
+    .amt-assess__box { padding: 24px 20px; }
+    .amt-assess__list { grid-template-columns: 1fr; }
+    .amt-quote { font-size: 18px; }
   }
 </style>

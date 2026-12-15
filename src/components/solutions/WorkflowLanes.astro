@@ -1,0 +1,85 @@
+---
+// WorkflowLanes — the eight stages every specimen passes through, as two
+// swimlanes: who does each stage in a manual lab (the technician, every time)
+// and with LabsCubed (the technician prepares and loads the tray; the machine
+// does the other seven). Stages are Mo'min's list from the Automated Materials
+// Testing doc; the split follows its comparison table ("Technician
+// involvement: primarily required for specimen preparation, tray loading,
+// and test initiation").
+const stages = [
+  'Specimen preparation and handling', 'Measurement', 'Positioning', 'Gripping',
+  'Testing', 'Deformation measurement', 'Analysis', 'Reporting',
+];
+const person = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="currentColor"/><path d="M4.5 20c.9-4 3.9-6 7.5-6s6.6 2 7.5 6" fill="currentColor"/></svg>`;
+const cube = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 7.5 12 12l8-4.5M12 12v9" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+---
+<div class="wl">
+  <div class="wl__legend" aria-hidden="true">
+    <span><i class="wl__dot wl__dot--tech" set:html={person}></i>Technician</span>
+    <span><i class="wl__dot wl__dot--mach" set:html={cube}></i>LabsCubed system</span>
+  </div>
+
+  <div class="wl__grid" role="table" aria-label="Who performs each testing stage, manual versus automated">
+    <div class="wl__lanehead" role="row">
+      <div class="wl__corner" role="columnheader">Stage</div>
+      <div class="wl__lh" role="columnheader">Manual</div>
+      <div class="wl__lh" role="columnheader">With LabsCubed</div>
+    </div>
+    {stages.map((s, i) => (
+      <div class="wl__stage" role="row">
+        <div class="wl__name" role="rowheader"><b>{String(i + 1).padStart(2, '0')}</b>{s}</div>
+        <div class="wl__cell" role="cell"><i class="wl__dot wl__dot--tech" set:html={person}></i><span class="wl__sr">Technician</span></div>
+        <div class="wl__cell" role="cell">
+          {i === 0
+            ? <><i class="wl__dot wl__dot--tech" set:html={person}></i><span class="wl__sr">Technician</span></>
+            : <><i class="wl__dot wl__dot--mach" set:html={cube}></i><span class="wl__sr">LabsCubed system</span></>}
+        </div>
+      </div>
+    ))}
+    <div class="wl__total" role="row">
+      <div class="wl__name" role="rowheader">Technician touchpoints per specimen</div>
+      <div class="wl__cell" role="cell"><b>8</b></div>
+      <div class="wl__cell" role="cell"><b>1</b></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .wl { background: #fff; border-radius: var(--radius-panel); box-shadow: var(--shadow-edge); padding: 28px 28px 24px; }
+  .wl__legend { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; font-size: 13px; color: var(--text-muted); }
+  .wl__legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .wl__dot { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .wl__legend .wl__dot { width: 26px; height: 26px; }
+  .wl__legend .wl__dot :global(svg) { width: 14px; height: 14px; }
+  .wl__dot--tech { background: var(--lc-ink); color: #fff; }
+  .wl__dot--mach { background: var(--lc-gray-100); color: var(--lc-ink); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); }
+  .wl__sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Desktop: stages run left→right as columns; the two lanes are rows. */
+  .wl__grid { display: grid; grid-template-columns: 120px repeat(8, 1fr) 110px; grid-template-rows: auto auto auto; grid-auto-flow: column; }
+  .wl__lanehead, .wl__stage, .wl__total { display: contents; }
+  .wl__corner, .wl__lh { padding: 0 0 0 0; font-size: 13px; font-weight: 600; color: var(--lc-ink); display: flex; align-items: center; }
+  .wl__corner { font-weight: 700; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); align-items: flex-end; padding-bottom: 14px; }
+  .wl__lh { min-height: 64px; border-top: 1px solid rgba(0,0,0,0.07); }
+  .wl__name { padding: 0 6px 14px; font-size: 12.5px; line-height: 1.35; color: var(--lc-ink); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; gap: 4px; }
+  .wl__name b { font-size: 11px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .wl__cell { min-height: 64px; display: flex; align-items: center; justify-content: center; border-top: 1px solid rgba(0,0,0,0.07); position: relative; }
+  .wl__total .wl__name { justify-content: flex-end; padding: 0 0 14px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .wl__total .wl__cell { background: var(--lc-gray-100); }
+  .wl__total .wl__cell b { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; color: var(--lc-ink); font-variant-numeric: tabular-nums; }
+  .wl__total .wl__cell:last-child b { color: var(--lc-teal-deep); }
+  .wl__total .wl__cell:nth-child(2) { border-radius: 14px 14px 0 0; }
+  .wl__total .wl__cell:last-child { border-radius: 0 0 14px 14px; }
+
+  /* Mobile: stages become rows; the two lanes become columns. */
+  @media (max-width: 900px) {
+    .wl { padding: 20px 16px; }
+    .wl__grid { grid-template-columns: 1fr 76px 76px; grid-template-rows: none; grid-auto-flow: row; }
+    .wl__corner { padding: 0 0 10px; }
+    .wl__lh { min-height: 0; border-top: 0; justify-content: center; text-align: center; font-size: 12px; padding-bottom: 10px; }
+    .wl__name { flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(0,0,0,0.07); font-size: 14px; }
+    .wl__cell { min-height: 52px; }
+    .wl__total .wl__name { padding: 14px 0; font-size: 10.5px; }
+    .wl__total .wl__cell:nth-child(2), .wl__total .wl__cell:last-child { border-radius: 0; }
+  }
+</style>

@@ -15,14 +15,16 @@ interface Props {
   img?: { src: string; alt: string; width: number; height: number };
   primary: { label: string; href: string };
   secondary?: { label: string; href: string };
+  /** Lets a longer H1 run to 1120px so it still sets on two lines. */
+  wide?: boolean;
 }
-const { eyebrow, heading, sub, videoId, videoTitle = '', img, primary, secondary } = Astro.props;
+const { eyebrow, heading, sub, videoId, videoTitle = '', img, primary, secondary, wide = false } = Astro.props;
 ---
 <section class="pp-hero">
   <span class="pp-hero__glow" aria-hidden="true"></span>
   <div class="pp-hero__inner">
     <div class="pp-hero__eyebrow">{eyebrow}</div>
-    <h1 class="pp-hero__h1">{heading}</h1>
+    <h1 class:list={['pp-hero__h1', { 'pp-hero__h1--wide': wide }]}>{heading}</h1>
     <p class="pp-hero__sub">{sub}</p>
     <div class="pp-hero__ctas">
       <Button variant="primary" href={primary.href}>{primary.label}</Button>
@@ -53,6 +55,7 @@ const { eyebrow, heading, sub, videoId, videoTitle = '', img, primary, secondary
   .pp-hero__inner { position: relative; max-width: 1312px; margin: 0 auto; padding: 160px 64px 72px; box-sizing: border-box; text-align: center; }
   .pp-hero__eyebrow { display: inline-flex; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.75); border-radius: 4px; padding: 5px 12px; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1; }
   .pp-hero__h1 { font-weight: 700; font-size: 76px; line-height: 1.06; letter-spacing: -0.02em; margin: 22px auto 0; max-width: 980px; text-wrap: balance; }
+  .pp-hero__h1--wide { max-width: 1120px; }
   .pp-hero__sub { margin: 24px auto 0; max-width: 660px; font-weight: 300; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,0.55); text-wrap: balance; }
   .pp-hero__ctas { display: flex; gap: 14px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
   .pp-hero__video { margin: 56px auto 0; max-width: 1120px; }
