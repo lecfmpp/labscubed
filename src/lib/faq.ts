@@ -90,3 +90,14 @@ export const AUTOMATED_TESTING_FAQ_DATA: [string, string][] = [
   ["Can LabsCubed machines operate without an internet connection?", "Yes. Testing can be performed offline. An internet connection is required for cloud-based data access and services that depend on online connectivity."],
   ["Can I test my own specimens before investing in automated materials testing equipment?", "Yes. As part of our lab assessment, you can send us your specimens for testing using our automated systems. We will share the results and discuss how automation can address your specific testing requirements."],
 ];
+
+/* Plastic Testing Solutions FAQ for /solutions/plastic-testing —
+   verbatim from Mo'min's "Plastics Testing Solutions" content doc (Dec 2026). */
+export const PLASTIC_SOLUTIONS_FAQ_DATA: [string, string][] = [
+  ["What is the difference between CubeTen and CubeFlex?", "CubeTen is designed for automated plastics tensile testing. CubeFlex is being developed as a 2-in-1 system that combines the same intended tensile testing capabilities with automated flexural testing."],
+  ["Can I test reinforced and unreinforced plastic compounds within the same batch?", "Yes. Different plastic compounds, including reinforced and unreinforced materials, can be tested within the same batch using compatible specimen geometries."],
+  ["Do I need to fill the entire specimen tray before starting a test?", "No. Partial tray loading allows laboratories to test a single specimen or multiple specimens, up to the standard tray capacity of 15."],
+  ["Can LabsCubed accommodate my existing plastic specimen geometries?", "Our engineering team can evaluate your specimens and configure a testing solution according to your laboratory's specimen geometries and testing requirements."],
+  ["Can LabsCubed equipment perform additional tests, such as adhesive testing?", "CubeTen can be customized for additional testing applications, including single lap shear and T-peel adhesive testing."],
+  ["Can I test my own plastic specimens before purchasing the equipment?", "Yes. Through our free lab assessment, you can submit specimens for evaluation and testing on available systems, review the results and discuss the most suitable solution for your laboratory."],
+];
