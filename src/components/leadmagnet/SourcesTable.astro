@@ -1,0 +1,48 @@
+---
+// SourcesTable — "Sources" section for the lead-magnet pages: every figure on
+// the page, its value, where it comes from and the URL it was checked against.
+// Rows without a public URL say so in `source` (internal data is named as such).
+import PageSection from '../resource/PageSection.astro';
+
+export interface SourceRow {
+  data: string;
+  value: string;
+  source: string;
+  urls?: string[];
+}
+interface Props { rows: SourceRow[]; intro: string; id?: string; checked?: string }
+const { rows, intro, id = 'sources', checked } = Astro.props;
+---
+<PageSection bg="white" pad={112} id={id}>
+  <div class="lm-head">
+    <div class="lm-kicker">Sources</div>
+    <h2 class="lm-h2">Where every number comes from.</h2>
+    <p class="lm-lead">{intro}</p>
+  </div>
+  <div class="lcb-article lm-mt-32">
+    <div class="lcb-table-wrap">
+      <table class="lcb-table lm-sources">
+        <thead><tr><th scope="col">Data</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">URL</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.data}</th>
+              <td>{r.value}</td>
+              <td>{r.source}</td>
+              <td>{r.urls && r.urls.length
+                ? r.urls.map((u) => <a href={u} target="_blank" rel="noopener nofollow">{u.replace(/^https?:\/\//, '')}</a>)
+                : <span class="lm-sources__none">Not published</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {checked && <p class="lm-caption">{checked}</p>}
+</PageSection>
+
+<style>
+  .lm-sources td a { display: block; color: var(--lc-ink); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; font-size: 13.5px; line-height: 1.45; }
+  .lm-sources td a + a { margin-top: 6px; }
+  .lm-sources__none { color: var(--text-muted); font-size: 13.5px; }
+</style>
