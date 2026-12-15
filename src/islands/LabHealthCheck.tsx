@@ -224,7 +224,7 @@ export default function LabHealthCheck() {
                   "Automatable" gaps sit in handling, measuring, gripping and data capture, the steps a system like CubeTen takes over. "Method" gaps need a procedure change; automation will not fix them.
                 </p>
                 <div style={{ marginTop: 20, padding: '16px 18px', borderRadius: 14, background: 'rgba(255,255,255,0.06)', fontSize: 14, lineHeight: 1.55, color: 'rgba(255,255,255,0.75)' }}>
-                  Your report is on its way to your inbox. The PDF guide with the full checklist follows the day it is out. Want a second pair of eyes? <a href="/get-a-quote" style={{ color: '#fff', fontWeight: 600 }}>Book a Lab Assessment</a>.
+                  Your report is on its way to your inbox, with the PDF guide and its full checklist attached. Want a second pair of eyes? <a href="/get-a-quote" style={{ color: '#fff', fontWeight: 600 }}>Book a Lab Assessment</a>.
                 </div>
               </div>
             ) : (
