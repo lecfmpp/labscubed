@@ -48,7 +48,6 @@ const SOURCES: SourceRow[] = [
   { data: 'D638 scope', value: 'Thickness up to 14 mm', source: 'Checked in the current edition (public sample). ASTM D638-22 abstract, 1.2.', urls: ['https://store.astm.org/d0638-22.html'] },
   { data: 'D638 Type I specimen', value: '165 mm overall, 13 mm narrow width, 3.2 mm thick; 50 mm gauge length', source: 'Instrument-maker or lab summary of the standard. ASTM D638, Figure 1.', urls: ['https://www.shimadzu.com/an/industries/chemicals/film/plastics-astm-d638/'] },
   { data: 'ISO A1 specimen: width', value: '10 mm narrow width', source: 'Checked in the current edition (public sample). ISO 20753:2023, 5.4.2 (A1 and A2 central section).', urls: ['https://cdn.standards.iteh.ai/samples/83642/3f31c860b40e4957b873a9fabbf2153d/ISO-20753-2023.pdf'] },
-  { data: 'ISO A1 specimen: length and thickness', value: '170 mm overall, 4 mm thick', source: 'Being verified against the licensed text; older-edition value. ISO 527-2:2025, 6.1 / ISO 20753; same as the former type 1A.', urls: ['https://www.shimadzu.com/an/industries/chemicals/film/plastics-iso-527/', 'https://cdn.standards.iteh.ai/samples/83642/3f31c860b40e4957b873a9fabbf2153d/ISO-20753-2023.pdf'] },
   { data: 'ISO A1 gauge length', value: '75 mm preferred; 50 mm acceptable for quality control', source: 'Checked in the current edition (public sample). ISO 527-2:2025, 5.2.', urls: ['https://standards.iteh.ai/catalog/standards/iso/9d55cbc8-5096-4e1e-bb26-ce74eea5c4d9/iso-527-2-2025'] },
   { data: 'ISO modulus test speed', value: '1 mm/min for A1 and A2', source: 'Instrument-maker or lab summary of the standard. ISO 527-2, test speed.', urls: ['https://www.zwickroell.com/industries/plastics/thermoplastics-and-thermosetting-molding-materials/tensile-test-iso-527-1-2/'] },
   { data: 'D638 test speed', value: 'Lowest speed in Table 1 giving rupture in 0.5 to 5 min (5 mm/min for Type I, II, III rigid; 1 mm/min for Type V)', source: 'Checked in the current edition (public sample). ASTM D638-22, 8.2 and Table 1.', urls: ['https://standards.iteh.ai/catalog/standards/astm/6dbe2766-d0fa-4a6a-b3b0-120d9a626fb9/astm-d638-22'] },
@@ -69,7 +68,7 @@ const SOURCES: SourceRow[] = [
 ];
 
 const DIFFS: [string, string, string][] = [
-  ['Preferred specimen', 'Type I · 165 mm overall, 13 mm narrow width, 3.2 mm thick', 'A1 (formerly 1A) · 170 mm overall, 10 mm narrow width, 4 mm thick'],
+  ['Preferred specimen', 'Type I · 165 mm overall, 13 mm narrow width, 3.2 mm thick', 'A1 (formerly 1A) · 10 mm narrow width'],
   ['Gauge length', '50 mm recommended', '75 mm preferred; 50 mm acceptable for QC'],
   ['Modulus test speed', 'From the speed table for the specimen and material', '1 mm/min for A1 and A2'],
   ['Modulus calculation', 'Slope of the initial linear portion, with toe compensation', 'Chord between 0.05 % and 0.25 % strain, or regression over that range'],
@@ -210,8 +209,8 @@ const e1 = 0.05, e2 = 0.25;
         <div class="lm-card" style="padding:36px;">
           <div class="lm-kicker">ISO 527-2</div>
           <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em;margin-top:6px;">Type A1 <span style="font-size:15px;font-weight:400;color:var(--text-muted);">· formerly 1A</span></div>
-          <div style="margin-top:28px;"><Sample spec={iso} callouts pxPerMm={PX} style={{ maxWidth: "100%", height: "auto" }} /></div>
-          <p class="lm-caption">{iso.geom.LO} mm overall · {iso.geom.W} mm narrow width · {iso.geom.G} mm gauge · {iso.thickness}</p>
+          <div style="margin-top:28px;"><Sample spec={iso} pxPerMm={PX} style={{ maxWidth: "100%", height: "auto" }} /></div>
+          <p class="lm-caption">{iso.geom.W} mm narrow width · {iso.geom.G} mm gauge</p>
         </div>
       </div>
       <div class="lcb-article lm-mt-32">
