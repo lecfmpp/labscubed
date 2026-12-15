@@ -15,8 +15,8 @@ export default function GuideGate() {
       <div className="lm-fade" role="status" style={{ display: 'flex', gap: 14, alignItems: 'flex-start', padding: '20px 22px', borderRadius: 16, background: 'var(--lc-gray-100)' }}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style={{ flex: 'none', marginTop: 1 }} aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--lc-ink)" /><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <div style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--lc-ink)' }}>
-          <b>You are on the list{done ? `: we will send the PDF to ${done}` : ''} the day it is out.</b><br />
-          <span style={{ color: 'var(--text-muted)' }}>While you wait, score your own process with the Lab Health Check above: it takes two minutes.</span>
+          <b>{done ? `The PDF is on its way to ${done}.` : 'The PDF is on its way to your inbox.'}</b><br />
+          <span style={{ color: 'var(--text-muted)' }}>If it does not arrive in a few minutes, check your spam folder. Meanwhile, score your own process with the Lab Health Check above: it takes two minutes.</span>
         </div>
       </div>
     );
