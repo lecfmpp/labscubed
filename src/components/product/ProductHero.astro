@@ -9,12 +9,14 @@ interface Props {
   eyebrow: string;
   heading: string;
   sub: string;
-  videoId: string;
-  videoTitle: string;
+  /** Either a click-to-load YouTube video or a still image fills the media slot. */
+  videoId?: string;
+  videoTitle?: string;
+  img?: { src: string; alt: string; width: number; height: number };
   primary: { label: string; href: string };
   secondary?: { label: string; href: string };
 }
-const { eyebrow, heading, sub, videoId, videoTitle, primary, secondary } = Astro.props;
+const { eyebrow, heading, sub, videoId, videoTitle = '', img, primary, secondary } = Astro.props;
 ---
 <section class="pp-hero">
   <span class="pp-hero__glow" aria-hidden="true"></span>
@@ -26,11 +28,18 @@ const { eyebrow, heading, sub, videoId, videoTitle, primary, secondary } = Astro
       <Button variant="primary" href={primary.href}>{primary.label}</Button>
       {secondary && <Button variant="ghost" arrow={false} href={secondary.href}>{secondary.label}</Button>}
     </div>
-    <div class="pp-hero__video">
-      {/* Above the fold and the LCP candidate: plain HTML, so the thumbnail
-          paints without waiting for React (see VideoFacadeStatic). */}
-      <VideoFacadeStatic id={videoId} title={videoTitle} priority />
-    </div>
+    {videoId && (
+      <div class="pp-hero__video">
+        {/* Above the fold and the LCP candidate: plain HTML, so the thumbnail
+            paints without waiting for React (see VideoFacadeStatic). */}
+        <VideoFacadeStatic id={videoId} title={videoTitle} priority />
+      </div>
+    )}
+    {!videoId && img && (
+      <div class="pp-hero__video">
+        <img class="pp-hero__img" src={img.src} alt={img.alt} width={img.width} height={img.height} loading="eager" fetchpriority="high" />
+      </div>
+    )}
   </div>
 </section>
 
@@ -47,6 +56,7 @@ const { eyebrow, heading, sub, videoId, videoTitle, primary, secondary } = Astro
   .pp-hero__sub { margin: 24px auto 0; max-width: 660px; font-weight: 300; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,0.55); text-wrap: balance; }
   .pp-hero__ctas { display: flex; gap: 14px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
   .pp-hero__video { margin: 56px auto 0; max-width: 1120px; }
+  .pp-hero__img { width: 100%; height: auto; display: block; border-radius: 16px; }
 
   @media (max-width: 760px) {
     .pp-hero__inner { padding: 110px 20px 48px; }
