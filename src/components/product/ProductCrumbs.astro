@@ -1,0 +1,23 @@
+---
+// ProductCrumbs — visible breadcrumb floated over the dark product hero
+// (same trail as each page's BreadcrumbList JSON-LD).
+interface Props { trail: { label: string; href?: string }[] }
+const { trail } = Astro.props;
+---
+<nav class="pc" aria-label="Breadcrumb">
+  {trail.map((t, i) => (
+    <>
+      {i > 0 && <span aria-hidden="true">/</span>}
+      {t.href ? <a href={t.href}>{t.label}</a> : <span class="pc__here" aria-current="page">{t.label}</span>}
+    </>
+  ))}
+</nav>
+<style>
+  .pc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 88px 64px 0; max-width: 1312px; margin: 0 auto; box-sizing: border-box; font-size: 13px; position: absolute; left: 0; right: 0; z-index: 2; }
+  .pc a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  .pc a:hover { text-decoration: underline; }
+  .pc span { color: rgba(255,255,255,0.5); }
+  .pc .pc__here { color: #fff; }
+  :global(.lc-page) { position: relative; }
+  @media (max-width: 760px) { .pc { padding: 76px 20px 0; } }
+</style>

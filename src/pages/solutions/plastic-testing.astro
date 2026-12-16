@@ -20,6 +20,7 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../islands/Nav.tsx';
 import Footer from '../../components/Footer.astro';
 import Button from '../../components/Button.astro';
+import ProductCrumbs from '../../components/product/ProductCrumbs.astro';
 import ProductHero from '../../components/product/ProductHero.astro';
 import ProductSection from '../../components/product/ProductSection.astro';
 import ProductHeading from '../../components/product/ProductHeading.astro';
@@ -86,7 +87,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Materials Testing Solutions', item: `${SITE_URL}/solutions` },
+      { '@type': 'ListItem', position: 2, name: 'Solutions', item: `${SITE_URL}/solutions` },
       { '@type': 'ListItem', position: 3, name: 'Plastic Testing Solutions', item: canonical },
     ],
   },
@@ -113,9 +114,7 @@ const jsonLd = [
 >
   <Nav client:load />
   <main class="lc-page">
-    <nav class="pts-crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><a href="/solutions">Materials Testing Solutions</a><span aria-hidden="true">/</span><span>Plastic Testing Solutions</span>
-    </nav>
+    <ProductCrumbs trail={[{ label: 'Home', href: '/' }, { label: 'Solutions', href: '/solutions' }, { label: 'Plastic Testing Solutions' }]} />
 
     <!-- 01 — Hero -->
     <ProductHero
@@ -288,12 +287,6 @@ const jsonLd = [
 </Base>
 
 <style>
-  .pts-crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 88px 64px 0; max-width: 1312px; margin: 0 auto; box-sizing: border-box; font-size: 13px; color: var(--text-muted); position: absolute; left: 0; right: 0; z-index: 2; }
-  .pts-crumbs a { color: rgba(255,255,255,0.7); text-decoration: none; }
-  .pts-crumbs a:hover { text-decoration: underline; }
-  .pts-crumbs span { color: rgba(255,255,255,0.5); }
-  .pts-crumbs span:last-child { color: #fff; }
-  :global(.lc-page) { position: relative; }
 
   .pts-h3 { margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--lc-ink); }
 
@@ -351,8 +344,7 @@ const jsonLd = [
     .pts-sys, .pts-std, .pts-flexgrid { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
-    .pts-crumbs { padding: 76px 20px 0; }
-    .pts-fam, .pts-assess { grid-template-columns: 1fr; }
+      .pts-fam, .pts-assess { grid-template-columns: 1fr; }
     .pts-band { padding: 26px; }
     .pts-sys__card { padding: 24px; }
     .pts-sys__media--flex { padding: 24px; }
