@@ -24,6 +24,7 @@ import ProductHero from '../../components/product/ProductHero.astro';
 import ProductSection from '../../components/product/ProductSection.astro';
 import ProductHeading from '../../components/product/ProductHeading.astro';
 import ProductCTA from '../../components/product/ProductCTA.astro';
+import ProductAsset from '../../components/product/ProductAsset.astro';
 import VideoFacadeStatic from '../../components/product/VideoFacadeStatic.astro';
 import CompareTable from '../../components/resource/CompareTable.astro';
 import FAQ from '../../components/FAQ.astro';
@@ -397,7 +398,7 @@ const jsonLd = [
         ))}
       </div>
       <div class="amt-ben__foot">
-        <p>Materials testing automation helps laboratories achieve greater consistency, increase testing capacity, and make better use of their available time and resources. <a href="/white-paper-automation-vs-manual-testing">Manual vs. automated testing</a>: read the white paper.</p>
+        <p>Materials testing automation helps laboratories achieve greater consistency, increase testing capacity, and make better use of their available time and resources.</p>
         <Button variant="primary" href={ASSESS}>Book a Lab Assessment</Button>
       </div>
     </ProductSection>
@@ -512,6 +513,19 @@ const jsonLd = [
         </div>
       </div>
     </ProductSection>
+
+    <!-- 12b — the page's one gated asset: the automation white paper -->
+    <ProductAsset
+      eyebrow="White paper"
+      heading="Beyond the bottleneck: the data-backed case for automation."
+      body="Manual vs. automated testing: cost reduction and error elimination, quantified."
+      label="Read the white paper"
+      href="/white-paper-automation-vs-manual-testing"
+      imgSrc="/assets/img/resources/step-results-dashboard.webp"
+      imgAlt="LabsCubed Portal results dashboard"
+      imgWidth={1200}
+      imgHeight={651}
+    />
 
     <!-- 13 — FAQ -->
     <FAQ items={AUTOMATED_TESTING_FAQ_DATA} />

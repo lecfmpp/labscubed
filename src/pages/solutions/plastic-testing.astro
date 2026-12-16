@@ -25,6 +25,7 @@ import ProductHero from '../../components/product/ProductHero.astro';
 import ProductSection from '../../components/product/ProductSection.astro';
 import ProductHeading from '../../components/product/ProductHeading.astro';
 import ProductCTA from '../../components/product/ProductCTA.astro';
+import ProductAsset from '../../components/product/ProductAsset.astro';
 import FAQ from '../../components/FAQ.astro';
 import { getSample, Sample } from '../../lib/samples';
 import { PLASTIC_SOLUTIONS_FAQ_DATA } from '../../lib/faq';
@@ -272,6 +273,17 @@ const jsonLd = [
       </ol>
       <div class="pts-ctas"><Button variant="primary" href={ASSESS}>Book Your Free Lab Assessment</Button></div>
     </ProductSection>
+
+    <!-- 06b — the page's one gated asset: the plastics tensile guide -->
+    <ProductAsset
+      eyebrow="Free guide + assessment"
+      heading="Tensile testing of plastics: the 10 errors that move your results."
+      body="Score your D638 / ISO 527 process in two minutes and get the 16-page guide, with the standards, specimens and checklist behind consistent plastic test results."
+      label="Get the plastics guide"
+      href="/resources/plastics-tensile-testing-guide"
+      imgSrc="/assets/img/resources/thumb-plastics-tensile-guide.webp?v=20261214"
+      imgAlt="Tensile testing of plastics: the 10 errors that move your results, guide cover"
+    />
 
     <!-- 07 — FAQ -->
     <div id="faq"><FAQ items={PLASTIC_SOLUTIONS_FAQ_DATA} /></div>

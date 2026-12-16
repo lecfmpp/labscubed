@@ -1,0 +1,37 @@
+---
+// ProductAsset — the ONE gated-asset block a page may carry (guide, ROI
+// calculator, white paper or brochure). Same section shell and 2-column
+// layout as resource/Brochure.astro (grey surface, copy left, image right),
+// but it links to the gated asset's own page instead of embedding a form.
+// Rule: never more than one gated asset per page.
+import PageSection from '../resource/PageSection.astro';
+import Heading from '../resource/Heading.astro';
+import P from '../resource/P.astro';
+import Button from '../Button.astro';
+
+interface Props { eyebrow: string; heading: string; body: string; label: string; href: string; imgSrc: string; imgAlt: string; imgWidth?: number; imgHeight?: number; id?: string }
+const { eyebrow, heading, body, label, href, imgSrc, imgAlt, imgWidth = 2560, imgHeight = 1600, id } = Astro.props;
+---
+<PageSection bg="subtle" pad={104}>
+  <div id={id} class="pa__anchor"></div>
+  <div class="pa">
+    <div class="pa__copy">
+      <span class="pa__eyebrow">{eyebrow}</span>
+      <Heading>{heading}</Heading>
+      <P>{body}</P>
+      <div class="pa__cta"><Button variant="dark" href={href}>{label}</Button></div>
+    </div>
+    <a class="pa__plate" href={href} aria-label={label} tabindex="-1">
+      <img src={imgSrc} alt={imgAlt} width={imgWidth} height={imgHeight} loading="lazy" decoding="async" />
+    </a>
+  </div>
+</PageSection>
+<style>
+  .pa__anchor { scroll-margin-top: 96px; }
+  .pa { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .pa__copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .pa__eyebrow { font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .pa__plate { display: block; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-edge); aspect-ratio: 16 / 10; }
+  .pa__plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 860px) { .pa { grid-template-columns: 1fr; gap: 32px; } }
+</style>
