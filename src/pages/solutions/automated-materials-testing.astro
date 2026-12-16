@@ -19,6 +19,7 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../islands/Nav.tsx';
 import Footer from '../../components/Footer.astro';
 import Button from '../../components/Button.astro';
+import ProductCrumbs from '../../components/product/ProductCrumbs.astro';
 import ProductHero from '../../components/product/ProductHero.astro';
 import ProductSection from '../../components/product/ProductSection.astro';
 import ProductHeading from '../../components/product/ProductHeading.astro';
@@ -241,6 +242,7 @@ const jsonLd = [
 >
   <Nav client:load />
   <main class="lc-page">
+    <ProductCrumbs trail={[{ label: 'Home', href: '/' }, { label: 'Solutions', href: '/solutions' }, { label: 'Automated Materials Testing' }]} />
     <!-- 01 — Hero -->
     <ProductHero
       eyebrow="Solutions · Automated materials testing"
