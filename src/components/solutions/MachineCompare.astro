@@ -1,0 +1,111 @@
+---
+// MachineCompare — CubeOne / CubeTen / CubeFlex side by side: a header card
+// per machine (image, what it tests, link) over one specification table, so
+// the three systems are compared on the same rows instead of three long
+// sections. Figures are the ones on the product pages and in Mo'min's
+// Automated Materials Testing doc.
+//
+// CubeFlex: the 3/4 render from the CubeFlex brochure (Drive, Reduced-File-
+// Size-CubeFlex-Labscubed-Brochure.pdf, page 4), cut out on its own mask.
+//
+// `anchors` puts id="cubeone|cubeten|cubeflex" on the header cards, so links
+// such as /solutions/automated-materials-testing#cubeflex still land.
+
+interface Props { anchors?: boolean; cta?: { label: string; href: string }; bg?: string; }
+const { anchors = false, cta, bg = 'var(--lc-gray-100)' } = Astro.props;
+const MEDIA = '/assets/img/media/';
+
+const machines = [
+  { id: 'cubeone', name: 'CubeOne', tag: 'Rubber · elastomers', line: 'Automated tensile and tear testing for rubber and elastomers.', href: '/rubber-testing', link: 'Explore CubeOne', img: { src: MEDIA + 'cubeone-01.webp', alt: 'CubeOne automated rubber tensile testing machine', w: 3840, h: 2160 } },
+  { id: 'cubeten', name: 'CubeTen', tag: 'Plastics', line: 'Automated tensile testing for plastics, up to 10 kN.', href: '/plastic-testing', link: 'Explore CubeTen', img: { src: MEDIA + 'cubeten-01.webp', alt: 'CubeTen automated plastic tensile testing machine', w: 3840, h: 2160 } },
+  { id: 'cubeflex', name: 'CubeFlex', tag: 'Rigid · semi-rigid plastics', line: 'Automated tensile and flexural testing in the same tray.', href: '/get-a-quote', link: 'Ask about CubeFlex', img: { src: MEDIA + 'cubeflex-01.webp', alt: 'CubeFlex automated tensile and flexural testing machine', w: 657, h: 440, fit: true } },
+];
+
+// [row label, CubeOne, CubeTen, CubeFlex]. `true` renders a check mark.
+const rows: [string, string | boolean, string | boolean, string | boolean][] = [
+  ['Test types', 'Tensile · tear', 'Tensile', 'Tensile · flexural'],
+  ['Force capacity', 'Up to 1 kN', 'Up to 10 kN', 'Up to 10 kN'],
+  ['Maximum elongation', '1000%', 'Up to 1000%', 'Up to 1000%'],
+  ['Specimens per tray', '12', '15', '15'],
+  ['Tensile standards', 'ASTM D412 · ISO 37', 'ASTM D638 · ISO 527 · DIN · JIS', 'ASTM D638 · ISO 527-2'],
+  ['Tear / flexural standards', 'ASTM D624 · ISO 34-1', '—', 'ASTM D790 · ASTM D7264 · ISO 178 · ISO 14125'],
+  ['Automatic dimension measurement', 'Thickness', 'Thickness and width', 'Thickness and width'],
+  ['Crosshead displacement', true, true, true],
+  ['Physical extensometer', '—', 'Automated', 'Automated'],
+  ['Video extensometer', true, true, true],
+  ['Mixed compounds in one tray', true, true, true],
+  ['Dimensions (L × W × H)', '1,268 × 520 × 420 mm', '910 × 600 × 460 mm', '910 × 600 × 460 mm'],
+  ['Weight', '75 kg', '115 kg', '115 kg'],
+  ['Technician time saved', 'Up to 85%', 'Up to 95%', 'Up to 85%'],
+];
+---
+<div class="mc" style={`--mc-bg:${bg}`}>
+  <div class="mc__scroll">
+    <div class="mc__grid" role="table" aria-label="CubeOne, CubeTen and CubeFlex compared">
+      <div class="mc__head" role="row">
+        <div class="mc__corner" role="columnheader"><span>Compare systems</span></div>
+        {machines.map((m) => (
+          <div class="mc__card" id={anchors ? m.id : undefined} role="columnheader">
+            <div class="mc__media">
+              <img class:list={{ 'mc__img--fit': 'fit' in m.img }} src={m.img.src} alt={m.img.alt} width={m.img.w} height={m.img.h} loading="lazy" />
+            </div>
+            <div class="mc__tag">{m.tag}</div>
+            <div class="mc__name">{m.name}</div>
+            <p class="mc__line">{m.line}</p>
+            <a class="mc__link" href={m.href}>{m.link} <span aria-hidden="true">→</span></a>
+          </div>
+        ))}
+      </div>
+      {rows.map(([label, ...vals]) => (
+        <div class="mc__row" role="row">
+          <div class="mc__k" role="rowheader">{label}</div>
+          {vals.map((v) => (
+            <div class="mc__v" role="cell">
+              {v === true ? (
+                <span class="mc__check" aria-label="Yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              ) : v === '—' ? <span class="mc__dash" aria-label="Not applicable">—</span> : v}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="mc__note">Supported specimen geometries depend on the configuration selected for your laboratory. Other specimen types may require customization.{cta && <> <a href={cta.href}>{cta.label} →</a></>}</p>
+</div>
+
+<style>
+  .mc { margin-top: 56px; }
+  .mc__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .mc__grid { min-width: 860px; display: grid; }
+  .mc__head, .mc__row { display: grid; grid-template-columns: 1.05fr repeat(3, 1fr); gap: 16px; }
+  .mc__head { align-items: stretch; margin-bottom: 8px; }
+  .mc__corner { display: flex; align-items: flex-end; padding-bottom: 20px; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .mc__card { scroll-margin-top: 96px; background: #fff; border-radius: var(--radius-panel); box-shadow: var(--shadow-edge); padding: 16px 16px 22px; display: flex; flex-direction: column; text-align: left; }
+  .mc__media { aspect-ratio: 16 / 10; border-radius: 16px; background: var(--lc-gray-100); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .mc__media img { width: 112%; height: auto; display: block; }
+  .mc__media img.mc__img--fit { width: 80%; }
+  .mc__tag { margin: 18px 6px 0; font-weight: 700; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+  .mc__name { margin: 6px 6px 0; font-weight: 700; font-size: 24px; letter-spacing: -0.02em; color: var(--lc-ink); }
+  .mc__line { margin: 6px 6px 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); flex: 1; }
+  .mc__link { margin: 16px 6px 0; font-size: 14px; font-weight: 600; color: var(--lc-ink); text-decoration: none; }
+  .mc__link:hover { text-decoration: underline; }
+
+  .mc__row { border-bottom: 1px solid rgba(0,0,0,0.07); }
+  .mc__row:hover { background: rgba(0,0,0,0.018); }
+  .mc__k { padding: 15px 0; font-size: 14px; color: var(--text-muted); }
+  .mc__v { padding: 15px 6px 15px 22px; font-size: 14px; font-weight: 500; color: var(--lc-ink); font-variant-numeric: tabular-nums; line-height: 1.45; }
+  .mc__check { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center; background: var(--lc-ink); color: #fff; }
+  .mc__dash { color: var(--text-muted); }
+  .mc__note { margin: 20px 0 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); max-width: 760px; }
+  .mc__note a { color: var(--lc-ink); font-weight: 600; text-decoration: none; }
+  .mc__note a:hover { text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .mc { margin-top: 36px; }
+    .mc__scroll { margin: 0 -20px; padding: 0 20px; }
+    .mc__grid { min-width: 760px; }
+    .mc__head, .mc__row { grid-template-columns: 150px repeat(3, 1fr); gap: 10px; }
+    .mc__k, .mc__corner { position: sticky; left: 0; z-index: 1; background: var(--mc-bg); }
+    .mc__name { font-size: 20px; }
+  }
+</style>

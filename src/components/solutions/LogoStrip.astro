@@ -1,0 +1,46 @@
+---
+// LogoStrip — compact customer-logo marquee for the Solutions pages: the
+// homepage Trust row's logos and animation (global lcMarquee), without its
+// 56px heading, so it can sit straight under the hero as social proof.
+interface Props { label?: string; }
+const { label = 'Trusted by polymer and elastomer labs worldwide' } = Astro.props;
+const partners = [
+  { src: '/assets/img/partners/parker-hannifin.webp', alt: 'Parker Hannifin', h: 34, w: 231, nh: 130 },
+  { src: '/assets/img/partners/chevron-phillips.webp', alt: 'Chevron Phillips Chemical', h: 40, w: 250, nh: 134 },
+  { src: '/assets/img/partners/caterpillar.svg', alt: 'Caterpillar', h: 28, w: 392, nh: 64 },
+  { src: '/assets/img/partners/wacker.svg', alt: 'Wacker', h: 32, w: 187, nh: 42 },
+  { src: '/assets/img/partners/hexpol.webp', alt: 'HEXPOL', h: 22, w: 312, nh: 52 },
+  { src: '/assets/img/partners/ace.webp', alt: 'ACE Laboratories', h: 36, w: 224, nh: 64 },
+  { src: '/assets/img/partners/momentive.webp', alt: 'Momentive', h: 22, w: 312, nh: 52 },
+  { src: '/assets/img/partners/soucy.webp', alt: 'Soucy', h: 24, w: 312, nh: 52 },
+];
+const doubled = [...partners, ...partners];
+---
+<section class="lgs" aria-label={label}>
+  <div class="lgs__in">
+    <div class="lgs__label">{label}</div>
+    <div class="lgs__mask">
+      <div class="lgs__track">
+        {doubled.map((p, i) => (
+          <img src={p.src} alt={i < partners.length ? p.alt : ''} aria-hidden={i >= partners.length ? 'true' : undefined} style={`--h:${p.h}px`} width={p.w} height={p.nh} loading="lazy" />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lgs { background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .lgs__in { max-width: 1312px; margin: 0 auto; padding: 44px 64px; box-sizing: border-box; display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: center; }
+  .lgs__label { font-weight: 700; font-size: 11px; letter-spacing: 0.2em; line-height: 1.6; text-transform: uppercase; color: var(--text-muted); }
+  .lgs__mask { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); }
+  .lgs__track { display: flex; align-items: center; width: max-content; animation: lcMarquee 40s linear infinite; }
+  .lgs__track:hover { animation-play-state: paused; }
+  .lgs__track img { height: var(--h); width: auto; object-fit: contain; flex: none; margin-right: 64px; filter: grayscale(1); opacity: 0.55; transition: filter .25s ease, opacity .25s ease; }
+  .lgs__track img:hover { filter: none; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .lgs__track { animation: none; } }
+  @media (max-width: 760px) {
+    .lgs__in { grid-template-columns: 1fr; gap: 20px; padding: 32px 20px; }
+    .lgs__track img { margin-right: 44px; }
+  }
+</style>

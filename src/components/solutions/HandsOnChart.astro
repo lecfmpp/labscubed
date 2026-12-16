@@ -1,0 +1,105 @@
+---
+// HandsOnChart — technician hands-on time for one full 15-specimen tray,
+// manual vs automated. Plain HTML bars (no chart library), a hover/focus
+// tooltip per bar, and a visually hidden table for screen readers.
+//
+// The numbers are the ROI calculator's published defaults
+// (/resources/roi-calculator, "Sources"): manual hands-on time is 4–5 min a
+// specimen (LabsCubed customer time studies), automated is 20 s a specimen
+// (time to place one specimen in the CubeTen tray). 15 specimens = one tray.
+interface Props { light?: boolean; }
+const { light = false } = Astro.props;
+
+const N = 15;
+const manualLo = 4 * N;            // 60 min
+const manualHi = 5 * N;            // 75 min
+const auto = (20 * N) / 60;        // 5 min
+const max = manualHi;
+const pct = (v: number) => `${((v / max) * 100).toFixed(2)}%`;
+const saved = Math.round((1 - auto / manualLo) * 100); // 92
+---
+<figure class:list={['hoc', { 'hoc--light': light }]}>
+  <figcaption class="hoc__cap">
+    <span class="hoc__eyebrow">Technician hands-on time</span>
+    <span class="hoc__title">One tray of {N} specimens</span>
+  </figcaption>
+
+  <div class="hoc__rows" aria-hidden="true">
+    <div class="hoc__row" tabindex="0">
+      <div class="hoc__label">Manual testing</div>
+      <div class="hoc__track">
+        <span class="hoc__bar hoc__bar--manual" style={`width:${pct(manualLo)}`}></span>
+        <span class="hoc__bar hoc__bar--range" style={`left:${pct(manualLo)};width:${pct(manualHi - manualLo)}`}></span>
+        <span class="hoc__val" style={`left:${pct(manualHi)}`}>{manualLo}–{manualHi} min</span>
+        <span class="hoc__tip">4–5 min a specimen: measuring, typing in dimensions, loading, extensometer, unloading and recording.</span>
+      </div>
+    </div>
+    <div class="hoc__row" tabindex="0">
+      <div class="hoc__label">With LabsCubed</div>
+      <div class="hoc__track">
+        <span class="hoc__bar hoc__bar--auto" style={`width:${pct(auto)}`}></span>
+        <span class="hoc__val" style={`left:${pct(auto)}`}>{auto} min</span>
+        <span class="hoc__tip">About 20 s a specimen to place it in the tray. The machine measures, grips, tests and reports the rest.</span>
+      </div>
+    </div>
+    <div class="hoc__axis">
+      {[0, 15, 30, 45, 60, 75].map((t) => <span style={`left:${pct(t)}`}>{t}</span>)}
+      <em>min</em>
+    </div>
+  </div>
+
+  <table class="hoc__sr">
+    <caption>Technician hands-on time for one tray of {N} specimens</caption>
+    <tr><th scope="col">Method</th><th scope="col">Minutes</th></tr>
+    <tr><th scope="row">Manual testing</th><td>{manualLo}–{manualHi}</td></tr>
+    <tr><th scope="row">With LabsCubed</th><td>{auto}</td></tr>
+  </table>
+
+  <div class="hoc__foot">
+    <div class="hoc__big"><b>−{saved}%</b><span>hands-on time per tray</span></div>
+    <p class="hoc__src">Source: LabsCubed customer time studies (4–5 min a specimen by hand) and tray-loading time (20 s a specimen). <a href="/resources/roi-calculator">Run the numbers for your lab →</a></p>
+  </div>
+</figure>
+
+<style>
+  .hoc { position: relative; margin: 0; background: #fff; border-radius: var(--radius-panel); box-shadow: var(--shadow-edge); padding: 32px 32px 28px; display: grid; gap: 28px; }
+  .hoc__cap { display: grid; gap: 6px; }
+  .hoc__eyebrow { font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .hoc__title { font-weight: 600; font-size: 20px; letter-spacing: -0.01em; color: var(--lc-ink); }
+
+  .hoc__rows { display: grid; gap: 22px; }
+  .hoc__row { display: grid; gap: 8px; outline: none; }
+  .hoc__label { font-size: 14px; font-weight: 500; color: var(--lc-ink); }
+  .hoc__track { position: relative; height: 28px; margin-right: 92px; }
+  .hoc__bar { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; }
+  .hoc__bar--manual { background: var(--lc-ink); border-radius: 4px 0 0 4px; }
+  .hoc__bar--range { background: repeating-linear-gradient(135deg, rgba(29,29,31,0.35) 0 3px, rgba(29,29,31,0.12) 3px 7px); border-radius: 0 4px 4px 0; margin-left: 2px; }
+  .hoc__bar--auto { background: var(--lc-teal); min-width: 6px; }
+  .hoc__val { position: absolute; top: 50%; transform: translateY(-50%); margin-left: 12px; white-space: nowrap; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--lc-ink); }
+  .hoc__tip { position: absolute; left: 0; bottom: calc(100% + 10px); max-width: 320px; padding: 10px 12px; border-radius: 10px; background: var(--lc-ink); color: #fff; font-size: 12.5px; line-height: 1.45; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 2; }
+  .hoc__row:hover .hoc__tip, .hoc__row:focus-visible .hoc__tip { opacity: 1; transform: none; }
+  .hoc__row:focus-visible .hoc__track { outline: 2px solid var(--lc-ink); outline-offset: 4px; border-radius: 4px; }
+
+  .hoc__axis { position: relative; height: 18px; margin-right: 92px; border-top: 1px solid rgba(0,0,0,0.08); }
+  .hoc__axis span { position: absolute; top: 6px; transform: translateX(-50%); font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .hoc__axis span:first-child { transform: none; }
+  .hoc__axis em { position: absolute; right: -92px; top: 6px; font-style: normal; font-size: 11px; color: var(--text-muted); }
+
+  .hoc__sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .hoc__foot { display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.06); }
+  .hoc__big { display: grid; gap: 2px; flex: none; }
+  .hoc__big b { font-size: 48px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--lc-ink); font-variant-numeric: tabular-nums; }
+  .hoc__big span { font-size: 13px; color: var(--text-muted); }
+  .hoc__src { margin: 0; max-width: 300px; font-size: 12px; line-height: 1.5; color: var(--text-muted); text-align: right; }
+  .hoc__src a { color: var(--lc-ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .hoc__src a:hover { text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .hoc { padding: 24px 20px; }
+    .hoc__track, .hoc__axis { margin-right: 84px; }
+    .hoc__axis em { right: -84px; }
+    .hoc__foot { flex-direction: column; align-items: flex-start; }
+    .hoc__src { text-align: left; }
+  }
+</style>
