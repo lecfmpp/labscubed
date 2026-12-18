@@ -30,12 +30,13 @@ import CompareTable from '../../components/resource/CompareTable.astro';
 import FAQ from '../../components/FAQ.astro';
 import { getSample, Sample } from '../../lib/samples';
 import { AUTOMATED_TESTING_FAQ_DATA } from '../../lib/faq';
+import { CLAIMS, pct } from '../../lib/claims';
 import { SITE_URL } from '../../site.mjs';
 
 const canonical = `${SITE_URL}/solutions/automated-materials-testing`;
 const title = 'Automated Materials Testing Systems | LabsCubed';
 const description =
-  'Automate your entire materials testing workflow with LabsCubed. Improve testing consistency, increase capacity, and recover up to 95% of technician time.';
+  `Automate your entire materials testing workflow with LabsCubed. Improve testing consistency, increase capacity, and recover up to ${pct(CLAIMS.timeRecovered.cubeten)} of technician time.`;
 
 const MEDIA = '/assets/img/media/';
 const ASSESS = '/get-a-quote';
@@ -151,9 +152,9 @@ const machines: Machine[] = [
 ];
 
 const benefits = [
-  { stat: 'Up to 40%', title: 'More consistent results', body: 'Standardized testing procedures reduce operator-dependent variation, so your laboratory can rely on its results with more confidence.' },
+  { stat: `Up to ${pct(CLAIMS.consistencyGain)}`, title: 'More consistent results', body: 'Standardized testing procedures reduce operator-dependent variation, so your laboratory can rely on its results with more confidence.' },
   { stat: 'More capacity', title: 'Increase testing capacity', body: 'Loaded specimens are tested in sequence without manual intervention between tests, so capacity depends less on technician availability.' },
-  { stat: 'Up to 95%', title: 'More time for your team', body: 'Recover technician time from repetitive testing tasks and apply your team’s expertise where it matters most.' },
+  { stat: `Up to ${pct(CLAIMS.timeRecovered.cubeten)}`, title: 'More time for your team', body: 'Recover technician time from repetitive testing tasks and apply your team’s expertise where it matters most.' },
 ];
 
 const dataFeatures: [string, string][] = [
