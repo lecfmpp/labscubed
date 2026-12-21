@@ -151,11 +151,17 @@ const machines: Machine[] = [
   },
 ];
 
+// Doc: "Make icons to present the advantages". Labels are the doc's own three phrases.
 const benefits = [
-  { stat: `Up to ${pct(CLAIMS.consistencyGain)}`, title: 'More consistent results' },
-  { stat: 'More capacity', title: 'Increase testing capacity' },
-  { stat: `Up to ${pct(CLAIMS.timeRecovered.cubeten)}`, title: 'More time for your team' },
+  { icon: 'consistency', title: 'Greater consistency' },
+  { icon: 'capacity', title: 'Increased testing capacity' },
+  { icon: 'time', title: 'Better use of available time and resources' },
 ];
+const benefitIcons: Record<string, string> = {
+  consistency: '<path d="M4 12h4l3-7 4 14 3-7h2"/>',
+  capacity: '<rect x="3" y="14" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="11" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/>',
+  time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+};
 
 const dataFeatures: [string, string][] = [
   ['Centralized data access', 'Access and manage your testing results through the LabsCubed Portal.'],
@@ -391,7 +397,7 @@ const jsonLd = [
       <div class="amt-ben">
         {benefits.map((b) => (
           <div class="amt-ben__item">
-            <div class="amt-ben__stat">{b.stat}</div>
+            <div class="amt-ben__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={benefitIcons[b.icon]} /></div>
             <h3 class="amt-ben__h3">{b.title}</h3>
           </div>
         ))}
@@ -598,7 +604,7 @@ const jsonLd = [
 
   .amt-ben { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .amt-ben__item { padding: 36px 32px; border-radius: 24px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
-  .amt-ben__stat { font-weight: 700; font-size: 48px; letter-spacing: -0.04em; line-height: 1; color: #fff; }
+  .amt-ben__icon { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,0.1); }
   .amt-ben__h3 { margin: 20px 0 0; font-weight: 500; font-size: 22px; color: #fff; }
   .amt-ben__body { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.6); }
   .amt-ben__foot { margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
@@ -657,7 +663,6 @@ const jsonLd = [
     .amt-sys :global(.pp-head__h2) { font-size: 30px; }
     .amt-specimens--two { grid-template-columns: 1fr; }
     .amt-datafeat { grid-template-columns: 1fr; margin-top: 40px; }
-    .amt-ben__stat { font-size: 40px; }
     .amt-quote { font-size: 20px; }
     .amt-flex { padding: 40px 24px; }
     .amt-assess__box { padding: 26px; }
