@@ -25,8 +25,9 @@ import sharp from 'sharp';
 // CubeOne hero video on /rubber-testing (both via VideoFacade). nolj-RJQMeg and
 // EA0jUa83Qjs are the CubeOne / CubeTen demos in "See it in action" on /solutions;
 // jAvVuV87lsQ is the CubeTen live demo and RILG7TXhc-w the robotic arm on
-// /solutions/automated-materials-testing.
-const IDS = ['8IuGJsjw2AE', 'khQHHxJd2hM', 'eWPbdBoOrJ4', 'Y0qXEgPcf5U', 'RILG7TXhc-w', 'dQooWFtCbBs', '5nS3gFm5W-I', 'PjXysfvZoqk', 'nolj-RJQMeg', 'EA0jUa83Qjs', 'jAvVuV87lsQ'];
+// /solutions/automated-materials-testing; 4Xz01bsCpXc is the CubeFlex
+// flexural testing demo in "See it in action" on /solutions.
+const IDS = ['8IuGJsjw2AE', 'khQHHxJd2hM', 'eWPbdBoOrJ4', 'Y0qXEgPcf5U', 'RILG7TXhc-w', 'dQooWFtCbBs', '5nS3gFm5W-I', 'PjXysfvZoqk', 'nolj-RJQMeg', 'EA0jUa83Qjs', 'jAvVuV87lsQ', '4Xz01bsCpXc'];
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(here, '../public/assets/img/yt');
 const titlesFile = path.resolve(here, '../src/lib/yt-titles.json');
