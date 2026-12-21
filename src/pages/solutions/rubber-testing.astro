@@ -21,6 +21,10 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../islands/Nav.tsx';
 import Footer from '../../components/Footer.astro';
 import Button from '../../components/Button.astro';
+import SolutionLink from '../../components/product/SolutionLink.astro';
+import SolutionMedia from '../../components/product/SolutionMedia.astro';
+import SolutionSplit from '../../components/product/SolutionSplit.astro';
+import SolutionRail from '../../components/product/SolutionRail.astro';
 import ProductCrumbs from '../../components/product/ProductCrumbs.astro';
 import ProductHero from '../../components/product/ProductHero.astro';
 import ProductSection from '../../components/product/ProductSection.astro';
@@ -67,6 +71,11 @@ const assessment = [
   'Send us your own specimens for testing.',
   'Explore customized hardware and tray configurations.',
 ];
+
+const MEDIA = '/assets/img/media/';
+const RES = '/assets/img/resources/';
+const IMG = '/assets/img/';
+const RAIL_IDS = ['astm-d412-c', 'astm-d412-d', 'iso-37-2', 'astm-d624-c', 'astm-d624-b'];
 
 const jsonLd = [
   {
@@ -120,6 +129,8 @@ const jsonLd = [
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
     />
 
+    <SolutionRail ids={RAIL_IDS} label="Specimens our rubber systems test" />
+
     <!-- 02 — Tensile and tear testing -->
     <ProductSection bg="#fff" id="rubber-testing-capabilities">
       <ProductHeading
@@ -128,10 +139,12 @@ const jsonLd = [
       />
       <div class="rbs-two">
         <article class="rbs-card">
+          <SolutionMedia src={IMG + 'assessment/test-tensile.webp'} alt="" width={520} height={520} ratio="16 / 9" />
           <h3 class="rbs-card__h3">Rubber Tensile Testing</h3>
-          <div class="rbs-ctas"><Button variant="dark" href={TENSILE}>Explore Our Tensile Testing Solutions</Button></div>
+          <div class="rbs-ctas"><SolutionLink href={TENSILE}>Explore Our Tensile Testing Solutions</SolutionLink></div>
         </article>
         <article class="rbs-card">
+          <SolutionMedia src={RES + 'step-mechanism.webp'} alt="" width={1200} height={658} ratio="16 / 9" />
           <h3 class="rbs-card__h3">Rubber Tear Testing</h3>
           <p>Evaluate the resistance of rubber and elastomer compounds to tearing, with automated measurement and analysis capabilities including:</p>
           <ul class="rbs-bullets">{tear.map((x) => <li>{x}</li>)}</ul>
@@ -149,15 +162,18 @@ const jsonLd = [
       <div class="rbs-copy"><p>Our automated rubber testing equipment brings these requirements together within a single testing batch, eliminating the need to organize separate batches for each supported specimen type.</p></div>
       <div class="rbs-three">
         <article class="rbs-card rbs-card--flat">
+          <SolutionMedia src={IMG + 'plastic-testing/stats-bg.webp'} alt="" width={1200} height={673} ratio="16 / 10" />
           <h3 class="rbs-card__h3">Independently Configurable Specimen Positions</h3>
           <p>Each of the 12 standard specimen positions can be configured individually through the operating software, allowing laboratories to combine:</p>
           <ul class="rbs-bullets">{positions.map((x) => <li>{x}</li>)}</ul>
         </article>
         <article class="rbs-card rbs-card--flat">
+          <SolutionMedia src={MEDIA + 'step1-load-samples-poster.webp'} alt="" width={312} height={176} ratio="16 / 10" />
           <h3 class="rbs-card__h3">Zero Manual Hardware Changeover</h3>
           <p>Switch between supported tensile and tear testing methods within the same batch without changing grips, trays or other hardware. Once the tray is configured, the system automatically applies the corresponding testing procedures.</p>
         </article>
         <article class="rbs-card rbs-card--flat" id="testing-capacity">
+          <SolutionMedia src={RES + 'step-load-hand.webp'} alt="" width={1200} height={662} ratio="16 / 10" />
           <h3 class="rbs-card__h3">Test According to Your Laboratory's Needs</h3>
           <p>Whether you need to test a single specimen or a complete tray, you are not restricted to a fixed batch size.</p>
           <p>For laboratories requiring a smaller specimen capacity, LabsCubed can customize specimen trays to accommodate fewer than the standard 12 specimens, according to your laboratory's requirements.</p>
@@ -171,8 +187,11 @@ const jsonLd = [
         heading="Engineered for Diverse Rubber Compounds"
         sub="From soft, flexible elastomers to hard rubber compounds, LabsCubed's automated rubber testing equipment is designed to accommodate materials with widely varying textures, hardness levels and mechanical characteristics."
       />
-      <div class="rbs-copy"><p>Our intelligent gripping technology minimizes the need for manual gripping adjustments and improvised solutions, such as sandpaper, helping laboratories evaluate different rubber formulations within a consistent testing workflow.</p></div>
-      <div class="rbs-ctas"><Button variant="dark" href={TENSILE_VARIATION}>Explore How We Address Testing Variation</Button></div>
+      <SolutionSplit>
+        <p>Our intelligent gripping technology minimizes the need for manual gripping adjustments and improvised solutions, such as sandpaper, helping laboratories evaluate different rubber formulations within a consistent testing workflow.</p>
+        <SolutionLink href={TENSILE_VARIATION}>Explore How We Address Testing Variation</SolutionLink>
+        <Fragment slot="media"><SolutionMedia src={IMG + 'assessment/ind-rubber.webp'} alt="Rubber tyre compound under test" width={520} height={520} ratio="4 / 3" /></Fragment>
+      </SolutionSplit>
     </ProductSection>
 
     <!-- 05 — Standards and specimens -->
@@ -192,13 +211,14 @@ const jsonLd = [
         </div>
         <p class="rbs-foot">LabsCubed configures its rubber testing equipment to accommodate ASTM and ISO specimen geometries according to your laboratory's specific testing requirements, with customized grips and specimen trays available where required.</p>
       </div>
-      <div class="rbs-band" id="custom-specimens">
-        <div>
-          <h3 class="rbs-h3">Customized Specimen Compatibility</h3>
+      <div id="custom-specimens">
+        <SolutionSplit surface="white" reverse>
+          <h3>Customized Specimen Compatibility</h3>
           <p>Working with non-standard specimen geometries or dimensions?</p>
           <p>Our engineering team can customize grips and specimen trays to accommodate specific specimen requirements, subject to technical evaluation.</p>
-        </div>
-        <Button variant="dark" href={ASSESS}>Discuss Your Specimen Requirements</Button>
+          <SolutionLink href={ASSESS}>Discuss Your Specimen Requirements</SolutionLink>
+          <Fragment slot="media"><SolutionMedia src={RES + 'step-configure-ui.webp'} alt="Configuring specimen positions in the LabsCubed software" width={1200} height={655} ratio="16 / 10" /></Fragment>
+        </SolutionSplit>
       </div>
     </ProductSection>
 
@@ -208,8 +228,11 @@ const jsonLd = [
         heading="Meet CubeOne: Our Automated Rubber Testing System"
         sub="Designed and manufactured by LabsCubed, CubeOne is a compact, benchtop automated testing system built specifically for rubber and elastomer laboratories."
       />
-      <div class="rbs-copy"><p>Discover its technical specifications, measurement technologies and available testing configurations.</p></div>
-      <div class="rbs-ctas"><Button variant="dark" href={CUBEONE}>Explore CubeOne</Button></div>
+      <SolutionSplit>
+        <p>Discover its technical specifications, measurement technologies and available testing configurations.</p>
+        <SolutionLink href={CUBEONE}>Explore CubeOne</SolutionLink>
+        <Fragment slot="media"><SolutionMedia src={MEDIA + 'machine-cubeone.webp'} alt="LabsCubed CubeOne automated rubber testing system" width={2396} height={900} ratio="16 / 9" tone="dark" /></Fragment>
+      </SolutionSplit>
     </ProductSection>
 
     <!-- 07 — Lab assessment (dark band) -->
@@ -256,6 +279,7 @@ const jsonLd = [
   .rbs-card--flat { background: #fff; box-shadow: var(--shadow-edge); }
   .rbs-card__h3 { margin: 0; font-weight: 500; font-size: 24px; letter-spacing: -0.01em; color: var(--lc-ink); }
   .rbs-card p { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+  .rbs-card :global(.sol-media) { margin-bottom: 24px; }
   .rbs-card .rbs-ctas { margin-top: auto; padding-top: 28px; }
   .rbs-bullets { margin: 16px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
 

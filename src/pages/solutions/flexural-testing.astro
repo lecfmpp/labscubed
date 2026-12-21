@@ -16,6 +16,10 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../islands/Nav.tsx';
 import Footer from '../../components/Footer.astro';
 import Button from '../../components/Button.astro';
+import SolutionLink from '../../components/product/SolutionLink.astro';
+import SolutionMedia from '../../components/product/SolutionMedia.astro';
+import SolutionSplit from '../../components/product/SolutionSplit.astro';
+import SolutionRail from '../../components/product/SolutionRail.astro';
 import ProductCrumbs from '../../components/product/ProductCrumbs.astro';
 import ProductHero from '../../components/product/ProductHero.astro';
 import ProductSection from '../../components/product/ProductSection.astro';
@@ -82,6 +86,16 @@ const assessment: [string, string][] = [
   ['Assess Your Combined Testing Workflow', 'Explore how tensile and flexural testing can be consolidated within one system.'],
 ];
 
+const MEDIA = '/assets/img/media/';
+const measurementImg: [string, number, number][] = [
+  ['/assets/img/resources/feature-thickness.webp', 500, 260],
+  ['/assets/img/resources/step-mechanism.webp', 1200, 658],
+  ['/assets/img/resources/feature-video-extensometer.webp', 500, 282],
+];
+const RES = '/assets/img/resources/';
+const IMG = '/assets/img/';
+const RAIL_IDS = ['astm-d790', 'iso-178'];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -134,6 +148,8 @@ const jsonLd = [
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
     />
 
+    <SolutionRail ids={RAIL_IDS} label="Specimens CubeFlex tests" />
+
     <!-- 02 — Variation -->
     <ProductSection bg="#fff" id="flexural-testing-variation">
       <ProductHeading
@@ -148,7 +164,10 @@ const jsonLd = [
           </div>
         ))}
       </div>
-      <div class="fxs-copy"><p>Automating and standardizing the testing workflow helps reduce opportunities for operator-dependent variation and establish more consistent testing conditions.</p></div>
+      <SolutionSplit reverse>
+        <p>Automating and standardizing the testing workflow helps reduce opportunities for operator-dependent variation and establish more consistent testing conditions.</p>
+        <Fragment slot="media"><SolutionMedia src={IMG + 'assessment/test-flexural.webp'} alt="Specimen in the CubeFlex test fixture" width={520} height={520} ratio="4 / 3" /></Fragment>
+      </SolutionSplit>
     </ProductSection>
 
     <!-- 03 — Properties -->
@@ -165,11 +184,12 @@ const jsonLd = [
           </div>
         ))}
       </div>
-      <div class="fxs-band" id="post-test-recalculation">
-        <div>
-          <h3 class="fxs-h3">Revisit Your Results Without Repeating the Test</h3>
+      <div id="post-test-recalculation">
+        <SolutionSplit surface="white">
+          <h3>Revisit Your Results Without Repeating the Test</h3>
           <p>Recalculate applicable flexural properties after testing using the original measurement data, where the required data are available.</p>
-        </div>
+          <Fragment slot="media"><SolutionMedia src={MEDIA + 'dashboard.webp'} alt="LabsCubed Portal showing a stress-strain curve and results table" width={1080} height={541} ratio="16 / 10" /></Fragment>
+        </SolutionSplit>
       </div>
     </ProductSection>
 
@@ -180,8 +200,9 @@ const jsonLd = [
         sub="Reliable flexural property calculations depend on accurate specimen dimensions, defined test geometry, applied force and deformation data. CubeFlex combines automated measurement technologies with software-based material property calculations."
       />
       <div class="fxs-grid fxs-grid--3">
-        {measurement.map(([t, b]) => (
+        {measurement.map(([t, b], i) => (
           <div class="fxs-card">
+            <SolutionMedia src={measurementImg[i % measurementImg.length][0]} alt="" width={measurementImg[i % measurementImg.length][1]} height={measurementImg[i % measurementImg.length][2]} ratio="16 / 9" />
             <h3 class="fxs-card__h3">{t}</h3>
             <p class="fxs-card__body">{b}</p>
           </div>
@@ -206,13 +227,12 @@ const jsonLd = [
           </div>
         ))}
       </div>
-      <div class="fxs-band fxs-band--white">
-        <div>
-          <h3 class="fxs-h3">Accommodating Your Specimen Requirements</h3>
-          <p>Our engineering team evaluates your specimen geometries, dimensions and applicable testing procedures to identify a suitable testing configuration.</p>
-        </div>
-        <Button variant="dark" href={PLASTIC}>Explore Our Plastic Testing Solutions</Button>
-      </div>
+      <SolutionSplit surface="white" reverse>
+        <h3>Accommodating Your Specimen Requirements</h3>
+        <p>Our engineering team evaluates your specimen geometries, dimensions and applicable testing procedures to identify a suitable testing configuration.</p>
+        <SolutionLink href={PLASTIC}>Explore Our Plastic Testing Solutions</SolutionLink>
+        <Fragment slot="media"><SolutionMedia src={RES + 'step-load-hand.webp'} alt="Loading a specimen onto the tray" width={1200} height={662} ratio="16 / 10" /></Fragment>
+      </SolutionSplit>
     </ProductSection>
 
     <!-- 06 — Meet CubeFlex -->
@@ -221,6 +241,7 @@ const jsonLd = [
         heading="Meet CubeFlex — Tensile and Flexural Testing in One System"
         sub="CubeFlex brings automated tensile and flexural testing together in one compact benchtop system, simplifying equipment requirements for laboratories that perform both testing methods."
       />
+      <div class="fxs-wide"><SolutionMedia src={MEDIA + 'cubeflex-01.webp'} alt="CubeFlex automated tensile and flexural testing system" width={657} height={440} ratio="21 / 9" tone="dark" fit="contain" /></div>
       <div class="fxs-two">
         {cubeflex.map(([t, b]) => (
           <div class="fxs-card">
@@ -229,7 +250,7 @@ const jsonLd = [
           </div>
         ))}
       </div>
-      <div class="fxs-ctas"><Button variant="dark" href={CUBEFLEX}>Explore CubeFlex</Button></div>
+      <div class="fxs-ctas"><SolutionLink href={CUBEFLEX}>Explore CubeFlex</SolutionLink></div>
     </ProductSection>
 
     <!-- 07 — Lab assessment (dark band) -->
@@ -274,6 +295,8 @@ const jsonLd = [
   .fxs-two { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .fxs-card { padding: 32px; border-radius: 24px; background: var(--lc-gray-100); }
   .fxs-card--white { background: #fff; box-shadow: var(--shadow-edge); }
+  .fxs-card :global(.sol-media) { margin-bottom: 22px; }
+  .fxs-wide { margin-top: 40px; }
   .fxs-card__h3 { margin: 0; font-weight: 500; font-size: 21px; letter-spacing: -0.01em; color: var(--lc-ink); }
   .fxs-card__body { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
   .fxs-bullets { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; color: var(--text-muted); }

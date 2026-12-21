@@ -1,0 +1,28 @@
+---
+// SolutionSplit — text beside a media tile (the product pages' two-column
+// rhythm). `reverse` puts the media on the left on desktop; on phones the
+// media always comes first.
+interface Props { reverse?: boolean; surface?: 'none' | 'white' | 'gray'; }
+const { reverse = false, surface = 'none' } = Astro.props;
+---
+<div class:list={['sol-split', { 'sol-split--rev': reverse }, `sol-split--${surface}`]}>
+  <div class="sol-split__text"><slot /></div>
+  <div class="sol-split__media"><slot name="media" /></div>
+</div>
+
+<style>
+  .sol-split { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .sol-split--none { margin-top: 40px; align-items: start; }
+  .sol-split--rev .sol-split__media { order: -1; }
+  .sol-split--white { padding: 40px; border-radius: 32px; background: #fff; box-shadow: var(--shadow-edge); gap: 48px; }
+  .sol-split--gray { padding: 40px; border-radius: 32px; background: var(--lc-gray-100); gap: 48px; }
+  .sol-split__text > :global(h3) { margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.015em; line-height: 1.2; color: var(--lc-ink); text-wrap: balance; }
+  .sol-split__text > :global(p) { margin: 14px 0 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
+  .sol-split__text > :global(ul) { margin: 18px 0 0; }
+  .sol-split__text > :global(.sol-link) { margin-top: 24px; }
+  @media (max-width: 860px) {
+    .sol-split, .sol-split--white, .sol-split--gray { grid-template-columns: 1fr; gap: 24px; }
+    .sol-split--white, .sol-split--gray { padding: 20px; }
+    .sol-split__media { order: -1; }
+  }
+</style>

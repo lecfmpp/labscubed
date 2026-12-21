@@ -1,0 +1,15 @@
+---
+// SolutionLink — the quiet secondary action on the Solutions pages: a text
+// link with the site's arrow. One primary button per page (hero, lab
+// assessment); everything else that points somewhere uses this.
+interface Props { href: string; }
+const { href } = Astro.props;
+---
+<a class="sol-link" href={href}><span><slot /></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+
+<style>
+  .sol-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; line-height: 1.4; color: var(--lc-ink); text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.25); padding-bottom: 2px; transition: border-color .15s ease, gap .15s ease; }
+  .sol-link:hover { border-color: var(--lc-ink); gap: 11px; }
+  .sol-link:focus-visible { outline: 2px solid var(--lc-teal); outline-offset: 4px; border-radius: 2px; }
+  .sol-link svg { flex: none; }
+</style>

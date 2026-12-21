@@ -19,6 +19,10 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../islands/Nav.tsx';
 import Footer from '../../components/Footer.astro';
 import Button from '../../components/Button.astro';
+import SolutionLink from '../../components/product/SolutionLink.astro';
+import SolutionMedia from '../../components/product/SolutionMedia.astro';
+import SolutionSplit from '../../components/product/SolutionSplit.astro';
+import SolutionRail from '../../components/product/SolutionRail.astro';
 import ProductCrumbs from '../../components/product/ProductCrumbs.astro';
 import ProductHero from '../../components/product/ProductHero.astro';
 import ProductSection from '../../components/product/ProductSection.astro';
@@ -73,6 +77,10 @@ const assessment: [string, string][] = [
   ['Find the Right Testing System', 'Explore the most suitable equipment and configuration for your laboratory.'],
 ];
 
+const RES = '/assets/img/resources/';
+const IMG = '/assets/img/';
+const RAIL_IDS = ['astm-d638-i', 'astm-d638-ii', 'astm-d638-iv', 'iso-527-1a', 'iso-527-1b', 'astm-d790', 'iso-178'];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -124,6 +132,8 @@ const jsonLd = [
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
     />
 
+    <SolutionRail ids={RAIL_IDS} label="Specimens our plastic systems test" />
+
     <!-- 02 — Material compatibility -->
     <ProductSection bg="#fff" id="plastic-materials">
       <ProductHeading
@@ -138,13 +148,12 @@ const jsonLd = [
           </div>
         ))}
       </div>
-      <div class="pts-band">
-        <div>
-          <h3 class="pts-h3">Accommodating Your Material and Specimen Requirements</h3>
-          <p>Our team evaluates your material characteristics, specimen geometries and testing requirements to identify the most suitable testing configuration for your laboratory.</p>
-        </div>
-        <Button variant="dark" href={ASSESS}>Discuss Your Material Testing Requirements</Button>
-      </div>
+      <SolutionSplit surface="gray">
+        <h3>Accommodating Your Material and Specimen Requirements</h3>
+        <p>Our team evaluates your material characteristics, specimen geometries and testing requirements to identify the most suitable testing configuration for your laboratory.</p>
+        <SolutionLink href={ASSESS}>Discuss Your Material Testing Requirements</SolutionLink>
+        <Fragment slot="media"><SolutionMedia src={IMG + 'assessment/ind-plastics.webp'} alt="Plastic specimen under test" width={520} height={520} ratio="4 / 3" /></Fragment>
+      </SolutionSplit>
     </ProductSection>
 
     <!-- 03 — Equipment selection -->
@@ -168,7 +177,7 @@ const jsonLd = [
             <li>Elongation at break</li>
           </ul>
           <div class="pts-links">
-            <Button variant="dark" href={CUBETEN}>Explore CubeTen</Button>
+            <SolutionLink href={CUBETEN}>Explore CubeTen</SolutionLink>
             <a class="pts-textlink" href={TENSILE}>Explore Our Tensile Testing Solutions <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -186,7 +195,7 @@ const jsonLd = [
             <li>Specimen deflection</li>
           </ul>
           <div class="pts-links">
-            <Button variant="dark" href={CUBEFLEX}>Explore CubeFlex</Button>
+            <SolutionLink href={CUBEFLEX}>Explore CubeFlex</SolutionLink>
             <a class="pts-textlink" href={FLEXURAL}>Explore Our Flexural Testing Solutions <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -214,7 +223,7 @@ const jsonLd = [
           </div>
         ))}
       </div>
-      <div class="pts-ctas"><Button variant="dark" href={CAPABILITIES}>Explore Our Automated Materials Testing Capabilities</Button></div>
+      <div class="pts-ctas"><SolutionLink href={CAPABILITIES}>Explore Our Automated Materials Testing Capabilities</SolutionLink></div>
     </ProductSection>
 
     <!-- 05 — Standards and specimens -->
@@ -236,14 +245,13 @@ const jsonLd = [
         </div>
       </div>
       <p class="pts-note">Our systems can be configured around your laboratory's specimen geometries, dimensions and applicable testing standards.</p>
-      <div class="pts-band pts-band--white">
-        <div>
-          <h3 class="pts-h3">Beyond Conventional Plastic Testing</h3>
-          <p>Working with non-standard specimens or additional testing methods? Our engineering team can evaluate your requirements and explore customized testing configurations.</p>
-          <p>CubeTen can also be customized for adhesive testing applications, including <strong>single lap shear and T-peel testing</strong>.</p>
-        </div>
-        <Button variant="dark" href={ASSESS}>Discuss Your Specimen and Testing Requirements</Button>
-      </div>
+      <SolutionSplit surface="white" reverse>
+        <h3>Beyond Conventional Plastic Testing</h3>
+        <p>Working with non-standard specimens or additional testing methods? Our engineering team can evaluate your requirements and explore customized testing configurations.</p>
+        <p>CubeTen can also be customized for adhesive testing applications, including <strong>single lap shear and T-peel testing</strong>.</p>
+        <SolutionLink href={ASSESS}>Discuss Your Specimen and Testing Requirements</SolutionLink>
+        <Fragment slot="media"><SolutionMedia src={RES + 'step-load-hand.webp'} alt="Loading a specimen onto the tray" width={1200} height={662} ratio="16 / 10" /></Fragment>
+      </SolutionSplit>
     </ProductSection>
 
     <!-- 06 — Lab assessment (dark band) -->
