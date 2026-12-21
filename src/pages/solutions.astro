@@ -83,6 +83,8 @@ const compat = [
 ];
 
 const workflow = ['Handling', 'Positioning', 'Measurement', 'Testing', 'Analysis', 'Reporting'];
+// Manual steps are the four bullets already on the manual card (not in the doc as a list).
+const manualWorkflow = ['Measure each specimen', 'Position and grip it', 'Run the test', 'Record and repeat'];
 
 const videos = [
   { id: 'nolj-RJQMeg', title: 'Rubber tensile testing with CubeOne', yt: 'Revolutionary Automated Tensile Testing for Elastomers / Rubber', body: 'Watch CubeOne automate rubber tensile and tear testing, from specimen handling to test execution.' },
@@ -169,7 +171,6 @@ const jsonLd = [
       sub="We know that running a materials testing laboratory involves more than just testing materials. At LabsCubed, we develop automated materials testing solutions that take care of the entire testing workflow. Our systems help reduce manual intervention, improve testing consistency, and give your team more time to focus on what matters most."
       img={{ src: MEDIA + 'hero-cubeten-crop.webp', alt: 'LabsCubed CubeTen automated materials testing machine', width: 1500, height: 795 }}
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
-      secondary={{ label: 'Find your solution', href: '#solutions' }}
     />
 
     <!-- 02 — Find the right solution -->
@@ -229,22 +230,33 @@ const jsonLd = [
         heading="Automate the entire materials testing workflow."
         sub="Think about how many steps go into testing a single specimen. Now consider repeating that process across dozens or even hundreds of specimens. Each step demands time and attention from your technicians."
       />
-      <div class="sol-vs">
-        <div class="sol-vs__panel sol-vs__panel--manual">
+      <div class="sol-vs" id="sol-vs" data-mode="auto">
+        <div class="sol-vs__panel sol-vs__panel--manual" data-mode="manual" tabindex="0" role="button" aria-controls="sol-wf" aria-label="Show the manual testing workflow">
+          <img class="sol-vs__img" src={MEDIA + 'manual-testing-utm.webp'} width="798" height="900" alt="A technician loading a specimen by hand into a conventional universal testing machine" loading="lazy" />
           <div class="sol-vs__tag">Manual materials testing</div>
           <p class="sol-vs__lead">A technician measures, positions and loads every specimen by hand.</p>
           <ul class="sol-vs__list"><li>Measure each specimen</li><li>Position and grip it</li><li>Run the test</li><li>Record and repeat</li></ul>
         </div>
-        <div class="sol-vs__panel sol-vs__panel--auto">
+        <div class="sol-vs__panel sol-vs__panel--auto" data-mode="auto" tabindex="0" role="button" aria-controls="sol-wf" aria-label="Show the automated testing workflow">
           <video data-src={MEDIA + 'step1-load-samples.mp4'} poster={MEDIA + 'step1-load-samples-poster.webp'} width="312" height="176" loop muted playsinline preload="none" aria-label="A LabsCubed machine loading and testing specimens"></video>
           <div class="sol-vs__tag sol-vs__tag--light">Automated materials testing</div>
           <p class="sol-vs__lead sol-vs__lead--light">A LabsCubed machine handles and tests each specimen on its own.</p>
         </div>
       </div>
-      <h3 class="sol-h3">The automated testing workflow</h3>
-      <ol class="sol-flow">
-        {workflow.map((w, i) => <li><span class="sol-flow__n">{String(i + 1).padStart(2, '0')}</span>{w}</li>)}
-      </ol>
+      <div class="sol-wf" id="sol-wf" data-mode="auto" aria-live="polite">
+        <div class="sol-wf__pane sol-wf__pane--manual">
+          <h3 class="sol-h3">The manual testing workflow</h3>
+          <ol class="sol-flow sol-flow--four">
+            {manualWorkflow.map((w, i) => <li><span class="sol-flow__n">{String(i + 1).padStart(2, '0')}</span>{w}</li>)}
+          </ol>
+        </div>
+        <div class="sol-wf__pane sol-wf__pane--auto">
+          <h3 class="sol-h3">The automated testing workflow</h3>
+          <ol class="sol-flow">
+            {workflow.map((w, i) => <li><span class="sol-flow__n">{String(i + 1).padStart(2, '0')}</span>{w}</li>)}
+          </ol>
+        </div>
+      </div>
       <p class="sol-lead">Once specimens are prepared and loaded into the machine, the system takes over the testing process, handling each specimen independently. Your team can focus on understanding materials, analysing results and supporting better decisions.</p>
       <div class="sol-ctas"><a class="sol-textlink sol-textlink--inline" href={LINKS.automated}>Explore automated materials testing <span aria-hidden="true">→</span></a></div>
     </ProductSection>
@@ -264,6 +276,12 @@ const jsonLd = [
             <p class="sol-videos__body">{v.body}</p>
           </div>
         ))}
+        {/* TODO(media): swap this still for <VideoFacadeStatic id="…" /> once the approved CubeFlex video is on YouTube. */}
+        <div>
+          <div class="sol-videos__still"><img src={MEDIA + 'cubeflex-01.webp'} width="657" height="440" alt="CubeFlex automated tensile and flexural testing machine" loading="lazy" /></div>
+          <h3 class="sol-videos__h3">Plastic flexural testing with CubeFlex</h3>
+          <p class="sol-videos__body">See the automated flexural testing process, from specimen handling to test execution.</p>
+        </div>
       </div>
     </ProductSection>
 
@@ -282,7 +300,6 @@ const jsonLd = [
             {r.stat && <div class="sol-why__stat">{r.stat}</div>}
             <h3 class="sol-why__h3">{r.title}</h3>
             <p class="sol-why__body">{r.body}</p>
-            {r.note && <p class="sol-why__note">{r.note}</p>}
           </li>
         ))}
       </ol>
@@ -369,6 +386,21 @@ const jsonLd = [
 </Base>
 
 <script>
+  // Hover (or focus / tap) a comparison card to switch the workflow below it.
+  const vs = document.getElementById('sol-vs');
+  const wf = document.getElementById('sol-wf');
+  if (vs && wf) {
+    const setMode = (m: string) => { vs.dataset.mode = m; wf.dataset.mode = m; };
+    vs.querySelectorAll<HTMLElement>('.sol-vs__panel').forEach((p) => {
+      const m = p.dataset.mode || 'auto';
+      p.addEventListener('pointerenter', () => setMode(m));
+      p.addEventListener('focus', () => setMode(m));
+      p.addEventListener('click', () => setMode(m));
+    });
+  }
+</script>
+
+<script>
   // Same lazy start as ProductSteps: the clip only gets its src near the viewport.
   const vids = document.querySelectorAll<HTMLVideoElement>('.sol-vs__panel video[data-src]');
   const start = (v: HTMLVideoElement) => {
@@ -438,7 +470,28 @@ const jsonLd = [
 
   .sol-vs { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .sol-vs__panel { border-radius: 24px; padding: 32px; display: flex; flex-direction: column; }
-  .sol-vs__panel--manual { background: var(--lc-gray-100); justify-content: center; }
+  .sol-vs__panel--manual { background: var(--lc-gray-100); }
+  .sol-vs__panel { cursor: pointer; outline: 3px solid transparent; outline-offset: 4px; transition: outline-color .25s ease, transform .25s ease; }
+  .sol-vs__panel:focus-visible { outline-color: var(--lc-teal, #3fb3aa); }
+  .sol-vs[data-mode="manual"] .sol-vs__panel--manual { outline-color: #8a8a93; }
+  .sol-vs[data-mode="auto"] .sol-vs__panel--auto { outline-color: #000; }
+  .sol-vs__panel--auto { justify-content: center; }
+  .sol-vs__panel--auto video { height: 340px; object-fit: cover; }
+  .sol-vs__img { width: 100%; height: 340px; object-fit: cover; object-position: 50% 30%; border-radius: 14px; display: block; margin-bottom: 24px; }
+  .sol-wf { position: relative; margin-top: 32px; border-radius: 24px; padding: 8px 32px 32px; display: grid; transition: background .3s ease, color .3s ease; }
+  .sol-wf::before { content: ''; position: absolute; top: -9px; width: 18px; height: 18px; transform: rotate(45deg); background: inherit; transition: left .3s ease; }
+  .sol-wf[data-mode="manual"] { background: var(--lc-gray-100); }
+  .sol-wf[data-mode="manual"]::before { left: 25%; }
+  .sol-wf[data-mode="auto"] { background: #000; }
+  .sol-wf[data-mode="auto"]::before { left: 75%; }
+  .sol-wf__pane { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .3s ease; }
+  .sol-wf[data-mode="manual"] .sol-wf__pane--manual, .sol-wf[data-mode="auto"] .sol-wf__pane--auto { opacity: 1; visibility: visible; }
+  .sol-wf__pane--auto .sol-h3 { color: #fff; }
+  .sol-wf__pane--auto .sol-flow li { background: #1a1a1a; color: #fff; }
+  .sol-wf__pane--auto .sol-flow__n { color: rgba(255,255,255,0.55); }
+  .sol-wf__pane--manual .sol-flow li { background: #fff; }
+  .sol-flow--four { grid-template-columns: repeat(4, 1fr); }
+  @media (prefers-reduced-motion: reduce) { .sol-wf, .sol-wf__pane, .sol-vs__panel, .sol-wf::before { transition: none; } }
   .sol-vs__panel--auto { background: #000; color: #fff; }
   .sol-vs__panel video { width: 100%; height: auto; border-radius: 14px; display: block; margin-bottom: 24px; background: #111; }
   .sol-vs__tag { font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
@@ -453,7 +506,9 @@ const jsonLd = [
   .sol-textlink { display: inline-block; font-weight: 600; font-size: 15px; color: var(--lc-ink); text-decoration: none; }
   .sol-textlink:hover { text-decoration: underline; }
 
-  .sol-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+  .sol-videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+  .sol-videos__still { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .sol-videos__still img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .sol-videos :global(.lc-vf) { border-radius: 16px; overflow: hidden; }
   .sol-videos__h3 { margin: 22px 0 0; font-weight: 500; font-size: 22px; color: var(--lc-ink); }
   .sol-videos__body { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
@@ -484,12 +539,14 @@ const jsonLd = [
   @media (max-width: 960px) {
     .sol-why { grid-template-columns: 1fr 1fr; }
     .sol-cards, .sol-support, .sol-nav { grid-template-columns: 1fr; }
-    .sol-flow { grid-template-columns: repeat(3, 1fr); }
+    .sol-wf::before { display: none; }
+    .sol-vs__img { height: 280px; }
+    .sol-flow, .sol-flow--four { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 760px) {
     .sol-row, .sol-videos, .sol-vs, .sol-portal { grid-template-columns: 1fr; gap: 24px; }
     .sol-why { grid-template-columns: 1fr; }
-    .sol-flow { grid-template-columns: 1fr 1fr; }
+    .sol-flow, .sol-flow--four { grid-template-columns: 1fr 1fr; }
     .sol-table__row { grid-template-columns: 1fr; gap: 4px; }
     .sol-table__row--head { display: none; }
     .sol-acc summary { padding: 22px 56px 22px 22px; }
