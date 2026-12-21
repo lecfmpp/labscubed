@@ -23,6 +23,7 @@ const mainLinks: [string, string][] = [
 // Solutions dropdown (Dec 2026): the Solutions cluster from Mo'min's sitemap.
 const solutionLinks: [string, string][] = [
   ['Automated Materials Testing', '/solutions/automated-materials-testing'],
+  ['Rubber Testing Solutions', '/solutions/rubber-testing'],
   ['Plastic Testing Solutions', '/solutions/plastic-testing'],
   ['Tensile Testing Solutions', '/solutions/tensile-testing'],
   ['All solutions', '/solutions'],
