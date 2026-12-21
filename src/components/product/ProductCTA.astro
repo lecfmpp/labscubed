@@ -11,7 +11,7 @@ const { heading, sub, quoteHref = '/get-a-quote', buttonLabel = 'Get a Quote' } 
   <div class="pp-cta__in">
     <h2 class="pp-cta__h2">{heading}</h2>
     {sub && <p class="pp-cta__sub">{sub}</p>}
-    <form class="pp-cta__form" data-quote-href={quoteHref} novalidate>
+    <form class:list={["pp-cta__form", { "pp-cta__form--stack": buttonLabel.length > 16 }]} data-quote-href={quoteHref} novalidate>
       <input class="pp-cta__input" type="email" name="email" autocomplete="email" placeholder="Enter your work email" aria-label="Work email" />
       <button type="submit" class="pp-cta__btn">
         <span class="pp-cta__label">{buttonLabel}</span>
@@ -48,7 +48,16 @@ const { heading, sub, quoteHref = '/get-a-quote', buttonLabel = 'Get a Quote' } 
   .pp-cta__btn { display: inline-flex; align-items: center; height: 45px; background: var(--lc-teal); border-radius: 43px; border: none; cursor: pointer; padding: 0 4px 0 22px; flex: none; font: inherit; }
   .pp-cta__label { font-weight: 500; font-size: 14px; color: #000; }
   .pp-cta__circle { width: 38px; height: 38px; border-radius: 50%; background: #000; display: inline-flex; align-items: center; justify-content: center; margin-left: 12px; }
+  /* Stacked: the input keeps the full width (and its placeholder stays readable)
+     when the button label is long, and on phones. */
+  .pp-cta__form--stack { flex-direction: column; align-items: stretch; height: auto; gap: 8px; width: 460px; border-radius: 32px; }
+  .pp-cta__form--stack .pp-cta__input { height: 45px; flex: none; }
+  .pp-cta__form--stack .pp-cta__btn { justify-content: center; height: auto; min-height: 45px; }
   @media (max-width: 760px) {
+    .pp-cta__form { flex-direction: column; align-items: stretch; height: auto; gap: 8px; border-radius: 32px; }
+    .pp-cta__input { height: 45px; flex: none; }
+    .pp-cta__btn { justify-content: center; height: auto; min-height: 45px; }
+    .pp-cta__label { text-align: center; }
     .pp-cta__in { padding: 80px 20px 90px; }
     .pp-cta__h2 { font-size: 32px; }
     .pp-cta__sub { font-size: 16px; }
