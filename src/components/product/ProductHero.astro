@@ -9,6 +9,7 @@ interface Props {
   eyebrow: string;
   heading: string;
   sub: string;
+  sub2?: string;
   /** Either a click-to-load YouTube video or a still image fills the media slot. */
   videoId?: string;
   videoTitle?: string;
@@ -16,7 +17,7 @@ interface Props {
   primary: { label: string; href: string };
   secondary?: { label: string; href: string };
 }
-const { eyebrow, heading, sub, videoId, videoTitle = '', img, primary, secondary } = Astro.props;
+const { eyebrow, heading, sub, sub2, videoId, videoTitle = '', img, primary, secondary } = Astro.props;
 ---
 <section class="pp-hero">
   <span class="pp-hero__glow" aria-hidden="true"></span>
@@ -24,6 +25,7 @@ const { eyebrow, heading, sub, videoId, videoTitle = '', img, primary, secondary
     <div class="pp-hero__eyebrow">{eyebrow}</div>
     <h1 class="pp-hero__h1">{heading}</h1>
     <p class="pp-hero__sub">{sub}</p>
+    {sub2 && <p class="pp-hero__sub pp-hero__sub--2">{sub2}</p>}
     <div class="pp-hero__ctas">
       <Button variant="primary" href={primary.href}>{primary.label}</Button>
       {secondary && <Button variant="ghost" arrow={false} href={secondary.href}>{secondary.label}</Button>}
@@ -54,6 +56,7 @@ const { eyebrow, heading, sub, videoId, videoTitle = '', img, primary, secondary
   .pp-hero__eyebrow { display: inline-flex; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.75); border-radius: 4px; padding: 5px 12px; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1; }
   .pp-hero__h1 { font-weight: 700; font-size: 76px; line-height: 1.06; letter-spacing: -0.02em; margin: 22px auto 0; max-width: 980px; text-wrap: balance; }
   .pp-hero__sub { margin: 24px auto 0; max-width: 660px; font-weight: 300; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,0.55); text-wrap: balance; }
+  .pp-hero__sub.pp-hero__sub--2 { margin-top: 16px; }
   .pp-hero__ctas { display: flex; gap: 14px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
   .pp-hero__video { margin: 56px auto 0; max-width: 1120px; }
   .pp-hero__img { width: 100%; height: auto; display: block; border-radius: 16px; }

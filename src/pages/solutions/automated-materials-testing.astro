@@ -152,9 +152,9 @@ const machines: Machine[] = [
 ];
 
 const benefits = [
-  { stat: `Up to ${pct(CLAIMS.consistencyGain)}`, title: 'More consistent results', body: 'Standardized testing procedures reduce operator-dependent variation, so your laboratory can rely on its results with more confidence.' },
-  { stat: 'More capacity', title: 'Increase testing capacity', body: 'Loaded specimens are tested in sequence without manual intervention between tests, so capacity depends less on technician availability.' },
-  { stat: `Up to ${pct(CLAIMS.timeRecovered.cubeten)}`, title: 'More time for your team', body: 'Recover technician time from repetitive testing tasks and apply your team’s expertise where it matters most.' },
+  { stat: `Up to ${pct(CLAIMS.consistencyGain)}`, title: 'More consistent results' },
+  { stat: 'More capacity', title: 'Increase testing capacity' },
+  { stat: `Up to ${pct(CLAIMS.timeRecovered.cubeten)}`, title: 'More time for your team' },
 ];
 
 const dataFeatures: [string, string][] = [
@@ -250,9 +250,9 @@ const jsonLd = [
       eyebrow="Solutions · Automated materials testing"
       heading="Automated materials testing for rubber and plastics laboratories."
       sub="Testing materials shouldn't mean spending valuable laboratory time on repetitive manual tasks. LabsCubed develops automated materials testing systems that manage the entire testing workflow, from specimen handling and measurement to testing, analysis, and reporting."
+      sub2="Our solutions automate the entire testing workflow, giving your team more time to focus on the work that matters most."
       img={{ src: '/assets/img/rubber-testing/cubeone-hero-1100.webp', alt: 'CubeOne automated materials testing system with its touchscreen', width: 1100, height: 532 }}
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
-      secondary={{ label: 'Explore our testing systems', href: '#systems' }}
     />
 
     <!-- 02 — Variation in manual testing: the 8 stages -->
@@ -319,7 +319,6 @@ const jsonLd = [
             </div>
             <h3 class="amt-card__h3">{c.name}</h3>
             <p class="amt-card__body">{c.line}</p>
-            <span class="amt-card__link">See {c.name} <span aria-hidden="true">→</span></span>
           </a>
         ))}
       </div>
@@ -394,7 +393,6 @@ const jsonLd = [
           <div class="amt-ben__item">
             <div class="amt-ben__stat">{b.stat}</div>
             <h3 class="amt-ben__h3">{b.title}</h3>
-            <p class="amt-ben__body">{b.body}</p>
           </div>
         ))}
       </div>
