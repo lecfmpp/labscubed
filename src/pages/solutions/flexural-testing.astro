@@ -1,0 +1,304 @@
+---
+/* Flexural Testing Solutions (/solutions/flexural-testing) — Solutions cluster
+   page for "automated flexural testing". Copy is Mo'min's "Flexural Testing
+   Solutions" content doc
+   (docs.google.com/document/d/1HTxCRrsJGFfoz2ama4rVSJrkXwFOZQ02TRemofyFALU),
+   verbatim. Same framework and components as /solutions/plastic-testing;
+   nothing outside the doc is added.
+
+   Doc items not rendered because they have no destination or label yet:
+   - hero "Explore CubeFlex" (listed in the link table, not in the copy)
+   - the contextual "Tensile testing" and "Automatic test changeover" links
+   Standards are plain text (the doc points them at future Knowledge Hub
+   pages). The CubeFlex product page does not exist yet, so CubeFlex links
+   go to the Automated Materials Testing page anchor. */
+import Base from '../../layouts/Base.astro';
+import Nav from '../../islands/Nav.tsx';
+import Footer from '../../components/Footer.astro';
+import Button from '../../components/Button.astro';
+import ProductCrumbs from '../../components/product/ProductCrumbs.astro';
+import ProductHero from '../../components/product/ProductHero.astro';
+import ProductSection from '../../components/product/ProductSection.astro';
+import ProductHeading from '../../components/product/ProductHeading.astro';
+import ProductCTA from '../../components/product/ProductCTA.astro';
+import FAQ from '../../components/FAQ.astro';
+import { FLEXURAL_SOLUTIONS_FAQ_DATA } from '../../lib/faq';
+import { SITE_URL } from '../../site.mjs';
+
+const canonical = `${SITE_URL}/solutions/flexural-testing`;
+const title = 'Automated Flexural Testing Solutions | LabsCubed';
+const description =
+  'Automate flexural testing for plastics and polymer composites with CubeFlex, combining tensile and flexural testing in one system. Book a free lab assessment.';
+
+const ASSESS = '/get-a-quote';
+// TODO: /testing-equipment/cubeflex is not built.
+const CUBEFLEX = '/solutions/automated-materials-testing#cubeflex';
+const PLASTIC = '/solutions/plastic-testing#plastic-materials';
+
+const variation: [string, string][] = [
+  ['Specimen Dimensions', 'Variations or errors in width and thickness measurements can affect calculated flexural properties, particularly strength and modulus.'],
+  ['Specimen Positioning and Alignment', 'Inconsistent positioning relative to the supports and loading fixture can alter the loading conditions.'],
+  ['Support Span and Loading Conditions', 'Differences in support span and loading rate can influence material response and the comparability of results.'],
+  ['Deflection Measurement', 'Accurate deformation measurement is essential for determining flexural strain and modulus. Movement within the machine or fixtures can influence displacement readings.'],
+];
+
+const properties: [string, string[]][] = [
+  ['Strength and Stiffness', ['Flexural strength', 'Flexural modulus']],
+  ['Failure Characteristics', ['Flexural stress at break', 'Flexural strain at break']],
+  ['Stress and Strain Relationships', ['Flexural stress at specified strain', 'Flexural strain at specified stress']],
+  ['Force', ['Maximum flexural force']],
+  ['Deflection', ['Maximum deflection', 'Deflection at break']],
+  ['Energy and Toughness', ['Energy at break', 'Flexural toughness']],
+];
+
+const measurement: [string, string][] = [
+  ['Automated Specimen Dimension Measurement', 'CubeFlex incorporates automated thickness and width measurement, providing essential geometric inputs for flexural stress and modulus calculations.'],
+  ['Precision Force Measurement', 'An integrated Omega load cell measures the force applied during testing, providing the force data required for flexural property calculations.'],
+  ['Displacement and Deformation Measurement', 'Calibrated crosshead displacement measurement records machine movement during testing. Deformation data obtained according to the selected testing procedure support the calculation of flexural strain and modulus.'],
+];
+
+const standards: { h: string; sub: string; items: [string, string][] }[] = [
+  {
+    h: 'Flexural Testing of Plastics',
+    sub: 'Evaluate the bending behaviour of rigid and semi-rigid plastic materials.',
+    items: [['ASTM D790', 'Flexural properties of plastics'], ['ISO 178', 'Determination of flexural properties of plastics']],
+  },
+  {
+    h: 'Flexural Testing of Polymer Composites',
+    sub: 'Characterize the flexural behaviour of compatible fibre-reinforced polymer composites.',
+    items: [['ASTM D7264', 'Flexural properties of polymer matrix composites'], ['ISO 14125', 'Flexural properties of fibre-reinforced plastic composites']],
+  },
+];
+
+const cubeflex: [string, string][] = [
+  ['Fully Automated 2-in-1 Testing', 'Automate specimen handling and test execution for both tensile and flexural testing within a single workflow.'],
+  ['Zero-Touch Test Changeover', 'Transition automatically between compatible tensile and flexural tests without manually swapping grips or fixtures, reducing setup interruptions between testing methods.'],
+];
+
+const assessment: [string, string][] = [
+  ['Review Your Flexural Testing Requirements', 'Arrange testing of your own specimens with our team and review the results.'],
+  ['Evaluate Specimen Compatibility', 'Review your materials, specimen dimensions and testing configuration.'],
+  ['Test Your Own Materials', 'Discuss testing your own specimens and reviewing the results with our team.'],
+  ['Assess Your Combined Testing Workflow', 'Explore how tensile and flexural testing can be consolidated within one system.'],
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: canonical,
+    isPartOf: { '@type': 'WebSite', name: 'LabsCubed', url: `${SITE_URL}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Materials Testing Solutions', item: `${SITE_URL}/solutions` },
+      { '@type': 'ListItem', position: 3, name: 'Flexural Testing Solutions', item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FLEXURAL_SOLUTIONS_FAQ_DATA.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="website"
+  ogImage={`${SITE_URL}/assets/img/media/cubeflex-01.webp`}
+  jsonLd={jsonLd}
+  preloadHero={false}
+  preloadImage="/assets/img/media/cubeflex-01.webp"
+>
+  <Nav client:load />
+  <main class="lc-page">
+    <ProductCrumbs trail={[{ label: 'Home', href: '/' }, { label: 'Materials Testing Solutions', href: '/solutions' }, { label: 'Flexural Testing Solutions' }]} />
+
+    <!-- 01 — Hero -->
+    <ProductHero
+      heading="Automated Flexural Testing Solutions for Plastics"
+      sub="Evaluate how your materials respond to bending loads through automated flexural testing, from flexural strength and stiffness to deformation behaviour."
+      sub2="With CubeFlex, LabsCubed brings tensile and flexural testing together in one automated system, helping laboratories standardize their testing procedures and streamline material characterization."
+      img={{ src: '/assets/img/media/cubeflex-01.webp', alt: 'CubeFlex automated tensile and flexural testing system', width: 657, height: 440 }}
+      primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
+    />
+
+    <!-- 02 — Variation -->
+    <ProductSection bg="#fff" id="flexural-testing-variation">
+      <ProductHeading
+        heading="Where Does Variation Begin in Flexural Testing?"
+        sub="Reliable flexural testing depends on more than applying a bending load. Differences in specimen measurement, test setup and deformation measurement can influence the calculated properties, even when testing specimens from the same material."
+      />
+      <div class="fxs-grid fxs-grid--4">
+        {variation.map(([t, b]) => (
+          <div class="fxs-card">
+            <h3 class="fxs-card__h3">{t}</h3>
+            <p class="fxs-card__body">{b}</p>
+          </div>
+        ))}
+      </div>
+      <div class="fxs-copy"><p>Automating and standardizing the testing workflow helps reduce opportunities for operator-dependent variation and establish more consistent testing conditions.</p></div>
+    </ProductSection>
+
+    <!-- 03 — Properties -->
+    <ProductSection bg="var(--lc-gray-100)" id="flexural-properties">
+      <ProductHeading
+        heading="Evaluate the Flexural Properties That Matter"
+        sub="From stiffness and resistance to bending to deformation and failure behaviour, CubeFlex automates the calculation of flexural properties according to your selected testing procedure."
+      />
+      <div class="fxs-grid fxs-grid--3">
+        {properties.map(([t, items]) => (
+          <div class="fxs-card fxs-card--white">
+            <h3 class="fxs-card__h3">{t}</h3>
+            <ul class="fxs-bullets">{items.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div class="fxs-band" id="post-test-recalculation">
+        <div>
+          <h3 class="fxs-h3">Revisit Your Results Without Repeating the Test</h3>
+          <p>Recalculate applicable flexural properties after testing using the original measurement data, where the required data are available.</p>
+        </div>
+      </div>
+    </ProductSection>
+
+    <!-- 04 — Measurement technologies -->
+    <ProductSection bg="#fff" id="measurement-technologies">
+      <ProductHeading
+        heading="Measurement Technologies for Reliable Flexural Testing"
+        sub="Reliable flexural property calculations depend on accurate specimen dimensions, defined test geometry, applied force and deformation data. CubeFlex combines automated measurement technologies with software-based material property calculations."
+      />
+      <div class="fxs-grid fxs-grid--3">
+        {measurement.map(([t, b]) => (
+          <div class="fxs-card">
+            <h3 class="fxs-card__h3">{t}</h3>
+            <p class="fxs-card__body">{b}</p>
+          </div>
+        ))}
+      </div>
+    </ProductSection>
+
+    <!-- 05 — Standards and specimens -->
+    <ProductSection bg="var(--lc-gray-100)" id="flexural-testing-standards">
+      <ProductHeading
+        heading="Compatibility with Your Flexural Testing Standards and Specimens"
+        sub="CubeFlex is designed around internationally recognized flexural testing standards for plastics and fibre-reinforced polymer composites, helping laboratories align automated testing with their existing material characterization requirements."
+      />
+      <div class="fxs-two">
+        {standards.map((g) => (
+          <div class="fxs-card fxs-card--white">
+            <h3 class="fxs-card__h3">{g.h}</h3>
+            <p class="fxs-card__body">{g.sub}</p>
+            <ul class="fxs-std">
+              {g.items.map(([s, d]) => (<li><strong>{s}</strong> — {d}</li>))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="fxs-band fxs-band--white">
+        <div>
+          <h3 class="fxs-h3">Accommodating Your Specimen Requirements</h3>
+          <p>Our engineering team evaluates your specimen geometries, dimensions and applicable testing procedures to identify a suitable testing configuration.</p>
+        </div>
+        <Button variant="dark" href={PLASTIC}>Explore Our Plastic Testing Solutions</Button>
+      </div>
+    </ProductSection>
+
+    <!-- 06 — Meet CubeFlex -->
+    <ProductSection bg="#fff" id="cubeflex">
+      <ProductHeading
+        heading="Meet CubeFlex — Tensile and Flexural Testing in One System"
+        sub="CubeFlex brings automated tensile and flexural testing together in one compact benchtop system, simplifying equipment requirements for laboratories that perform both testing methods."
+      />
+      <div class="fxs-two">
+        {cubeflex.map(([t, b]) => (
+          <div class="fxs-card">
+            <h3 class="fxs-card__h3">{t}</h3>
+            <p class="fxs-card__body">{b}</p>
+          </div>
+        ))}
+      </div>
+      <div class="fxs-ctas"><Button variant="dark" href={CUBEFLEX}>Explore CubeFlex</Button></div>
+    </ProductSection>
+
+    <!-- 07 — Lab assessment (dark band) -->
+    <ProductSection bg="#000" id="lab-assessment">
+      <ProductHeading
+        light
+        heading="Put Your Materials to the Test"
+        sub="Explore how automated flexural testing can fit your laboratory. Through our free lab assessment, our team helps you evaluate CubeFlex based on your materials, testing procedures and workflow requirements."
+      />
+      <ol class="fxs-assess">
+        {assessment.map(([t, b]) => (
+          <li class="fxs-assess__item">
+            <h3 class="fxs-assess__h3">{t}</h3>
+            <p class="fxs-assess__body">{b}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="fxs-ctas"><Button variant="primary" href={ASSESS}>Book Your Free Lab Assessment</Button></div>
+    </ProductSection>
+
+    <!-- 08 — FAQ -->
+    <div id="faq"><FAQ items={FLEXURAL_SOLUTIONS_FAQ_DATA} title="Frequently Asked Questions About Automated Flexural Testing" badge="" /></div>
+
+    <!-- 09 — Closing CTA -->
+    <ProductCTA
+      heading="Have other questions about your flexural testing requirements?"
+      buttonLabel="Discuss Your Requirements with Our Team"
+    />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .fxs-h3 { margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--lc-ink); }
+  .fxs-copy { margin-top: 28px; max-width: 820px; }
+  .fxs-copy p { margin: 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
+  .fxs-ctas { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .fxs-grid { margin-top: 48px; display: grid; gap: 24px; }
+  .fxs-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .fxs-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .fxs-two { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .fxs-card { padding: 32px; border-radius: 24px; background: var(--lc-gray-100); }
+  .fxs-card--white { background: #fff; box-shadow: var(--shadow-edge); }
+  .fxs-card__h3 { margin: 0; font-weight: 500; font-size: 21px; letter-spacing: -0.01em; color: var(--lc-ink); }
+  .fxs-card__body { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+  .fxs-bullets { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+  .fxs-std { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+  .fxs-std strong { font-weight: 600; color: var(--lc-ink); }
+
+  .fxs-band { margin-top: 40px; padding: 36px 40px; border-radius: 32px; background: #fff; box-shadow: var(--shadow-edge); display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .fxs-band--white { background: #fff; }
+  .fxs-band > div { max-width: 760px; }
+  .fxs-band p { margin: 10px 0 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
+
+  .fxs-assess { margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .fxs-assess__item { padding: 32px 28px; border-radius: 24px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
+  .fxs-assess__h3 { margin: 0; font-weight: 500; font-size: 20px; color: #fff; }
+  .fxs-assess__body { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.6); }
+
+  @media (max-width: 1100px) {
+    .fxs-grid--4, .fxs-assess { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 960px) {
+    .fxs-grid--3, .fxs-two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .fxs-grid--4, .fxs-assess { grid-template-columns: 1fr; }
+    .fxs-band { padding: 26px; }
+    .fxs-card { padding: 24px; }
+  }
+</style>

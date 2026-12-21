@@ -85,6 +85,17 @@ export const AUTOMATED_TESTING_FAQ_DATA: [string, string][] = [
   ["Can I test my own specimens before investing in automated materials testing equipment?", "Yes. As part of our lab assessment, you can send us your specimens for testing using our automated systems. We will share the results and discuss how automation can address your specific testing requirements."],
 ];
 
+/* /solutions/flexural-testing — Mo'min's "Flexural Testing Solutions" content
+   doc (docs.google.com/document/d/1HTxCRrsJGFfoz2ama4rVSJrkXwFOZQ02TRemofyFALU),
+   verbatim. */
+export const FLEXURAL_SOLUTIONS_FAQ_DATA: [string, string][] = [
+  ["Which flexural testing standards does CubeFlex support?", "CubeFlex is designed around ASTM D790 and ISO 178 for plastics, and ASTM D7264 and ISO 14125 for compatible fibre-reinforced polymer composites."],
+  ["Can CubeFlex accommodate my existing flexural test specimens?", "Our engineering team can evaluate your materials, specimen dimensions and applicable testing procedures to identify a suitable testing configuration."],
+  ["Do I need to manually change fixtures when switching between tensile and flexural testing?", "No. CubeFlex automatically transitions between compatible tensile and flexural tests without manual grip or fixture changes."],
+  ["Can I calculate additional flexural properties after a test is completed?", "Yes. Applicable flexural properties can be recalculated using the original measurement data, provided the data required for the calculation are available."],
+  ["Can I test my own specimens before purchasing CubeFlex?", "Yes. Through our free lab assessment, you can arrange specimen testing with our team, review the results and evaluate how CubeFlex meets your laboratory's testing requirements."],
+];
+
 /* Plastic Testing Solutions FAQ for /solutions/plastic-testing —
    verbatim from Mo'min's "Plastics Testing Solutions" content doc (Dec 2026). */
 export const PLASTIC_SOLUTIONS_FAQ_DATA: [string, string][] = [
