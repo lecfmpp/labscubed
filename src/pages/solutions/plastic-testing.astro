@@ -47,31 +47,31 @@ const FLEXURAL = '/solutions/automated-materials-testing#cubeflex';
 const CAPABILITIES = '/solutions/automated-materials-testing';
 
 const families: [string, string][] = [
-  ['Commodity plastics', 'Polyethylene (PE), polypropylene (PP), polystyrene (PS), and polyvinyl chloride (PVC).'],
-  ['Engineering plastics', 'ABS, polyamide (PA), polycarbonate (PC), POM, PET, and PBT.'],
-  ['High-performance plastics', 'PEEK, PPS, PEI, and other high-performance polymers.'],
-  ['Reinforced plastics', 'Glass-fibre and carbon-fibre-reinforced plastic compounds.'],
-  ['Filled plastics', 'Mineral-filled, talc-filled, and other filled polymer compounds.'],
-  ['Recycled plastics', 'Recycled and reprocessed plastic materials and compounds.'],
-  ['Thermosetting plastics', 'Rigid thermosetting polymers and compounds.'],
-  ['Thermoplastic elastomers', 'TPE, TPU, and TPV.'],
+  ['Commodity Plastics', 'Polyethylene (PE), polypropylene (PP), polystyrene (PS), and polyvinyl chloride (PVC).'],
+  ['Engineering Plastics', 'ABS, polyamide (PA), polycarbonate (PC), POM, PET, and PBT.'],
+  ['High-Performance Plastics', 'PEEK, PPS, PEI, and other high-performance polymers.'],
+  ['Reinforced Plastics', 'Glass-fibre and carbon-fibre-reinforced plastic compounds.'],
+  ['Filled Plastics', 'Mineral-filled, talc-filled, and other filled polymer compounds.'],
+  ['Recycled Plastics', 'Recycled and reprocessed plastic materials and compounds.'],
+  ['Thermosetting Plastics', 'Rigid thermosetting polymers and compounds.'],
+  ['Thermoplastic Elastomers', 'TPE, TPU, and TPV.'],
 ];
 
 const flexible: [string, string[] | string][] = [
-  ['Flexible batch configuration', [
+  ['Flexible Batch Configuration', [
     'Different plastic compounds within a single batch.',
     'Compatible specimens with varying thicknesses and mechanical characteristics.',
     'Flexible batch sizes, from a single specimen to a full 15-specimen standard tray.',
   ]],
-  ['Combined testing in one workflow', 'CubeFlex is designed to bring tensile and flexural testing into a single automated workflow, with the aim of eliminating manual fixture changes between compatible tests.'],
-  ['Integrated measurement technologies', 'Our plastics tensile testing technology combines automated thickness and width measurement, precision force measurement, video and physical extensometry, and calibrated crosshead displacement measurement to support automatic material property calculations.'],
+  ['Combined Testing in One Workflow', 'CubeFlex is designed to bring tensile and flexural testing into a single automated workflow, with the aim of eliminating manual fixture changes between compatible tests.'],
+  ['Integrated Measurement Technologies', 'Our plastics tensile testing technology combines automated thickness and width measurement, precision force measurement, video and physical extensometry, and calibrated crosshead displacement measurement to support automatic material property calculations.'],
 ];
 
 const assessment: [string, string][] = [
-  ['Review your testing requirements', 'Discuss your materials, testing methods and testing volumes.'],
-  ['Evaluate specimen compatibility', 'Assess your specimen geometries and testing standards.'],
-  ['Test your own materials', 'Submit your specimens for testing and review the results.'],
-  ['Find the right testing system', 'Explore the most suitable equipment and configuration for your laboratory.'],
+  ['Review Your Testing Requirements', 'Discuss your materials, testing methods and testing volumes.'],
+  ['Evaluate Specimen Compatibility', 'Assess your specimen geometries and testing standards.'],
+  ['Test Your Own Materials', 'Submit your specimens for testing and review the results.'],
+  ['Find the Right Testing System', 'Explore the most suitable equipment and configuration for your laboratory.'],
 ];
 
 const jsonLd = [
@@ -88,7 +88,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Solutions', item: `${SITE_URL}/solutions` },
+      { '@type': 'ListItem', position: 2, name: 'Materials Testing Solutions', item: `${SITE_URL}/solutions` },
       { '@type': 'ListItem', position: 3, name: 'Plastic Testing Solutions', item: canonical },
     ],
   },
@@ -115,23 +115,20 @@ const jsonLd = [
 >
   <Nav client:load />
   <main class="lc-page">
-    <ProductCrumbs trail={[{ label: 'Home', href: '/' }, { label: 'Solutions', href: '/solutions' }, { label: 'Plastic Testing Solutions' }]} />
+    <ProductCrumbs trail={[{ label: 'Home', href: '/' }, { label: 'Materials Testing Solutions', href: '/solutions' }, { label: 'Plastic Testing Solutions' }]} />
 
     <!-- 01 — Hero -->
     <ProductHero
-      eyebrow="Solutions · Plastic testing"
-      heading="Automated plastic testing equipment and solutions."
+      heading="Automated Plastic Testing Equipment and Solutions"
       sub="From flexible polymers to high-performance reinforced plastics, your testing equipment should accommodate the materials you work with and the properties you need to evaluate. At LabsCubed, we design and manufacture automated plastic testing equipment for laboratories with diverse material characterization requirements. Our testing solutions include dedicated tensile testing with CubeTen and our upcoming 2-in-1 tensile and flexural testing system, CubeFlex."
       img={{ src: MEDIA + 'hero-cubeten-crop.webp', alt: 'CubeTen automated plastic testing equipment', width: 1500, height: 795 }}
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
-      secondary={{ label: 'Explore plastic materials', href: '#plastic-materials' }}
     />
 
     <!-- 02 — Material compatibility -->
     <ProductSection bg="#fff" id="plastic-materials">
       <ProductHeading
-        eyebrow="Material compatibility"
-        heading="Testing solutions for a wide range of plastic materials."
+        heading="Testing Solutions for a Wide Range of Plastic Materials"
         sub="LabsCubed's automated plastic testing equipment is designed to accommodate a wide range of polymer families and mechanical characteristics, from highly flexible materials to rigid, brittle and high-strength compounds, using specimen geometries suited to the material and testing requirements."
       />
       <div class="pts-fam">
@@ -144,7 +141,7 @@ const jsonLd = [
       </div>
       <div class="pts-band">
         <div>
-          <h3 class="pts-h3">Accommodating your material and specimen requirements</h3>
+          <h3 class="pts-h3">Accommodating Your Material and Specimen Requirements</h3>
           <p>Our team evaluates your material characteristics, specimen geometries and testing requirements to identify the most suitable testing configuration for your laboratory.</p>
         </div>
         <Button variant="dark" href={ASSESS}>Discuss Your Material Testing Requirements</Button>
@@ -155,8 +152,7 @@ const jsonLd = [
     <ProductSection bg="var(--lc-gray-100)" id="plastic-testing-equipment">
       <ProductHeading
         center
-        eyebrow="Equipment selection"
-        heading="Two automated systems. Different testing needs."
+        heading="Two Automated Systems. Different Testing Needs."
         sub="Whether your laboratory focuses on tensile properties or also needs to evaluate material behaviour under bending loads, LabsCubed offers two approaches to automated plastics testing."
       />
       <div class="pts-sys">
@@ -164,7 +160,7 @@ const jsonLd = [
           <div class="pts-sys__media">
             <img src={MEDIA + 'machine-cubeten.webp'} alt="CubeTen automated plastic tensile testing machine" width="1653" height="900" loading="lazy" />
           </div>
-          <h3 class="pts-sys__h3">CubeTen — dedicated tensile testing</h3>
+          <h3 class="pts-sys__h3">CubeTen — Dedicated Tensile Testing</h3>
           <p class="pts-sys__body">Designed for laboratories that primarily evaluate the tensile properties of plastic materials. CubeTen automates the testing workflow and determines properties such as:</p>
           <ul class="pts-list">
             <li>Tensile strength</li>
@@ -179,10 +175,10 @@ const jsonLd = [
         </article>
         <article class="pts-sys__card">
           <div class="pts-sys__media pts-sys__media--flex">
-            <div class="pts-flex__item"><Sample spec={getSample('astm-d638-i')} variant="fill" style={{ width: '100%', maxHeight: 56 }} /><span>Tensile · ASTM D638 Type I</span></div>
-            <div class="pts-flex__item"><Sample spec={getSample('astm-d790')} variant="fill" style={{ width: '100%', maxHeight: 56 }} /><span>Flexural · ASTM D790</span></div>
+            <div class="pts-flex__item"><Sample spec={getSample('astm-d638-i')} variant="fill" style={{ width: '100%', maxHeight: 56 }} /></div>
+            <div class="pts-flex__item"><Sample spec={getSample('astm-d790')} variant="fill" style={{ width: '100%', maxHeight: 56 }} /></div>
           </div>
-          <h3 class="pts-sys__h3">CubeFlex — combined tensile and flexural testing</h3>
+          <h3 class="pts-sys__h3">CubeFlex — Combined Tensile and Flexural Testing</h3>
           <p class="pts-sys__body">Being developed as a 2-in-1 system for laboratories that require both tensile and flexural testing, CubeFlex is designed to combine CubeTen's tensile testing capabilities with the evaluation of additional properties such as:</p>
           <ul class="pts-list">
             <li>Flexural strength</li>
@@ -201,14 +197,12 @@ const jsonLd = [
     <!-- 04 — Flexible testing -->
     <ProductSection bg="#fff" id="flexible-testing">
       <ProductHeading
-        eyebrow="Flexible testing"
-        heading="Flexible testing for diverse laboratory requirements."
+        heading="Flexible Testing for Diverse Laboratory Requirements"
         sub="Whether you are comparing new formulations or evaluating production batches, LabsCubed's automated testing solutions help you organize testing around your laboratory's materials and testing volumes."
       />
       <div class="pts-flexgrid">
         {flexible.map(([t, b], i) => (
           <div class="pts-flexgrid__card">
-            <span class="pts-flexgrid__n">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="pts-flexgrid__h3">{t}</h3>
             {Array.isArray(b)
               ? (
@@ -227,18 +221,17 @@ const jsonLd = [
     <!-- 05 — Standards and specimens -->
     <ProductSection bg="var(--lc-gray-100)" id="testing-standards">
       <ProductHeading
-        eyebrow="Standards and specimens"
-        heading="Compatibility with plastic testing standards and specimens."
+        heading="Compatibility with Plastic Testing Standards and Specimens"
         sub="LabsCubed designs automated plastic testing equipment around the specimen geometries and testing methods used in your laboratory, supporting a range of internationally recognized testing standards."
       />
       <div class="pts-std">
         <div class="pts-std__card">
-          <h3 class="pts-h3">Tensile testing standards</h3>
+          <h3 class="pts-h3">Tensile Testing Standards</h3>
           <p>CubeTen supports tensile testing in accordance with applicable ASTM, ISO, DIN and JIS standards. CubeFlex is designed to offer the same tensile testing capabilities.</p>
           <ul class="pts-chips"><li>ASTM D638</li><li>ISO 527</li><li>Applicable DIN and JIS standards</li></ul>
         </div>
         <div class="pts-std__card">
-          <h3 class="pts-h3">Flexural testing standards</h3>
+          <h3 class="pts-h3">Flexural Testing Standards</h3>
           <p>CubeFlex is being developed to accommodate flexural testing requirements associated with the following standards:</p>
           <ul class="pts-chips"><li>ASTM D790</li><li>ASTM D7264</li><li>ISO 14125</li><li>ISO 178</li></ul>
         </div>
@@ -246,7 +239,7 @@ const jsonLd = [
       <p class="pts-note">Our systems can be configured around your laboratory's specimen geometries, dimensions and applicable testing standards.</p>
       <div class="pts-band pts-band--white">
         <div>
-          <h3 class="pts-h3">Beyond conventional plastic testing</h3>
+          <h3 class="pts-h3">Beyond Conventional Plastic Testing</h3>
           <p>Working with non-standard specimens or additional testing methods? Our engineering team can evaluate your requirements and explore customized testing configurations.</p>
           <p>CubeTen can also be customized for adhesive testing applications, including <strong>single lap shear and T-peel testing</strong>.</p>
         </div>
@@ -258,14 +251,12 @@ const jsonLd = [
     <ProductSection bg="#000" id="lab-assessment">
       <ProductHeading
         light
-        eyebrow="Free lab assessment"
-        heading="Put your plastic materials to the test."
+        heading="Put Your Plastic Materials to the Test"
         sub="See how automated testing can fit your laboratory's needs. Through our free lab assessment, our team helps you evaluate the right testing solution for your materials, specimens and testing requirements."
       />
       <ol class="pts-assess">
         {assessment.map(([t, b], i) => (
           <li class="pts-assess__item">
-            <span class="pts-assess__n">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="pts-assess__h3">{t}</h3>
             <p class="pts-assess__body">{b}</p>
           </li>
@@ -286,12 +277,11 @@ const jsonLd = [
     />
 
     <!-- 07 — FAQ -->
-    <div id="faq"><FAQ items={PLASTIC_SOLUTIONS_FAQ_DATA} /></div>
+    <div id="faq"><FAQ items={PLASTIC_SOLUTIONS_FAQ_DATA} title="Frequently Asked Questions About Plastic Testing Equipment" badge="" /></div>
 
     <!-- 08 — Closing CTA -->
     <ProductCTA
       heading="Have other questions about your plastic testing requirements?"
-      sub="Talk to our team about your materials, specimens and testing standards."
       buttonLabel="Discuss Your Requirements with Our Team"
     />
   </main>
@@ -319,7 +309,6 @@ const jsonLd = [
   .pts-sys__media img { max-width: 88%; max-height: 190px; width: auto; height: auto; object-fit: contain; }
   .pts-sys__media--flex { flex-direction: column; gap: 22px; padding: 24px 56px; }
   .pts-flex__item { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .pts-flex__item span { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
   .pts-sys__h3 { margin: 28px 0 0; font-weight: 500; font-size: 26px; letter-spacing: -0.01em; color: var(--lc-ink); }
   .pts-sys__body { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
   .pts-list { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; flex: 1; align-content: flex-start; }
@@ -330,7 +319,6 @@ const jsonLd = [
 
   .pts-flexgrid { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .pts-flexgrid__card { padding: 32px; border-radius: 24px; background: var(--lc-gray-100); }
-  .pts-flexgrid__n { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--lc-teal-deep); }
   .pts-flexgrid__h3 { margin: 12px 0 0; font-weight: 500; font-size: 21px; letter-spacing: -0.01em; color: var(--lc-ink); }
   .pts-flexgrid__body { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
   .pts-bullets { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
@@ -345,7 +333,6 @@ const jsonLd = [
 
   .pts-assess { margin: 56px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .pts-assess__item { padding: 32px 28px; border-radius: 24px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
-  .pts-assess__n { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--lc-teal); }
   .pts-assess__h3 { margin: 14px 0 0; font-weight: 500; font-size: 20px; color: #fff; }
   .pts-assess__body { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.6); }
 
