@@ -1,0 +1,287 @@
+---
+/* Rubber Testing Solutions (/solutions/rubber-testing) — Solutions cluster
+   page for "rubber testing equipment". Copy is Mo'min's "Rubber Testing
+   Solutions" content doc
+   (docs.google.com/document/d/1Od_nOhyFS8mYLtS7Uh1c7vx9JsAiE33Wru1g82kyu9c),
+   verbatim. Same framework and components as /solutions/plastic-testing;
+   nothing outside the doc is added.
+
+   Doc defects handled here:
+   - "Rubber Tensile Testing" has a heading and no body in the doc. It is
+     shown as a heading with the doc's "Explore Our Tensile Testing
+     Solutions" link; no copy is invented.
+   - "Rubber Tear Testing" appears twice; the fuller second version
+     (5 items) is used.
+   - The hero's secondary CTA (-> #rubber-testing-capabilities) has no label
+     in the doc, so it is not rendered.
+   Standards in the table are plain text (the doc points them at future
+   Knowledge Hub guides). The existing /rubber-testing is the CubeOne
+   product page, which "Explore CubeOne" links to. */
+import Base from '../../layouts/Base.astro';
+import Nav from '../../islands/Nav.tsx';
+import Footer from '../../components/Footer.astro';
+import Button from '../../components/Button.astro';
+import ProductCrumbs from '../../components/product/ProductCrumbs.astro';
+import ProductHero from '../../components/product/ProductHero.astro';
+import ProductSection from '../../components/product/ProductSection.astro';
+import ProductHeading from '../../components/product/ProductHeading.astro';
+import ProductCTA from '../../components/product/ProductCTA.astro';
+import FAQ from '../../components/FAQ.astro';
+import { RUBBER_SOLUTIONS_FAQ_DATA } from '../../lib/faq';
+import { SITE_URL } from '../../site.mjs';
+
+const canonical = `${SITE_URL}/solutions/rubber-testing`;
+const title = 'Automated Rubber Testing Equipment | LabsCubed';
+const description =
+  'Explore automated rubber testing equipment for rubber and elastomers, with configurable specimen batches and options for tensile and tear testing.';
+
+const ASSESS = '/get-a-quote';
+const TENSILE = '/solutions/tensile-testing';
+const TENSILE_VARIATION = '/solutions/tensile-testing#testing-consistency';
+const CUBEONE = '/rubber-testing';
+
+const tear = [
+  'Tear strength',
+  'Maximum tearing force',
+  'Average tearing force, where applicable',
+  'Force-displacement curve analysis',
+  'Customized tear testing calculations',
+];
+
+const positions = [
+  'Different supported specimen types, including tensile and tear specimens.',
+  'Specimens with different thicknesses.',
+  'Rubber compounds with different mechanical characteristics.',
+];
+
+const standards: [string, string][] = [
+  ['ASTM D412', 'Rubber tensile testing'],
+  ['ASTM D624', 'Rubber tear testing'],
+  ['ISO 37', 'Rubber tensile testing'],
+  ['ISO 34-1', 'Rubber tear testing'],
+];
+
+const assessment = [
+  'Discuss your rubber testing requirements.',
+  'Evaluate specimen and material compatibility.',
+  'Send us your own specimens for testing.',
+  'Explore customized hardware and tray configurations.',
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: canonical,
+    isPartOf: { '@type': 'WebSite', name: 'LabsCubed', url: `${SITE_URL}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Materials Testing Solutions', item: `${SITE_URL}/solutions` },
+      { '@type': 'ListItem', position: 3, name: 'Rubber Testing Solutions', item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: RUBBER_SOLUTIONS_FAQ_DATA.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+---
+<Base
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="website"
+  ogImage={`${SITE_URL}/assets/img/rubber-testing/cubeone-hero.webp`}
+  jsonLd={jsonLd}
+  preloadHero={false}
+  preloadImage="/assets/img/rubber-testing/cubeone-hero-1100.webp"
+>
+  <Nav client:load />
+  <main class="lc-page">
+    <ProductCrumbs trail={[{ label: 'Home', href: '/' }, { label: 'Materials Testing Solutions', href: '/solutions' }, { label: 'Rubber Testing Solutions' }]} />
+
+    <!-- 01 — Hero -->
+    <ProductHero
+      heading="Automated Rubber Testing Equipment and Solutions"
+      sub="Different rubber compounds. Different testing requirements. One automated solution."
+      sub2="At LabsCubed, we develop automated rubber testing equipment designed to accommodate the diverse material evaluation requirements of rubber and elastomer laboratories, with configurations supporting tensile and tear testing."
+      img={{ src: '/assets/img/rubber-testing/cubeone-hero.webp', alt: 'LabsCubed CubeOne automated rubber testing equipment', width: 1924, height: 930 }}
+      primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
+    />
+
+    <!-- 02 — Tensile and tear testing -->
+    <ProductSection bg="#fff" id="rubber-testing-capabilities">
+      <ProductHeading
+        heading="Automated Tensile and Tear Testing for Rubber and Elastomers"
+        sub="Evaluating rubber compounds often requires more than one testing method to determine their suitability for the intended application. LabsCubed provides automated rubber testing equipment that accommodates both tensile and tear testing requirements."
+      />
+      <div class="rbs-two">
+        <article class="rbs-card">
+          <h3 class="rbs-card__h3">Rubber Tensile Testing</h3>
+          <div class="rbs-ctas"><Button variant="dark" href={TENSILE}>Explore Our Tensile Testing Solutions</Button></div>
+        </article>
+        <article class="rbs-card">
+          <h3 class="rbs-card__h3">Rubber Tear Testing</h3>
+          <p>Evaluate the resistance of rubber and elastomer compounds to tearing, with automated measurement and analysis capabilities including:</p>
+          <ul class="rbs-bullets">{tear.map((x) => <li>{x}</li>)}</ul>
+        </article>
+      </div>
+      <div class="rbs-copy"><p>Both testing methods are integrated into the same automated testing workflow, allowing laboratories to address different material evaluation requirements using a single system with a compatible hardware configuration.</p></div>
+    </ProductSection>
+
+    <!-- 03 — Mixed batch -->
+    <ProductSection bg="var(--lc-gray-100)" id="mixed-batch-testing">
+      <ProductHeading
+        heading="Multiple Testing Requirements. One Automated Batch"
+        sub="Rubber laboratories frequently work with different compounds, specimen geometries and testing requirements."
+      />
+      <div class="rbs-copy"><p>Our automated rubber testing equipment brings these requirements together within a single testing batch, eliminating the need to organize separate batches for each supported specimen type.</p></div>
+      <div class="rbs-three">
+        <article class="rbs-card rbs-card--flat">
+          <h3 class="rbs-card__h3">Independently Configurable Specimen Positions</h3>
+          <p>Each of the 12 standard specimen positions can be configured individually through the operating software, allowing laboratories to combine:</p>
+          <ul class="rbs-bullets">{positions.map((x) => <li>{x}</li>)}</ul>
+        </article>
+        <article class="rbs-card rbs-card--flat">
+          <h3 class="rbs-card__h3">Zero Manual Hardware Changeover</h3>
+          <p>Switch between supported tensile and tear testing methods within the same batch without changing grips, trays or other hardware. Once the tray is configured, the system automatically applies the corresponding testing procedures.</p>
+        </article>
+        <article class="rbs-card rbs-card--flat" id="testing-capacity">
+          <h3 class="rbs-card__h3">Test According to Your Laboratory's Needs</h3>
+          <p>Whether you need to test a single specimen or a complete tray, you are not restricted to a fixed batch size.</p>
+          <p>For laboratories requiring a smaller specimen capacity, LabsCubed can customize specimen trays to accommodate fewer than the standard 12 specimens, according to your laboratory's requirements.</p>
+        </article>
+      </div>
+    </ProductSection>
+
+    <!-- 04 — Diverse compounds -->
+    <ProductSection bg="#fff" id="rubber-compounds">
+      <ProductHeading
+        heading="Engineered for Diverse Rubber Compounds"
+        sub="From soft, flexible elastomers to hard rubber compounds, LabsCubed's automated rubber testing equipment is designed to accommodate materials with widely varying textures, hardness levels and mechanical characteristics."
+      />
+      <div class="rbs-copy"><p>Our intelligent gripping technology minimizes the need for manual gripping adjustments and improvised solutions, such as sandpaper, helping laboratories evaluate different rubber formulations within a consistent testing workflow.</p></div>
+      <div class="rbs-ctas"><Button variant="dark" href={TENSILE_VARIATION}>Explore How We Address Testing Variation</Button></div>
+    </ProductSection>
+
+    <!-- 05 — Standards and specimens -->
+    <ProductSection bg="var(--lc-gray-100)" id="testing-standards">
+      <ProductHeading
+        heading="Compatibility with Rubber Testing Standards and Specimens"
+        sub="Your transition to automated rubber testing shouldn't require you to abandon your established specimen geometries or testing standards."
+      />
+      <div class="rbs-copy"><p>LabsCubed configures its rubber testing equipment according to your laboratory's specimen types, dimensions and testing requirements, supporting internationally recognized rubber testing standards.</p></div>
+      <div class="rbs-box">
+        <h3 class="rbs-h3">Supported Rubber Testing Standards</h3>
+        <div class="rbs-table-wrap">
+          <table class="rbs-table">
+            <thead><tr><th>Standard</th><th>Testing Method</th></tr></thead>
+            <tbody>{standards.map(([s, m]) => (<tr><td>{s}</td><td>{m}</td></tr>))}</tbody>
+          </table>
+        </div>
+        <p class="rbs-foot">LabsCubed configures its rubber testing equipment to accommodate ASTM and ISO specimen geometries according to your laboratory's specific testing requirements, with customized grips and specimen trays available where required.</p>
+      </div>
+      <div class="rbs-band" id="custom-specimens">
+        <div>
+          <h3 class="rbs-h3">Customized Specimen Compatibility</h3>
+          <p>Working with non-standard specimen geometries or dimensions?</p>
+          <p>Our engineering team can customize grips and specimen trays to accommodate specific specimen requirements, subject to technical evaluation.</p>
+        </div>
+        <Button variant="dark" href={ASSESS}>Discuss Your Specimen Requirements</Button>
+      </div>
+    </ProductSection>
+
+    <!-- 06 — CubeOne -->
+    <ProductSection bg="#fff" id="cubeone">
+      <ProductHeading
+        heading="Meet CubeOne: Our Automated Rubber Testing System"
+        sub="Designed and manufactured by LabsCubed, CubeOne is a compact, benchtop automated testing system built specifically for rubber and elastomer laboratories."
+      />
+      <div class="rbs-copy"><p>Discover its technical specifications, measurement technologies and available testing configurations.</p></div>
+      <div class="rbs-ctas"><Button variant="dark" href={CUBEONE}>Explore CubeOne</Button></div>
+    </ProductSection>
+
+    <!-- 07 — Lab assessment (dark band) -->
+    <ProductSection bg="#000" id="lab-assessment">
+      <ProductHeading
+        light
+        heading="Put Your Rubber Compounds to the Test"
+        sub="The best way to evaluate our rubber testing equipment is to see how it performs with your own compounds."
+      />
+      <div class="rbs-copy rbs-copy--light">
+        <p>Whether you work with different rubber formulations, non-standard specimens, or a combination of tensile and tear testing requirements, our team is here to help you find the right automated testing solution.</p>
+        <p>Through our free lab assessment, you can:</p>
+      </div>
+      <ul class="rbs-assess">
+        {assessment.map((x) => <li class="rbs-assess__item">{x}</li>)}
+      </ul>
+      <p class="rbs-closer">Let's find the right testing solution for your laboratory.</p>
+      <div class="rbs-ctas"><Button variant="primary" href={ASSESS}>Book Your Free Lab Assessment</Button></div>
+    </ProductSection>
+
+    <!-- 08 — FAQ -->
+    <div id="faq"><FAQ items={RUBBER_SOLUTIONS_FAQ_DATA} title="Frequently Asked Questions About Rubber Testing Equipment" badge="" /></div>
+
+    <!-- 09 — Closing CTA -->
+    <ProductCTA
+      heading="Have other questions about your rubber testing requirements?"
+      buttonLabel="Discuss Your Requirements with Our Team"
+    />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .rbs-h3 { margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--lc-ink); }
+  .rbs-copy { margin-top: 28px; max-width: 820px; display: grid; gap: 14px; }
+  .rbs-copy p { margin: 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
+  .rbs-copy--light p { color: rgba(255,255,255,0.6); }
+  .rbs-foot { margin: 20px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+  .rbs-ctas { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .rbs-two { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .rbs-three { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .rbs-card { padding: 32px; border-radius: 32px; background: var(--lc-gray-100); display: flex; flex-direction: column; }
+  .rbs-card--flat { background: #fff; box-shadow: var(--shadow-edge); }
+  .rbs-card__h3 { margin: 0; font-weight: 500; font-size: 24px; letter-spacing: -0.01em; color: var(--lc-ink); }
+  .rbs-card p { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+  .rbs-card .rbs-ctas { margin-top: auto; padding-top: 28px; }
+  .rbs-bullets { margin: 16px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
+
+  .rbs-box { margin-top: 40px; padding: 36px 40px; border-radius: 32px; background: #fff; box-shadow: var(--shadow-edge); }
+  .rbs-table-wrap { margin-top: 20px; overflow-x: auto; }
+  .rbs-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .rbs-table th, .rbs-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--lc-gray-100); color: var(--lc-ink); }
+  .rbs-table th { font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+
+  .rbs-band { margin-top: 40px; padding: 36px 40px; border-radius: 32px; background: #fff; box-shadow: var(--shadow-edge); display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .rbs-band > div { max-width: 760px; }
+  .rbs-band p { margin: 10px 0 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
+
+  .rbs-assess { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .rbs-assess__item { padding: 28px; border-radius: 24px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); font-size: 17px; line-height: 1.5; color: #fff; }
+  .rbs-closer { margin: 36px 0 0; font-weight: 600; font-size: 20px; color: #fff; }
+
+  @media (max-width: 1100px) {
+    .rbs-assess { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 960px) {
+    .rbs-two, .rbs-three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .rbs-assess { grid-template-columns: 1fr; }
+    .rbs-band, .rbs-box { padding: 26px; }
+    .rbs-card { padding: 24px; }
+  }
+</style>
