@@ -24,6 +24,7 @@ const mainLinks: [string, string][] = [
 const solutionLinks: [string, string][] = [
   ['Automated Materials Testing', '/solutions/automated-materials-testing'],
   ['Plastic Testing Solutions', '/solutions/plastic-testing'],
+  ['Tensile Testing Solutions', '/solutions/tensile-testing'],
   ['All solutions', '/solutions'],
 ];
 const resourceLinks: [string, string][] = [
