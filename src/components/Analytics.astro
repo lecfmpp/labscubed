@@ -3,7 +3,7 @@
 
    Webflow shipped (site custom code): gtag.js for Google Ads AW-795502390
    (send_page_view:false) + GA4 G-0SDTV20Z2H, LinkedIn Insight partner 2629122,
-   and brochure-form conversions. Until this component, every page that moved
+   brochure-form conversions, and the Leadfeeder tracker (Xbp1oaE2x5q8EdVj). Until this component, every page that moved
    off Webflow went untracked.
 
    Loading: `dataLayer`/`gtag` are defined inline right away so anything that
@@ -92,6 +92,12 @@
       if (loaded) return;
       loaded = true;
       add('https://www.googletagmanager.com/gtag/js?id=' + GA4);
+      // Leadfeeder (company-level visitor identification). Same tracker as the
+      // vendor snippet, loaded here so it is production-only and after `load`.
+      // Do NOT also publish the Leadfeeder GTM community template in
+      // GTM-KL66PTWT, or every visit is counted twice.
+      window.ldfdr = window.ldfdr || function () { (window.ldfdr._q = window.ldfdr._q || []).push([].slice.call(arguments)); };
+      add('https://sc.lfeeder.com/lftracker_v1_Xbp1oaE2x5q8EdVj.js');
       add('https://snap.licdn.com/li.lms-analytics/insight.min.js', function () {
         var q = window._lcLiQueue || [];
         window._lcLiQueue = [];
