@@ -277,6 +277,12 @@ const jsonLd = [
             <p class="sol-videos__body">{v.body}</p>
           </div>
         ))}
+        {/* TODO(media): swap this still for <VideoFacadeStatic id="…" /> once the approved CubeFlex video is on YouTube. */}
+        <div>
+          <div class="sol-videos__still"><img src={MEDIA + 'cubeflex-01.webp'} width="657" height="440" alt="CubeFlex automated tensile and flexural testing machine" loading="lazy" /></div>
+          <h3 class="sol-videos__h3">Plastic flexural testing with CubeFlex</h3>
+          <p class="sol-videos__body">See the automated flexural testing process, from specimen handling to test execution.</p>
+        </div>
       </div>
     </ProductSection>
 
@@ -502,7 +508,9 @@ const jsonLd = [
   .sol-textlink { display: inline-block; font-weight: 600; font-size: 15px; color: var(--lc-ink); text-decoration: none; }
   .sol-textlink:hover { text-decoration: underline; }
 
-  .sol-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+  .sol-videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+  .sol-videos__still { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .sol-videos__still img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .sol-videos :global(.lc-vf) { border-radius: 16px; overflow: hidden; }
   .sol-videos__h3 { margin: 22px 0 0; font-weight: 500; font-size: 22px; color: var(--lc-ink); }
   .sol-videos__body { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
