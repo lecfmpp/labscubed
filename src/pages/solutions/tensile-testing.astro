@@ -17,6 +17,10 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../islands/Nav.tsx';
 import Footer from '../../components/Footer.astro';
 import Button from '../../components/Button.astro';
+import SolutionLink from '../../components/product/SolutionLink.astro';
+import SolutionMedia from '../../components/product/SolutionMedia.astro';
+import SolutionSplit from '../../components/product/SolutionSplit.astro';
+import SolutionRail from '../../components/product/SolutionRail.astro';
 import ProductCrumbs from '../../components/product/ProductCrumbs.astro';
 import ProductHero from '../../components/product/ProductHero.astro';
 import ProductSection from '../../components/product/ProductSection.astro';
@@ -33,6 +37,8 @@ const description =
   'Explore automated tensile testing solutions for rubber and plastics. Discover advanced measurement technologies, testing capabilities and customizable procedures.';
 
 const MEDIA = '/assets/img/media/';
+const RES = '/assets/img/resources/';
+const RAIL_IDS = ['astm-d412-c', 'iso-37-2', 'astm-d638-i', 'astm-d638-ii', 'astm-d638-iv', 'iso-527-1a', 'iso-527-1b'];
 const ASSESS = '/get-a-quote';
 // TODO: point these at the product/solution pages once they exist
 // (CubeFlex product page, software section).
@@ -76,6 +82,13 @@ const properties = [
   'Tensile toughness',
 ];
 
+const measurementImg: [string, number, number][] = [
+  [RES + 'feature-thickness.webp', 500, 260],
+  [RES + 'step-mechanism.webp', 1200, 658],
+  [RES + 'feature-video-extensometer.webp', 500, 282],
+  [MEDIA + 'physical-extensometer.webp', 500, 260],
+  [MEDIA + 'crosshead.webp', 500, 260],
+];
 const measurement: [string, string][] = [
   ['Automated Specimen Dimension Measurement', 'Our systems automatically measure specimen thickness, with CubeTen and CubeFlex also providing automated width measurement. Laboratories can configure the number and location of measurement points along the specimen according to their testing procedures.'],
   ['Precision Force Measurement', 'All LabsCubed systems are equipped with Omega load cells, providing force measurement capacities of up to 1 kN for CubeOne and 10 kN for CubeTen and CubeFlex. These capacities accommodate a wide range of tensile testing requirements for rubber, elastomers, and plastics.'],
@@ -93,13 +106,14 @@ const standards: [string, string, string][] = [
   ['ISO 527-2', '1A, 1B', 'CubeTen / CubeFlex'],
 ];
 
-const systems: { name: string; sub: string; specs: string[]; label: string; href: string }[] = [
+const systems: { name: string; sub: string; specs: string[]; label: string; href: string; img: string; w: number; h: number }[] = [
   {
     name: 'CubeOne: Automated Tensile Testing for Rubber and Elastomers',
     sub: 'A dedicated automated tensile testing system for rubber and elastomer laboratories.',
     specs: ['Force capacity: up to 1 kN', 'Maximum elongation: up to 1,000%', 'Specimen capacity: 12 positions per standard tray, with partial loading supported', 'Automated thickness measurement', '4K video extensometer', 'Calibrated crosshead displacement measurement'],
     label: 'Explore CubeOne',
     href: CUBEONE,
+    img: MEDIA + 'machine-cubeone.webp', w: 2396, h: 900,
   },
   {
     name: 'CubeTen: Automated Tensile Testing for Plastics',
@@ -107,6 +121,7 @@ const systems: { name: string; sub: string; specs: string[]; label: string; href
     specs: ['Force capacity: up to 10 kN', 'Maximum elongation: up to 1,000%', 'Specimen capacity: 15 per tray', 'Automated thickness and width measurement', '4K video extensometer', 'Automated physical extensometer', 'Calibrated crosshead displacement measurement'],
     label: 'Explore CubeTen',
     href: CUBETEN,
+    img: MEDIA + 'machine-cubeten.webp', w: 1653, h: 900,
   },
   {
     name: 'CubeFlex: Automated Tensile Testing for Rigid and Semi-Rigid Plastics',
@@ -114,6 +129,7 @@ const systems: { name: string; sub: string; specs: string[]; label: string; href
     specs: ['Force capacity: up to 10 kN', 'Maximum elongation: up to 1,000%', 'Specimen capacity: 15 per tray', 'Automated thickness and width measurement', '4K video extensometer', 'Automated physical extensometer', 'Calibrated crosshead displacement measurement'],
     label: 'Explore CubeFlex',
     href: CUBEFLEX,
+    img: MEDIA + 'cubeflex-01.webp', w: 657, h: 440,
   },
 ];
 
@@ -183,6 +199,8 @@ const jsonLd = [
       primary={{ label: 'Book a Lab Assessment', href: ASSESS }}
     />
 
+    <SolutionRail ids={RAIL_IDS} label="Specimens our tensile systems test" />
+
     <!-- 02 — Sources of variation -->
     <ProductSection bg="#fff" id="testing-consistency">
       <ProductHeading
@@ -227,12 +245,13 @@ const jsonLd = [
         <h3 class="tns-h3">Supported Tensile Properties</h3>
         <ul class="tns-chips">{properties.map((p) => <li>{p}</li>)}</ul>
       </div>
-      <div class="tns-band" id="custom-calculations">
-        <div>
-          <h3 class="tns-h3">Customized Tensile Property Calculations</h3>
+      <div id="custom-calculations">
+        <SolutionSplit surface="white">
+          <h3>Customized Tensile Property Calculations</h3>
           <p>Your laboratory may require specific tensile properties or calculation methods beyond those defined by standard testing procedures.</p>
           <p>Our software team can configure additional property calculations according to your internal testing methodologies, material specifications, and evaluation criteria, allowing you to maintain your established calculation methods when transitioning to automated tensile testing.</p>
-        </div>
+          <Fragment slot="media"><SolutionMedia src={MEDIA + 'dashboard.webp'} alt="LabsCubed Portal showing a stress-strain curve and results table" width={1080} height={541} ratio="16 / 10" /></Fragment>
+        </SolutionSplit>
       </div>
     </ProductSection>
 
@@ -244,20 +263,20 @@ const jsonLd = [
       />
       <div class="tns-copy"><p>These technologies operate within the automated testing workflow according to the measurement parameters defined for each testing procedure.</p></div>
       <div class="tns-meas">
-        {measurement.map(([t, b]) => (
+        {measurement.map(([t, b], i) => (
           <div class="tns-meas__card">
+            <SolutionMedia src={measurementImg[i][0]} alt="" width={measurementImg[i][1]} height={measurementImg[i][2]} ratio="16 / 9" tone={i === 2 ? 'dark' : 'light'} />
             <h3 class="tns-meas__h3">{t}</h3>
             <p class="tns-meas__body">{b}</p>
           </div>
         ))}
       </div>
-      <div class="tns-band tns-band--white">
-        <div>
-          <h3 class="tns-h3">Configurable Measurement Methods</h3>
-          <ul class="tns-chips">{methods.map((m) => <li>{m}</li>)}</ul>
-          <p>Technicians select the required deformation measurement method when configuring their testing procedures. Once testing begins, the system automatically applies the specified measurement technology to each test.</p>
-        </div>
-      </div>
+      <SolutionSplit surface="gray" reverse>
+        <h3>Configurable Measurement Methods</h3>
+        <ul class="tns-chips">{methods.map((m) => <li>{m}</li>)}</ul>
+        <p>Technicians select the required deformation measurement method when configuring their testing procedures. Once testing begins, the system automatically applies the specified measurement technology to each test.</p>
+        <Fragment slot="media"><SolutionMedia src={RES + 'step-configure-ui.webp'} alt="Selecting the measurement method in the LabsCubed software" width={1200} height={655} ratio="16 / 10" /></Fragment>
+      </SolutionSplit>
     </ProductSection>
 
     <!-- 05 — Materials -->
@@ -268,16 +287,18 @@ const jsonLd = [
       />
       <div class="tns-two">
         <article class="tns-card">
+          <SolutionMedia src="/assets/img/assessment/ind-rubber.webp" alt="" width={520} height={520} ratio="16 / 9" />
           <h3 class="tns-card__h3">Tensile Testing for Rubber and Elastomers</h3>
           <p>CubeOne accommodates common natural and synthetic rubber and elastomer families, including NR, SBR, EPDM, NBR, silicone rubber, CR, and FKM.</p>
           <p>Different compounds with varying mechanical characteristics can be tested within a single specimen tray, providing greater flexibility for formulation development, material comparison, and batch validation.</p>
-          <div class="tns-ctas"><Button variant="dark" href={RUBBER}>Explore Rubber Testing Solutions</Button></div>
+          <div class="tns-ctas"><SolutionLink href={RUBBER}>Explore Rubber Testing Solutions</SolutionLink></div>
         </article>
         <article class="tns-card">
+          <SolutionMedia src="/assets/img/assessment/ind-plastics.webp" alt="" width={520} height={520} ratio="16 / 9" />
           <h3 class="tns-card__h3">Tensile Testing for Plastics</h3>
           <p>CubeTen and CubeFlex accommodate a wide range of plastic materials with varying stiffness, tensile strength, and deformation characteristics.</p>
           <p>Laboratories can test different plastic compounds within a single tray, supporting comparative material evaluation, formulation development, and production quality control.</p>
-          <div class="tns-ctas"><Button variant="dark" href={PLASTIC}>Explore Plastic Testing Solutions</Button></div>
+          <div class="tns-ctas"><SolutionLink href={PLASTIC}>Explore Plastic Testing Solutions</SolutionLink></div>
         </article>
       </div>
       <div class="tns-band tns-band--white">
@@ -285,7 +306,7 @@ const jsonLd = [
           <h3 class="tns-h3">Have Specific Material or Specimen Requirements?</h3>
           <p>Our engineering team can evaluate your requirements and explore customization possibilities.</p>
         </div>
-        <Button variant="dark" href={ASSESS}>Book a Lab Assessment</Button>
+        <SolutionLink href={ASSESS}>Book a Lab Assessment</SolutionLink>
       </div>
     </ProductSection>
 
@@ -308,13 +329,14 @@ const jsonLd = [
         </div>
         <p class="tns-foot">Applicable DIN and JIS tensile testing standards are also supported by CubeTen and CubeFlex.</p>
       </div>
-      <div class="tns-band" id="custom-specimens">
-        <div>
-          <h3 class="tns-h3">Beyond Standard Specimen Geometries</h3>
+      <div id="custom-specimens">
+        <SolutionSplit surface="white" reverse>
+          <h3>Beyond Standard Specimen Geometries</h3>
           <p>Working with non-standard specimen shapes, dimensions, or modified testing methods?</p>
           <p>Our engineering team can evaluate your specimens and testing protocols to determine compatibility and explore customized configurations where required.</p>
-        </div>
-        <Button variant="dark" href={ASSESS}>Discuss Your Specimen and Testing Requirements</Button>
+          <SolutionLink href={ASSESS}>Discuss Your Specimen and Testing Requirements</SolutionLink>
+          <Fragment slot="media"><SolutionMedia src={MEDIA + 'step1-load-samples-poster.webp'} alt="Loading a specimen onto the tray" width={312} height={176} ratio="16 / 10" /></Fragment>
+        </SolutionSplit>
       </div>
     </ProductSection>
 
@@ -328,10 +350,11 @@ const jsonLd = [
       <div class="tns-sys">
         {systems.map((s) => (
           <article class="tns-card tns-card--sys">
+            <SolutionMedia src={s.img} alt="" width={s.w} height={s.h} ratio="16 / 9" tone="dark" fit={s.name.startsWith('CubeFlex') ? 'contain' : 'cover'} />
             <h3 class="tns-card__h3">{s.name}</h3>
             <p>{s.sub}</p>
             <ul class="tns-bullets">{s.specs.map((x) => <li>{x}</li>)}</ul>
-            <div class="tns-ctas"><Button variant="dark" href={s.href}>{s.label}</Button></div>
+            <div class="tns-ctas"><SolutionLink href={s.href}>{s.label}</SolutionLink></div>
           </article>
         ))}
       </div>
@@ -340,7 +363,7 @@ const jsonLd = [
           <h3 class="tns-h3">Not Sure Which Tensile Testing System Is Right for Your Laboratory?</h3>
           <p>Our team can help you identify the most suitable tensile testing system based on your materials, technical requirements, and testing volumes.</p>
         </div>
-        <Button variant="dark" href={ASSESS}>Book a Free Lab Assessment</Button>
+        <SolutionLink href={ASSESS}>Book a Free Lab Assessment</SolutionLink>
       </div>
     </ProductSection>
 
@@ -359,13 +382,12 @@ const jsonLd = [
           </div>
         ))}
       </div>
-      <div class="tns-band">
-        <div>
-          <h3 class="tns-h3">Work Within Your Existing Software Environment</h3>
-          <p>LabsCubed systems support integration with your existing laboratory software, allowing you to continue working within your preferred data management environment.</p>
-        </div>
-        <Button variant="dark" href={SOFTWARE}>Explore Our Software and Data Management Capabilities</Button>
-      </div>
+      <SolutionSplit surface="gray">
+        <h3>Work Within Your Existing Software Environment</h3>
+        <p>LabsCubed systems support integration with your existing laboratory software, allowing you to continue working within your preferred data management environment.</p>
+        <SolutionLink href={SOFTWARE}>Explore Our Software and Data Management Capabilities</SolutionLink>
+        <Fragment slot="media"><SolutionMedia src={RES + 'step-results-dashboard.webp'} alt="LabsCubed software on the CubeTen touchscreen" width={1200} height={651} ratio="16 / 10" /></Fragment>
+      </SolutionSplit>
     </ProductSection>
 
     <!-- 09 — Demonstrations -->
@@ -427,7 +449,7 @@ const jsonLd = [
   .tns-statband { margin-top: 48px; padding: 40px; border-radius: 32px; background: var(--lc-gray-100); }
   .tns-stats { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .tns-stat { padding: 24px; border-radius: 20px; background: #fff; box-shadow: var(--shadow-edge); }
-  .tns-stat__n { font-weight: 700; font-size: 48px; letter-spacing: -0.03em; line-height: 1; color: var(--lc-ink); }
+  .tns-stat__n { font-weight: 700; font-size: 64px; letter-spacing: -0.03em; line-height: 1; color: var(--lc-ink); }
   .tns-stat__l { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
 
   .tns-box { margin-top: 40px; padding: 36px 40px; border-radius: 32px; background: #fff; box-shadow: var(--shadow-edge); }
@@ -440,8 +462,13 @@ const jsonLd = [
   .tns-band p { margin: 10px 0 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
   .tns-band .tns-chips { margin-bottom: 4px; }
 
-  .tns-meas { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .tns-meas__card { padding: 32px; border-radius: 24px; background: var(--lc-gray-100); }
+  .tns-meas { margin-top: 40px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+  .tns-meas__card { grid-column: span 2; }
+  .tns-meas__card:nth-child(-n+2) { grid-column: span 3; }
+  .tns-meas__card { padding: 20px 20px 32px; border-radius: 24px; background: var(--lc-gray-100); }
+  .tns-meas__card > :global(h3), .tns-meas__card > :global(p) { padding: 0 12px; }
+  .tns-meas__card :global(.sol-media) { margin-bottom: 22px; }
+  .tns-card :global(.sol-media) { margin-bottom: 24px; }
   .tns-meas__h3 { margin: 0; font-weight: 500; font-size: 21px; letter-spacing: -0.01em; color: var(--lc-ink); }
   .tns-meas__body { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
 
@@ -468,7 +495,9 @@ const jsonLd = [
 
   @media (max-width: 1100px) {
     .tns-var, .tns-stats, .tns-assess { grid-template-columns: 1fr 1fr; }
-    .tns-sys, .tns-meas { grid-template-columns: 1fr 1fr; }
+    .tns-sys { grid-template-columns: 1fr 1fr; }
+    .tns-meas { grid-template-columns: 1fr 1fr; }
+    .tns-meas__card, .tns-meas__card:nth-child(-n+2) { grid-column: auto; }
   }
   @media (max-width: 960px) {
     .tns-two, .tns-sys, .tns-meas { grid-template-columns: 1fr; }

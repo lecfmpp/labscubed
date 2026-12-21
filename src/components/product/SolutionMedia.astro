@@ -1,0 +1,26 @@
+---
+// SolutionMedia — a rounded image tile for the Solutions pages. Uses images
+// that already exist on the product pages (machine renders, step photos,
+// dashboard shots). `dark` suits the black machine renders, `light` suits
+// screenshots and photos.
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  ratio?: string;
+  fit?: 'cover' | 'contain';
+  tone?: 'dark' | 'light';
+}
+const { src, alt, width, height, ratio = '16 / 10', fit = 'cover', tone = 'light' } = Astro.props;
+---
+<div class:list={['sol-media', `sol-media--${tone}`]} style={`aspect-ratio:${ratio}`}>
+  <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={`object-fit:${fit}`} />
+</div>
+
+<style>
+  .sol-media { border-radius: 24px; overflow: hidden; width: 100%; }
+  .sol-media--dark { background: #000; }
+  .sol-media--light { background: var(--lc-gray-100); }
+  .sol-media img { display: block; width: 100%; height: 100%; }
+</style>

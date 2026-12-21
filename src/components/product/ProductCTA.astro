@@ -48,11 +48,11 @@ const { heading, sub, quoteHref = '/get-a-quote', buttonLabel = 'Get a Quote' } 
   .pp-cta__btn { display: inline-flex; align-items: center; height: 45px; background: var(--lc-teal); border-radius: 43px; border: none; cursor: pointer; padding: 0 4px 0 22px; flex: none; font: inherit; }
   .pp-cta__label { font-weight: 500; font-size: 14px; color: #000; }
   .pp-cta__circle { width: 38px; height: 38px; border-radius: 50%; background: #000; display: inline-flex; align-items: center; justify-content: center; margin-left: 12px; }
-  /* Stacked: the input keeps the full width (and its placeholder stays readable)
-     when the button label is long, and on phones. */
-  .pp-cta__form--stack { flex-direction: column; align-items: stretch; height: auto; gap: 8px; width: 460px; border-radius: 32px; }
-  .pp-cta__form--stack .pp-cta__input { height: 45px; flex: none; }
-  .pp-cta__form--stack .pp-cta__btn { justify-content: center; height: auto; min-height: 45px; }
+  /* Long labels: the field is its own pill and the button sits below it at its
+     natural width, so neither is squeezed and the placeholder stays readable. */
+  .pp-cta__form--stack { flex-direction: column; align-items: center; height: auto; gap: 14px; width: 460px; padding: 0; background: transparent; border-radius: 0; }
+  .pp-cta__form--stack .pp-cta__input { width: 100%; height: 56px; flex: none; background: var(--lc-gray-100); border-radius: 1000px; padding: 0 24px; box-sizing: border-box; }
+  .pp-cta__form--stack .pp-cta__btn { justify-content: center; height: 49px; padding: 0 5px 0 26px; }
   @media (max-width: 760px) {
     .pp-cta__form { flex-direction: column; align-items: stretch; height: auto; gap: 8px; border-radius: 32px; }
     .pp-cta__input { height: 45px; flex: none; }

@@ -1,0 +1,21 @@
+---
+// SolutionRail — the black specimen strip the product pages carry under their
+// hero (same SpecimenRail block, same label treatment), for the Solutions pages.
+import SpecimenRail from '../SpecimenRail.astro';
+interface Props { ids: string[]; label: string; href?: string; }
+const { ids, label, href = '#testing-standards' } = Astro.props;
+---
+<section class="sol-rail" aria-label={label}>
+  <div class="sol-rail__label">{label}</div>
+  <SpecimenRail ids={ids} href={href} />
+</section>
+
+<style>
+  .sol-rail { background: #000; color: #fff; }
+  .sol-rail__label { max-width: 1312px; margin: 0 auto; padding: 24px 64px 20px; box-sizing: border-box; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .sol-rail :global(.hero-rail-outer) { padding-bottom: 110px; }
+  @media (max-width: 760px) {
+    .sol-rail__label { padding: 16px 20px; }
+    .sol-rail :global(.hero-rail-outer) { padding-bottom: 64px; }
+  }
+</style>
