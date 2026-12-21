@@ -6,7 +6,7 @@ import Button from '../Button.astro';
 import VideoFacadeStatic from './VideoFacadeStatic.astro';
 
 interface Props {
-  eyebrow: string;
+  eyebrow?: string;
   heading: string;
   sub: string;
   sub2?: string;
@@ -22,7 +22,7 @@ const { eyebrow, heading, sub, sub2, videoId, videoTitle = '', img, primary, sec
 <section class="pp-hero">
   <span class="pp-hero__glow" aria-hidden="true"></span>
   <div class="pp-hero__inner">
-    <div class="pp-hero__eyebrow">{eyebrow}</div>
+    {eyebrow && <div class="pp-hero__eyebrow">{eyebrow}</div>}
     <h1 class="pp-hero__h1">{heading}</h1>
     <p class="pp-hero__sub">{sub}</p>
     {sub2 && <p class="pp-hero__sub pp-hero__sub--2">{sub2}</p>}
