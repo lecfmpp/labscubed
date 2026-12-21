@@ -26,6 +26,7 @@ const solutionLinks: [string, string][] = [
   ['Rubber Testing Solutions', '/solutions/rubber-testing'],
   ['Plastic Testing Solutions', '/solutions/plastic-testing'],
   ['Tensile Testing Solutions', '/solutions/tensile-testing'],
+  ['Flexural Testing Solutions', '/solutions/flexural-testing'],
   ['All solutions', '/solutions'],
 ];
 const resourceLinks: [string, string][] = [
