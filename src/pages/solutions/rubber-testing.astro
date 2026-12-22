@@ -23,6 +23,7 @@ import Footer from '../../components/Footer.astro';
 import Button from '../../components/Button.astro';
 import SolutionLink from '../../components/product/SolutionLink.astro';
 import SolutionMedia from '../../components/product/SolutionMedia.astro';
+import VideoFacadeStatic from '../../components/product/VideoFacadeStatic.astro';
 import SolutionSplit from '../../components/product/SolutionSplit.astro';
 import SolutionRail from '../../components/product/SolutionRail.astro';
 import SolutionIcon from '../../components/product/SolutionIcon.astro';
@@ -167,6 +168,7 @@ const jsonLd = [
         </article>
       </div>
       <div class="rbs-copy"><p>Both testing methods are integrated into the same automated testing workflow, allowing laboratories to address different material evaluation requirements using a single system with a compatible hardware configuration.</p></div>
+      <div class="rbs-video"><VideoFacadeStatic id="1b9kQpRaamY" title="Automated Elastomer Testing Capabilities" /></div>
     </ProductSection>
 
     <!-- 03 — Mixed batch -->
@@ -206,7 +208,7 @@ const jsonLd = [
       <SolutionSplit>
         <p>Our intelligent gripping technology minimizes the need for manual gripping adjustments and improvised solutions, such as sandpaper, helping laboratories evaluate different rubber formulations within a consistent testing workflow.</p>
         <SolutionLink href={TENSILE_VARIATION}>Explore How We Address Testing Variation</SolutionLink>
-        <Fragment slot="media"><SolutionMedia src={SOL + 'cubeone-loading-rubber-specimens.webp'} alt="Loading a tray of rubber specimens into CubeOne" width={1080} height={580} ratio="16 / 10" tone="dark" /></Fragment>
+        <Fragment slot="media"><div class="rbs-video"><VideoFacadeStatic id="90NrLQAyQ90" title="No More Sample Slippage!" /></div></Fragment>
       </SolutionSplit>
     </ProductSection>
 
@@ -283,6 +285,7 @@ const jsonLd = [
 </Base>
 
 <style>
+  .rbs-video { max-width: 760px; margin: 24px auto 0; border-radius: 24px; overflow: hidden; width: 100%; }
   .rbs-h3 { margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--lc-ink); }
   .rbs-copy { margin-top: 28px; max-width: 820px; display: grid; gap: 14px; }
   .rbs-copy p { margin: 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
