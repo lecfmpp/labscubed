@@ -264,7 +264,7 @@ export const WEBINARS = {
       "What clean data means in a testing lab, and why AI depends on it",
       "Centralised data, QR/barcode scanning and LIMS integration",
       "A three-step path to Industry 4.0 for a testing lab",
-      "A first look at CubeFlex — flexure and tensile testing on one instrument",
+      "A first look at CubeFlex, in development: flexure and tensile testing on one instrument",
     ],
     audienceIntro:
       "Lab and engineering leaders weighing up automation, data and AI for their testing operation.",

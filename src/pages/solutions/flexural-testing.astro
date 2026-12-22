@@ -34,7 +34,7 @@ import { SITE_URL } from '../../site.mjs';
 const canonical = `${SITE_URL}/solutions/flexural-testing`;
 const title = 'Automated Flexural Testing Solutions | LabsCubed';
 const description =
-  'Automate flexural testing for plastics and polymer composites with CubeFlex, combining tensile and flexural testing in one system. Book a free lab assessment.';
+  'Automated flexural testing for plastics and composites with CubeFlex, a tensile and flexural system in development. Book a free lab assessment.';
 
 const ASSESS = '/get-a-quote';
 // TODO: /testing-equipment/cubeflex is not built.
@@ -59,7 +59,7 @@ const properties: [string, string[]][] = [
 ];
 
 const measurement: [string, string][] = [
-  ['Automated Specimen Dimension Measurement', 'CubeFlex incorporates automated thickness and width measurement, providing essential geometric inputs for flexural stress and modulus calculations.'],
+  ['Automated Specimen Dimension Measurement', 'CubeFlex, in development, is designed to incorporate automated thickness and width measurement, providing essential geometric inputs for flexural stress and modulus calculations.'],
   ['Precision Force Measurement', 'An integrated Omega load cell measures the force applied during testing, providing the force data required for flexural property calculations.'],
   ['Displacement and Deformation Measurement', 'Calibrated crosshead displacement measurement records machine movement during testing. Deformation data obtained according to the selected testing procedure support the calculation of flexural strain and modulus.'],
 ];
@@ -78,15 +78,15 @@ const standards: { h: string; sub: string; items: [string, string][] }[] = [
 ];
 
 const cubeflex: [string, string][] = [
-  ['Fully Automated 2-in-1 Testing', 'Automate specimen handling and test execution for both tensile and flexural testing within a single workflow.'],
-  ['Zero-Touch Test Changeover', 'Transition automatically between compatible tensile and flexural tests without manually swapping grips or fixtures, reducing setup interruptions between testing methods.'],
+  ['Fully Automated 2-in-1 Testing', 'Designed to automate specimen handling and test execution for both tensile and flexural testing within a single workflow.'],
+  ['Zero-Touch Test Changeover', 'Designed to transition automatically between compatible tensile and flexural tests without manually swapping grips or fixtures, reducing setup interruptions between testing methods.'],
 ];
 
 const assessment: [string, string][] = [
   ['Review Your Flexural Testing Requirements', 'Arrange testing of your own specimens with our team and review the results.'],
   ['Evaluate Specimen Compatibility', 'Review your materials, specimen dimensions and testing configuration.'],
   ['Test Your Own Materials', 'Discuss testing your own specimens and reviewing the results with our team.'],
-  ['Assess Your Combined Testing Workflow', 'Explore how tensile and flexural testing can be consolidated within one system.'],
+  ['Assess Your Combined Testing Workflow', 'Explore how tensile and flexural testing could be consolidated within one system.'],
 ];
 
 const MEDIA = '/assets/img/media/';
@@ -146,13 +146,13 @@ const jsonLd = [
     <ProductHero
       heading="Automated Flexural Testing Solutions for Plastics"
       sub="Evaluate how your materials respond to bending loads through automated flexural testing, from flexural strength and stiffness to deformation behaviour."
-      sub2="With CubeFlex, LabsCubed brings tensile and flexural testing together in one automated system, helping laboratories standardize their testing procedures and streamline material characterization."
-      img={{ src: '/assets/img/media/cubeflex-01.webp', alt: 'CubeFlex automated tensile and flexural testing system', width: 657, height: 440 }}
+      sub2="With CubeFlex, now in development, LabsCubed aims to bring tensile and flexural testing together in one automated system, to help laboratories standardize their testing procedures and streamline material characterization."
+      img={{ src: '/assets/img/media/cubeflex-01.webp', alt: 'Rendering of CubeFlex, a tensile and flexural testing system in development', width: 657, height: 440 }}
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
       secondary={{ label: 'Explore CubeFlex', href: CUBEFLEX }}
     />
 
-    <SolutionRail ids={RAIL_IDS} label="Specimens CubeFlex tests" href="#flexural-testing-standards" />
+    <SolutionRail ids={RAIL_IDS} label="Specimens CubeFlex is designed to test" href="#flexural-testing-standards" />
 
     <!-- 02 — Variation -->
     <ProductSection bg="#fff" id="flexural-testing-variation">
@@ -178,7 +178,7 @@ const jsonLd = [
     <ProductSection bg="var(--lc-gray-100)" id="flexural-properties">
       <ProductHeading
         heading="Evaluate the Flexural Properties That Matter"
-        sub="From stiffness and resistance to bending to deformation and failure behaviour, CubeFlex automates the calculation of flexural properties according to your selected testing procedure."
+        sub="From stiffness and resistance to bending to deformation and failure behaviour, CubeFlex, in development, is designed to automate the calculation of flexural properties according to your selected testing procedure."
       />
       <div class="fxs-grid fxs-grid--3">
         {properties.map(([t, items]) => (
@@ -201,7 +201,7 @@ const jsonLd = [
     <ProductSection bg="#fff" id="measurement-technologies">
       <ProductHeading
         heading="Measurement Technologies for Reliable Flexural Testing"
-        sub="Reliable flexural property calculations depend on accurate specimen dimensions, defined test geometry, applied force and deformation data. CubeFlex combines automated measurement technologies with software-based material property calculations."
+        sub="Reliable flexural property calculations depend on accurate specimen dimensions, defined test geometry, applied force and deformation data. CubeFlex, in development, is designed to combine automated measurement technologies with software-based material property calculations."
       />
       <div class="fxs-grid fxs-grid--3">
         {measurement.map(([t, b], i) => (
@@ -242,10 +242,10 @@ const jsonLd = [
     <!-- 06 — Meet CubeFlex -->
     <ProductSection bg="#fff" id="cubeflex">
       <ProductHeading
-        heading="Meet CubeFlex — Tensile and Flexural Testing in One System"
-        sub="CubeFlex brings automated tensile and flexural testing together in one compact benchtop system, simplifying equipment requirements for laboratories that perform both testing methods."
+        heading="CubeFlex (In Development) — Tensile and Flexural Testing in One System"
+        sub="CubeFlex is in development. It is designed to bring automated tensile and flexural testing together in one compact benchtop system, simplifying equipment requirements for laboratories that perform both testing methods."
       />
-      <div class="fxs-wide"><SolutionMedia src={MEDIA + 'cubeflex-01.webp'} alt="CubeFlex automated tensile and flexural testing system" width={657} height={440} ratio="21 / 9" tone="dark" fit="contain" /></div>
+      <div class="fxs-wide"><SolutionMedia src={MEDIA + 'cubeflex-01.webp'} alt="Rendering of CubeFlex, a tensile and flexural testing system in development" width={657} height={440} ratio="21 / 9" tone="dark" fit="contain" /></div>
       <div class="fxs-two">
         {cubeflex.map(([t, b]) => (
           <div class="fxs-card">
@@ -265,7 +265,7 @@ const jsonLd = [
       <ProductHeading
         light
         heading="Put Your Materials to the Test"
-        sub="Explore how automated flexural testing can fit your laboratory. Through our free lab assessment, our team helps you evaluate CubeFlex based on your materials, testing procedures and workflow requirements."
+        sub="Explore how automated flexural testing can fit your laboratory. Through our free lab assessment, our team helps you assess how CubeFlex, in development, could fit your materials, testing procedures and workflow requirements."
       />
       <ol class="fxs-assess">
         {assessment.map(([t, b]) => (
