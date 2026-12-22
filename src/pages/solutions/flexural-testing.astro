@@ -6,9 +6,11 @@
    verbatim. Same framework and components as /solutions/plastic-testing;
    nothing outside the doc is added.
 
-   Doc items not rendered because they have no destination or label yet:
-   - hero "Explore CubeFlex" (listed in the link table, not in the copy)
-   - the contextual "Tensile testing" and "Automatic test changeover" links
+   The doc's link table gives "Tensile testing" (section 6) and "Automatic test
+   changeover" (FAQ) as contextual links whose anchor text is not in the copy,
+   so each is a standalone text link next to the relevant content.
+   The portal screenshot (section 3) is still a rubber tensile test: no
+   flexural portal screenshot exists yet.
    Standards are plain text (the doc points them at future Knowledge Hub
    pages). The CubeFlex product page does not exist yet, so CubeFlex links
    go to the Automated Materials Testing page anchor. */
@@ -38,6 +40,7 @@ const ASSESS = '/get-a-quote';
 // TODO: /testing-equipment/cubeflex is not built.
 const CUBEFLEX = '/solutions/automated-materials-testing#cubeflex';
 const PLASTIC = '/solutions/plastic-testing#plastic-materials';
+const TENSILE = '/solutions/tensile-testing';
 
 const variation: [string, string][] = [
   ['Specimen Dimensions', 'Variations or errors in width and thickness measurements can affect calculated flexural properties, particularly strength and modulus.'],
@@ -87,13 +90,13 @@ const assessment: [string, string][] = [
 ];
 
 const MEDIA = '/assets/img/media/';
-const measurementImg: [string, number, number][] = [
-  ['/assets/img/resources/feature-thickness.webp', 500, 260],
-  ['/assets/img/resources/step-mechanism.webp', 1200, 658],
-  ['/assets/img/resources/feature-video-extensometer.webp', 500, 282],
+const measurementImg: [string, number, number, string][] = [
+  ['/assets/img/resources/feature-thickness.webp', 500, 260, 'Rendering of the automated specimen thickness and width measurement assembly'],
+  ['/assets/img/resources/step-mechanism.webp', 1200, 658, 'Close-up of the grips and load train inside a LabsCubed testing machine'],
+  ['/assets/img/resources/feature-crosshead.webp', 500, 260, 'Rendering of the motor-driven crosshead assembly used for displacement measurement'],
 ];
 const RES = '/assets/img/resources/';
-const IMG = '/assets/img/';
+const SOL = '/assets/img/solutions/';
 const RAIL_IDS = ['astm-d790', 'iso-178'];
 
 const jsonLd = [
@@ -130,7 +133,7 @@ const jsonLd = [
   description={description}
   canonical={canonical}
   ogType="website"
-  ogImage={`${SITE_URL}/assets/img/media/cubeflex-01.webp`}
+  ogImage={`${SITE_URL}/assets/img/solutions/og-flexural-testing.webp`}
   jsonLd={jsonLd}
   preloadHero={false}
   preloadImage="/assets/img/media/cubeflex-01.webp"
@@ -146,9 +149,10 @@ const jsonLd = [
       sub2="With CubeFlex, LabsCubed brings tensile and flexural testing together in one automated system, helping laboratories standardize their testing procedures and streamline material characterization."
       img={{ src: '/assets/img/media/cubeflex-01.webp', alt: 'CubeFlex automated tensile and flexural testing system', width: 657, height: 440 }}
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
+      secondary={{ label: 'Explore CubeFlex', href: CUBEFLEX }}
     />
 
-    <SolutionRail ids={RAIL_IDS} label="Specimens CubeFlex tests" />
+    <SolutionRail ids={RAIL_IDS} label="Specimens CubeFlex tests" href="#flexural-testing-standards" />
 
     <!-- 02 — Variation -->
     <ProductSection bg="#fff" id="flexural-testing-variation">
@@ -166,7 +170,7 @@ const jsonLd = [
       </div>
       <SolutionSplit reverse>
         <p>Automating and standardizing the testing workflow helps reduce opportunities for operator-dependent variation and establish more consistent testing conditions.</p>
-        <Fragment slot="media"><SolutionMedia src={IMG + 'assessment/test-flexural.webp'} alt="Specimen in the CubeFlex test fixture" width={520} height={520} ratio="4 / 3" /></Fragment>
+        <Fragment slot="media"><SolutionMedia src={SOL + 'cubeflex-three-point-bending-render.webp'} alt="Rendering of a flat specimen bending between the CubeFlex three-point flexure rollers" width={775} height={486} ratio="16 / 10" /></Fragment>
       </SolutionSplit>
     </ProductSection>
 
@@ -188,7 +192,7 @@ const jsonLd = [
         <SolutionSplit surface="white">
           <h3>Revisit Your Results Without Repeating the Test</h3>
           <p>Recalculate applicable flexural properties after testing using the original measurement data, where the required data are available.</p>
-          <Fragment slot="media"><SolutionMedia src={MEDIA + 'dashboard.webp'} alt="LabsCubed Portal showing a stress-strain curve and results table" width={1080} height={541} ratio="16 / 10" /></Fragment>
+          <Fragment slot="media"><SolutionMedia src={MEDIA + 'dashboard.webp'} alt="LabsCubed Portal results view with stress-strain curves and a results table, shown with a rubber tensile test" width={1080} height={541} ratio="16 / 10" /></Fragment>
         </SolutionSplit>
       </div>
     </ProductSection>
@@ -202,7 +206,7 @@ const jsonLd = [
       <div class="fxs-grid fxs-grid--3">
         {measurement.map(([t, b], i) => (
           <div class="fxs-card">
-            <SolutionMedia src={measurementImg[i % measurementImg.length][0]} alt="" width={measurementImg[i % measurementImg.length][1]} height={measurementImg[i % measurementImg.length][2]} ratio="16 / 9" />
+            <SolutionMedia src={measurementImg[i % measurementImg.length][0]} alt={measurementImg[i % measurementImg.length][3]} width={measurementImg[i % measurementImg.length][1]} height={measurementImg[i % measurementImg.length][2]} ratio="16 / 9" />
             <h3 class="fxs-card__h3">{t}</h3>
             <p class="fxs-card__body">{b}</p>
           </div>
@@ -250,7 +254,10 @@ const jsonLd = [
           </div>
         ))}
       </div>
-      <div class="fxs-ctas"><SolutionLink href={CUBEFLEX}>Explore CubeFlex</SolutionLink></div>
+      <div class="fxs-ctas">
+        <SolutionLink href={CUBEFLEX}>Explore CubeFlex</SolutionLink>
+        <SolutionLink href={TENSILE}>Tensile testing</SolutionLink>
+      </div>
     </ProductSection>
 
     <!-- 07 — Lab assessment (dark band) -->
@@ -269,10 +276,11 @@ const jsonLd = [
         ))}
       </ol>
       <div class="fxs-ctas"><Button variant="primary" href={ASSESS}>Book Your Free Lab Assessment</Button></div>
+      <div class="fxs-wide"><SolutionMedia src={SOL + 'cubeflex-in-lab-render.webp'} alt="Rendering of CubeFlex on a bench in a laboratory" width={1600} height={900} ratio="16 / 9" tone="dark" /></div>
     </ProductSection>
 
     <!-- 08 — FAQ -->
-    <div id="faq"><FAQ items={FLEXURAL_SOLUTIONS_FAQ_DATA} title="Frequently Asked Questions About Automated Flexural Testing" badge="" /></div>
+    <div id="faq"><FAQ items={FLEXURAL_SOLUTIONS_FAQ_DATA} title="Frequently Asked Questions About Automated Flexural Testing" badge="" links={{ 2: { label: 'Automatic test changeover', href: CUBEFLEX } }} /></div>
 
     <!-- 09 — Closing CTA -->
     <ProductCTA
@@ -287,7 +295,7 @@ const jsonLd = [
   .fxs-h3 { margin: 0; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--lc-ink); }
   .fxs-copy { margin-top: 28px; max-width: 820px; }
   .fxs-copy p { margin: 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
-  .fxs-ctas { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .fxs-ctas { margin-top: 36px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 
   .fxs-grid { margin-top: 48px; display: grid; gap: 24px; }
   .fxs-grid--4 { grid-template-columns: repeat(4, 1fr); }

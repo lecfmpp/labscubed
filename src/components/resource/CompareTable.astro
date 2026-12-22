@@ -2,14 +2,14 @@
 // CompareTable — feature-row comparison table, one column per option (e.g.
 // "Dogbone vs. ring specimens"). First cell of each row is the feature
 // label; the rest are per-column values.
-interface Props { columns: string[]; rows: string[][] }
-const { columns, rows } = Astro.props;
+interface Props { columns: string[]; rows: string[][]; corner?: string }
+const { columns, rows, corner } = Astro.props;
 ---
 <div class="rs-compare">
   <table class="rs-compare__table">
     <thead>
       <tr>
-        <th></th>
+        <th>{corner}</th>
         {columns.map((c) => <th>{c}</th>)}
       </tr>
     </thead>

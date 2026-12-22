@@ -1,0 +1,34 @@
+---
+// SolutionSpecimens — specimen silhouettes drawn from the same geometry data as
+// the specimen rail (src/lib/samples.tsx), to relative scale within a group.
+import { getSample, Sample } from '../../lib/samples';
+interface Props { groups: string[][]; }
+const { groups } = Astro.props;
+const rows = groups.map((ids) => {
+  const items = ids.map((id) => getSample(id));
+  const max = Math.max(...items.map((s) => s.geom.LO));
+  return items.map((s) => ({ s, w: `${Math.round((s.geom.LO / max) * 100)}%` }));
+});
+---
+<div class="sol-spec">
+  {rows.map((row) => (
+    <ul class="sol-spec__group">
+      {row.map(({ s, w }) => (
+        <li class="sol-spec__item">
+          <div class="sol-spec__art" style={`width:${w}`} role="img" aria-label={`${s.standard} ${s.name} ${s.testType.toLowerCase()} specimen geometry`}>
+            <Sample spec={s} variant="fill" tone="light" style={{ width: '100%', height: 'auto', display: 'block' }} />
+          </div>
+          <span class="sol-spec__label">{s.standard} · {s.name}</span>
+        </li>
+      ))}
+    </ul>
+  ))}
+</div>
+
+<style>
+  .sol-spec { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .sol-spec__group { margin: 0; padding: 32px; list-style: none; border-radius: 32px; background: var(--lc-gray-100); display: grid; align-content: center; gap: 24px; }
+  .sol-spec__item { display: grid; justify-items: center; gap: 10px; }
+  .sol-spec__art { max-width: 260px; }
+  .sol-spec__label { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+</style>

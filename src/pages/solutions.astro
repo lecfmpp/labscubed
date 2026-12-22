@@ -1,6 +1,6 @@
 ---
 /* Materials Testing Solutions (/solutions) — rebuilt from Mo'min's "Solutions"
-   content doc (version of Dec 17 2026), section by section:
+   content doc (re-checked Dec 22 2026), section by section:
    hero → find the right solution → navigation + standards → workflow →
    demo videos → why automate → portal → support → lab assessment →
    (the page's one gated asset) → FAQ.
@@ -32,6 +32,7 @@ const description =
   'Explore LabsCubed materials testing solutions for rubber and plastics, including automated tensile, tear, and flexural testing tailored to your laboratory.';
 
 const MEDIA = '/assets/img/media/';
+const SOL = '/assets/img/solutions/';
 const ASSESS = '/get-a-quote';
 
 // Doc target → closest live page for now.
@@ -48,32 +49,32 @@ const LINKS = {
 
 const machines = [
   {
-    name: 'CubeOne', tag: 'Rubber & elastomers', method: 'Automated tensile and tear testing',
+    name: 'CubeOne', tag: 'Rubber & elastomers', method: 'Automated Tensile and Tear Testing',
     body: 'Automate tensile and tear testing for rubber and elastomer specimens, helping your team reduce repetitive manual tasks and improve testing consistency.',
-    img: { src: MEDIA + 'machine-cubeone.webp', w: 2396, h: 900, alt: 'CubeOne automated rubber tensile testing machine' },
+    img: { src: SOL + 'sol-cubeone.webp', w: 900, h: 448, alt: 'CubeOne automated rubber tensile testing machine' },
     href: LINKS.cubeone, cta: 'Explore CubeOne',
   },
   {
-    name: 'CubeTen', tag: 'Plastics', method: 'Automated tensile testing',
+    name: 'CubeTen', tag: 'Plastics', method: 'Automated Tensile Testing',
     body: 'Designed for plastic tensile testing, CubeTen automates specimen handling, measurement, testing and reporting to help laboratories increase productivity.',
-    img: { src: MEDIA + 'machine-cubeten.webp', w: 1653, h: 900, alt: 'CubeTen automated plastic tensile testing machine' },
+    img: { src: SOL + 'sol-cubeten.webp', w: 900, h: 561, alt: 'CubeTen automated plastic tensile testing machine' },
     href: LINKS.cubeten, cta: 'Explore CubeTen',
   },
   {
-    name: 'CubeFlex', tag: 'Rigid & semi-rigid plastics', method: 'Automated tensile and flexural testing',
+    name: 'CubeFlex', tag: 'Rigid & semi-rigid plastics', method: 'Automated Tensile and Flexural Testing',
     body: 'CubeFlex brings tensile and flexural testing together in one automated system, with automatic changeover between compatible testing methods.',
-    img: { src: MEDIA + 'cubeflex-01.webp', w: 657, h: 440, alt: 'CubeFlex automated tensile and flexural testing machine' },
+    img: { src: SOL + 'sol-cubeflex.webp', w: 538, h: 352, alt: 'CubeFlex automated tensile and flexural testing machine' },
     href: LINKS.cubeflex, cta: 'Explore CubeFlex',
   },
 ];
 
 const byMaterial = [
-  { label: 'Rubber testing solutions', href: LINKS.rubber },
-  { label: 'Plastic testing solutions', href: LINKS.plastic },
+  { label: 'Rubber Testing Solutions', href: LINKS.rubber },
+  { label: 'Plastic Testing Solutions', href: LINKS.plastic },
 ];
 const byMethod = [
-  { label: 'Tensile testing solutions', href: LINKS.tensile },
-  { label: 'Flexural testing solutions', href: LINKS.flexural },
+  { label: 'Tensile Testing Solutions', href: LINKS.tensile },
+  { label: 'Flexural Testing Solutions', href: LINKS.flexural },
 ];
 
 const compat = [
@@ -87,23 +88,23 @@ const workflow = ['Handling', 'Positioning', 'Measurement', 'Testing', 'Analysis
 const manualWorkflow = ['Measure each specimen', 'Position and grip it', 'Run the test', 'Record and repeat'];
 
 const videos = [
-  { id: 'nolj-RJQMeg', title: 'Rubber tensile testing with CubeOne', yt: 'Revolutionary Automated Tensile Testing for Elastomers / Rubber', body: 'Watch CubeOne automate rubber tensile and tear testing, from specimen handling to test execution.' },
-  { id: 'EA0jUa83Qjs', title: 'Plastic tensile testing with CubeTen', yt: 'Automate Plastic Tensile Testing (40-Second Tutorial)', body: 'Watch CubeTen automate plastic tensile testing, from specimen handling to test execution.' },
-  { id: '4Xz01bsCpXc', title: 'Plastic flexural testing with CubeFlex', yt: 'CubeFlex: Automated Flexural Testing for Plastics (3-Point Bending Concept Animation)', body: 'See the automated flexural testing process, from specimen handling to test execution.' },
+  { id: 'nolj-RJQMeg', title: 'Rubber Tensile Testing with CubeOne', yt: 'Revolutionary Automated Tensile Testing for Elastomers / Rubber', body: 'Watch CubeOne automate rubber tensile and tear testing, from specimen handling to test execution.' },
+  { id: 'EA0jUa83Qjs', title: 'Plastic Tensile Testing with CubeTen', yt: 'Automate Plastic Tensile Testing (40-Second Tutorial)', body: 'Watch CubeTen automate plastic tensile testing, from specimen handling to test execution.' },
+  { id: '4Xz01bsCpXc', title: 'Plastic Flexural Testing with CubeFlex', yt: 'CubeFlex: Automated Flexural Testing for Plastics (3-Point Bending Concept Animation)', body: 'See the automated flexural testing process, from specimen handling to test execution.' },
 ];
 
 const reasons = [
-  { stat: `Up to ${pct(CLAIMS.timeRecovered.cubeone)}`, title: 'Save valuable laboratory time', body: 'Reduce the time technicians spend on repetitive testing procedures and manual specimen handling.', note: 'Technician time recovered in CubeOne testing, as reported in the automation white paper.' },
-  { stat: `Up to ${pct(CLAIMS.consistencyGain)}`, title: 'Improve testing consistency', body: 'Standardized testing procedures reduce opportunities for operator-dependent variation.', note: 'Improvement in testing consistency in a comparative CubeOne study using customer-provided elastomer compounds.' },
-  { stat: '', title: 'Increase laboratory productivity', body: 'Automate multiple specimens and testing procedures with less technician involvement, helping laboratories handle higher testing volumes.', note: '' },
-  { stat: '', title: 'Return on investment', body: 'By reducing manual workload and improving laboratory efficiency, automated testing can deliver measurable operational value.', note: '' },
+  { stat: `Up to ${pct(CLAIMS.timeRecovered.cubeone)}`, title: 'Save Valuable Laboratory Time', body: 'Reduce the time technicians spend on repetitive testing procedures and manual specimen handling.', note: 'Technician time recovered in CubeOne testing, as reported in the automation whitepaper.' },
+  { stat: `Up to ${pct(CLAIMS.consistencyGain)}`, title: 'Improve Testing Consistency', body: 'Standardized testing procedures reduce opportunities for operator-dependent variation.', note: 'Improvement in testing consistency in a comparative CubeOne study using customer-provided elastomer compounds.' },
+  { stat: '', title: 'Increase Laboratory Productivity', body: 'Automate multiple specimens and testing procedures with less technician involvement, helping laboratories handle higher testing volumes.', note: '' },
+  { stat: '', title: 'Return on Investment', body: 'By reducing manual workload and improving laboratory efficiency, automated testing can deliver measurable operational value.', note: '' },
 ];
 
 const portal = [
-  { title: 'Access and manage test results', body: 'View your results in one place.' },
-  { title: 'Analyse stress–strain curves', body: 'Review your material testing data.' },
-  { title: 'Compare batches', body: 'Compare batches and track testing history.' },
-  { title: 'Export testing data', body: 'Excel, PDF or CSV for further analysis, documentation and reporting.' },
+  { title: 'Access and Manage Test Results', body: 'View your results in one place.' },
+  { title: 'Analyse Stress–Strain Curves', body: 'Review your material testing data.' },
+  { title: 'Compare Batches', body: 'Compare batches and track testing history.' },
+  { title: 'Export Testing Data', body: 'Excel, PDF or CSV for further analysis, documentation and reporting.' },
 ];
 
 const integrations = [
@@ -113,16 +114,16 @@ const integrations = [
 ];
 
 const support = [
-  { title: 'Installation and training', body: 'Our team guides your technicians through installation, software setup, operation and testing procedures to help integrate the system into your laboratory workflow.' },
-  { title: 'Calibration and maintenance', body: 'Annual calibration and maintenance services according to your laboratory’s applicable requirements, with a report documenting calibration.' },
-  { title: 'Worldwide technical support', body: 'Remote assistance and on-site service worldwide through LabsCubed and its regional partners.' },
+  { title: 'Installation and Training', body: 'Our team guides your technicians through installation, software setup, operation and testing procedures to help integrate the system into your laboratory workflow.' },
+  { title: 'Calibration and Maintenance', body: 'Annual calibration and maintenance services according to your laboratory’s applicable requirements, with a report documenting calibration.' },
+  { title: 'Worldwide Technical Support', body: 'Remote assistance and on-site service worldwide through LabsCubed and its regional partners.' },
 ];
 
 const assessment = [
-  { title: 'Review testing requirements', body: 'Materials, methods, standards and testing volumes.' },
-  { title: 'Evaluate specimen compatibility', body: 'Existing specimen types and configurations.' },
-  { title: 'Assess current workflow', body: 'Review your current laboratory procedures.' },
-  { title: 'Identify the right solution', body: 'Find the right equipment and configuration.' },
+  { title: 'Review Testing Requirements', body: 'Materials, methods, standards and testing volumes.' },
+  { title: 'Evaluate Specimen Compatibility', body: 'Existing specimen types and configurations.' },
+  { title: 'Assess Current Workflow', body: 'Review your current laboratory procedures.' },
+  { title: 'Identify the Right Solution', body: 'Find the right equipment and configuration.' },
 ];
 
 const jsonLd = [
@@ -156,10 +157,10 @@ const jsonLd = [
   description={description}
   canonical={canonical}
   ogType="website"
-  ogImage={`${SITE_URL}/assets/img/media/hero-cubeten.webp`}
+  ogImage={`${SITE_URL}/assets/img/solutions/sol-cubeten-in-lab.webp`}
   jsonLd={jsonLd}
   preloadHero={false}
-  preloadImage="/assets/img/media/hero-cubeten-crop.webp"
+  preloadImage="/assets/img/solutions/sol-cubeten-in-lab.webp"
 >
   <Nav client:load />
   <main class="lc-page">
@@ -167,18 +168,17 @@ const jsonLd = [
 
     <!-- 01 — Hero -->
     <ProductHero
-      eyebrow="Materials testing solutions"
-      heading="Materials testing solutions for rubber and plastics."
-      sub="We know that running a materials testing laboratory involves more than just testing materials. At LabsCubed, we develop automated materials testing solutions that take care of the entire testing workflow. Our systems help reduce manual intervention, improve testing consistency, and give your team more time to focus on what matters most."
-      img={{ src: MEDIA + 'hero-cubeten-crop.webp', alt: 'LabsCubed CubeTen automated materials testing machine', width: 1500, height: 795 }}
+      heading="Materials Testing Solutions for Rubber and Plastics"
+      sub="We know that running a materials testing laboratory involves more than just testing materials."
+      sub2="At LabsCubed, we develop automated materials testing solutions that take care of the entire testing workflow. Our systems help reduce manual intervention, improve testing consistency, and give your team more time to focus on what matters most."
+      img={{ src: SOL + 'sol-cubeten-in-lab.webp', alt: 'A LabsCubed CubeTen on a bench in a working materials laboratory, with a technician at the next station', width: 1600, height: 900 }}
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
     />
 
     <!-- 02 — Find the right solution -->
     <ProductSection bg="#fff" id="solutions">
       <ProductHeading
-        eyebrow="Our solutions"
-        heading="Find the right materials testing solution."
+        heading="Find the Right Materials Testing Solution"
         sub="Every laboratory has different testing requirements. That's why LabsCubed offers dedicated automated materials testing solutions for rubber and plastics, with each system designed around specific testing applications."
       />
       <div class="sol-cards">
@@ -197,7 +197,7 @@ const jsonLd = [
 
     <!-- 03 — Navigation and compatibility -->
     <ProductSection bg="var(--lc-gray-100)" id="compatibility">
-      <ProductHeading eyebrow="Explore" heading="Solution navigation and compatibility." />
+      <ProductHeading heading="Solution navigation and compatibility" />
       <div class="sol-nav">
         <div class="sol-nav__col">
           <h3 class="sol-nav__h3">Explore by material</h3>
@@ -209,7 +209,7 @@ const jsonLd = [
         </div>
       </div>
       <details class="sol-acc">
-        <summary><span>Standards and specimen compatibility</span><span class="sol-acc__sub">Explore supported testing standards and configurations.</span></summary>
+        <summary><span>Standards and Specimen Compatibility</span><span class="sol-acc__sub">Explore supported testing standards and configurations.</span></summary>
         <div class="sol-table" role="table">
           <div class="sol-table__row sol-table__row--head" role="row"><div role="columnheader">System</div><div role="columnheader">Testing methods</div><div role="columnheader">Relevant standards</div></div>
           {compat.map((c) => (
@@ -227,8 +227,7 @@ const jsonLd = [
     <!-- 04 — Automate the whole workflow -->
     <ProductSection bg="#fff" id="workflow">
       <ProductHeading
-        eyebrow="The workflow"
-        heading="Automate the entire materials testing workflow."
+        heading="Automate the Entire Materials Testing Workflow"
         sub="Think about how many steps go into testing a single specimen. Now consider repeating that process across dozens or even hundreds of specimens. Each step demands time and attention from your technicians."
       />
       <div class="sol-vs" id="sol-vs" data-mode="auto">
@@ -252,21 +251,20 @@ const jsonLd = [
           </ol>
         </div>
         <div class="sol-wf__pane sol-wf__pane--auto">
-          <h3 class="sol-h3">The automated testing workflow</h3>
+          <h3 class="sol-h3">The Automated Testing Workflow</h3>
           <ol class="sol-flow">
             {workflow.map((w, i) => <li><span class="sol-flow__n">{String(i + 1).padStart(2, '0')}</span>{w}</li>)}
           </ol>
         </div>
       </div>
       <p class="sol-lead">Once specimens are prepared and loaded into the machine, the system takes over the testing process, handling each specimen independently. Your team can focus on understanding materials, analysing results and supporting better decisions.</p>
-      <div class="sol-ctas"><a class="sol-textlink sol-textlink--inline" href={LINKS.automated}>Explore automated materials testing <span aria-hidden="true">→</span></a></div>
+      <div class="sol-ctas"><a class="sol-textlink sol-textlink--inline" href={LINKS.automated}>Explore Automated Materials Testing <span aria-hidden="true">→</span></a></div>
     </ProductSection>
 
     <!-- 05 — See systems in action -->
     <ProductSection bg="var(--lc-gray-100)">
       <ProductHeading
-        eyebrow="Videos"
-        heading="See LabsCubed systems in action."
+        heading="See LabsCubed Systems in Action"
         sub="Explore our demonstration videos to discover how our systems handle specimens, perform tests and manage the testing workflow for rubber and plastics."
       />
       <div class="sol-videos">
@@ -284,17 +282,17 @@ const jsonLd = [
     <ProductSection bg="#000">
       <ProductHeading
         light
-        eyebrow="Why automate"
-        heading="Why automate your materials testing?"
+        heading="Why Automate Your Materials Testing?"
         sub="Automating materials testing is about improving how your laboratory operates, making better use of your team's expertise, and getting more value from your testing resources."
       />
       <ol class="sol-why">
         {reasons.map((r, i) => (
           <li class="sol-why__item">
             <div class="sol-why__n">{String(i + 1).padStart(2, '0')}</div>
-            {r.stat && <div class="sol-why__stat">{r.stat}</div>}
             <h3 class="sol-why__h3">{r.title}</h3>
             <p class="sol-why__body">{r.body}</p>
+            {r.stat && <div class="sol-why__stat">{r.stat}</div>}
+            {r.note && <p class="sol-why__note">{r.note}</p>}
           </li>
         ))}
       </ol>
@@ -302,31 +300,30 @@ const jsonLd = [
 
     <!-- 07 — Portal + integrations -->
     <ProductSection bg="#fff">
+      <ProductHeading heading="Manage Your Testing Data with LabsCubed Portal" />
       <div class="sol-row">
-        <div>
-          <ProductHeading eyebrow="Data" heading="Manage your testing data with LabsCubed Portal." />
-          <div class="sol-portal">
-            {portal.map((p) => (
-              <div class="sol-portal__item"><h3 class="sol-portal__h3">{p.title}</h3><p>{p.body}</p></div>
-            ))}
-          </div>
-          <h3 class="sol-h3">Integrate with your existing laboratory software.</h3>
-          <div class="sol-logos">
-            {integrations.map((l) => <img src={l.src} alt={l.alt} width="211" height="136" loading="lazy" />)}
-          </div>
-          <p class="sol-small">LabsCubed systems can integrate with these platforms as part of the machine setup. We can also discuss integrations with other LIMS and laboratory software to fit your existing workflow.</p>
-        </div>
         <div class="sol-row__media sol-row__media--shadow">
           <img src={MEDIA + 'dashboard.webp'} alt="LabsCubed Portal showing test results and stress-strain curves" width="1080" height="541" loading="lazy" />
         </div>
+        <div class="sol-portal">
+          {portal.map((p) => (
+            <div class="sol-portal__item"><h3 class="sol-portal__h3">{p.title}</h3><p>{p.body}</p></div>
+          ))}
+        </div>
+      </div>
+      <div class="sol-integ">
+        <h3 class="sol-h3">Integrate with Your Existing Laboratory Software</h3>
+        <div class="sol-logos">
+          {integrations.map((l) => <img src={l.src} alt={l.alt} width="211" height="136" loading="lazy" />)}
+        </div>
+        <p class="sol-small">LabsCubed systems can integrate with these platforms as part of the machine setup. We can also discuss integrations with other LIMS and laboratory software to fit your existing workflow.</p>
       </div>
     </ProductSection>
 
     <!-- 08 — Support -->
     <ProductSection bg="var(--lc-gray-100)">
       <ProductHeading
-        eyebrow="Support"
-        heading="From installation to ongoing support."
+        heading="From Installation to Ongoing Support"
         sub="LabsCubed supports your team throughout the process, from initial laboratory assessment and system configuration to installation, training and ongoing maintenance."
       />
       <div class="sol-support">
@@ -343,8 +340,7 @@ const jsonLd = [
     <ProductSection bg="#000" id="lab-assessment">
       <ProductHeading
         light
-        eyebrow="Lab assessment"
-        heading="Let's find the right testing solution for your laboratory."
+        heading="Let's Find the Right Testing Solution for Your Laboratory"
         sub="Every laboratory has its own materials, testing methods, specimen types and testing volumes. That's why we start with a lab assessment to understand your requirements before recommending a solution."
       />
       <ol class="sol-why sol-why--four">
@@ -356,10 +352,17 @@ const jsonLd = [
           </li>
         ))}
       </ol>
-      <div class="sol-ctas"><Button variant="primary" href={ASSESS}>Book your free lab assessment</Button></div>
+      <div class="sol-ctas"><Button variant="primary" href={ASSESS}>Book Your Free Lab Assessment</Button></div>
     </ProductSection>
 
-    <!-- 09b — the page's one gated asset: the ROI calculator -->
+    <!-- 10 — FAQ -->
+    <FAQ items={SOLUTIONS_FAQ_DATA} title="Frequently Asked Questions About Automated Materials Testing" badge="" />
+    <section class="sol-faqcta">
+      <h2>Still have questions about automating your testing workflow?</h2>
+      <Button variant="dark" href={ASSESS}>Book a Free Lab Assessment</Button>
+    </section>
+
+    <!-- 11 — the page's one gated asset: the ROI calculator -->
     <ProductAsset
       eyebrow="Free tool"
       heading="See what automation gives back to your lab."
@@ -369,13 +372,6 @@ const jsonLd = [
       imgSrc="/assets/img/resources/thumb-roi-calculator.webp?v=20261214b"
       imgAlt="Automation ROI calculator showing technician hours recovered and payback"
     />
-
-    <!-- 10 — FAQ -->
-    <FAQ items={SOLUTIONS_FAQ_DATA} />
-    <section class="sol-faqcta">
-      <h2>Still have questions about automating your testing workflow?</h2>
-      <Button variant="dark" href={ASSESS}>Book a Free Lab Assessment</Button>
-    </section>
   </main>
   <Footer />
 </Base>
@@ -419,7 +415,9 @@ const jsonLd = [
 </script>
 
 <style>
-  .sol-row { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .sol-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: center; margin-top: 48px; }
+  .sol-integ { margin: 56px auto 0; max-width: 760px; text-align: center; }
+  .sol-integ .sol-h3 { margin-top: 0; }
   .sol-row__media { border-radius: 16px; overflow: hidden; background: var(--lc-gray-100); }
   .sol-row__media--shadow { box-shadow: var(--shadow-edge); background: #fff; }
   .sol-row__media img, .sol-row__media video { width: 100%; height: auto; display: block; }
@@ -515,10 +513,10 @@ const jsonLd = [
   .sol-why__body { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.6); }
   .sol-why__note { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.45); }
 
-  .sol-portal { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
+  .sol-portal { display: grid; grid-template-columns: 1fr; gap: 20px; }
   .sol-portal__h3 { margin: 0; font-weight: 600; font-size: 16px; color: var(--lc-ink); }
   .sol-portal__item p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
-  .sol-logos { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .sol-logos { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
   .sol-logos img { width: 120px; height: auto; border-radius: 12px; box-shadow: var(--shadow-edge); }
 
   .sol-support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
