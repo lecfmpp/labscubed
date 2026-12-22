@@ -3,19 +3,19 @@
    page for "rubber testing equipment". Copy is Mo'min's "Rubber Testing
    Solutions" content doc
    (docs.google.com/document/d/1Od_nOhyFS8mYLtS7Uh1c7vx9JsAiE33Wru1g82kyu9c),
-   verbatim. Same framework and components as /solutions/plastic-testing;
-   nothing outside the doc is added.
+   verbatim. Outside the doc's copy: the specimen rail under the hero. Images
+   are real LabsCubed material (assets/img/solutions).
 
    Doc defects handled here:
-   - "Rubber Tensile Testing" has a heading and no body in the doc. It is
-     shown as a heading with the doc's "Explore Our Tensile Testing
-     Solutions" link; no copy is invented.
+   - "Rubber Tensile Testing" has a heading and no body in the doc (the tear
+     text was pasted under it). The card lists the seven properties shown in
+     the doc's own wireframe for it; no sentence is invented.
    - "Rubber Tear Testing" appears twice; the fuller second version
      (5 items) is used.
    - The hero's secondary CTA (-> #rubber-testing-capabilities) has no label
      in the doc, so it is not rendered.
-   Standards in the table are plain text (the doc points them at future
-   Knowledge Hub guides). The existing /rubber-testing is the CubeOne
+   ASTM D412 and ISO 37 link to the live /resources guide; D624 and ISO 34-1
+   have no guide yet. The existing /rubber-testing is the CubeOne
    product page, which "Explore CubeOne" links to. */
 import Base from '../../layouts/Base.astro';
 import Nav from '../../islands/Nav.tsx';
@@ -25,6 +25,8 @@ import SolutionLink from '../../components/product/SolutionLink.astro';
 import SolutionMedia from '../../components/product/SolutionMedia.astro';
 import SolutionSplit from '../../components/product/SolutionSplit.astro';
 import SolutionRail from '../../components/product/SolutionRail.astro';
+import SolutionIcon from '../../components/product/SolutionIcon.astro';
+import SolutionSpecimens from '../../components/product/SolutionSpecimens.astro';
 import ProductCrumbs from '../../components/product/ProductCrumbs.astro';
 import ProductHero from '../../components/product/ProductHero.astro';
 import ProductSection from '../../components/product/ProductSection.astro';
@@ -44,6 +46,16 @@ const TENSILE = '/solutions/tensile-testing';
 const TENSILE_VARIATION = '/solutions/tensile-testing#testing-consistency';
 const CUBEONE = '/rubber-testing';
 
+const tensile = [
+  'Tensile strength',
+  'Tensile stress at break',
+  'Elongation at break',
+  'Stress at specified elongation',
+  'Strain at specified stress',
+  'Energy at break',
+  'Tensile toughness',
+];
+
 const tear = [
   'Tear strength',
   'Maximum tearing force',
@@ -58,12 +70,14 @@ const positions = [
   'Rubber compounds with different mechanical characteristics.',
 ];
 
-const standards: [string, string][] = [
-  ['ASTM D412', 'Rubber tensile testing'],
+const GUIDE = '/resources/astm-d412-iso-37-rubber-tensile-testing';
+const standards: [string, string, string?][] = [
+  ['ASTM D412', 'Rubber tensile testing', GUIDE],
   ['ASTM D624', 'Rubber tear testing'],
-  ['ISO 37', 'Rubber tensile testing'],
+  ['ISO 37', 'Rubber tensile testing', GUIDE],
   ['ISO 34-1', 'Rubber tear testing'],
 ];
+const assessmentIcons = ['chat', 'check', 'flask', 'sliders'];
 
 const assessment = [
   'Discuss your rubber testing requirements.',
@@ -74,6 +88,7 @@ const assessment = [
 
 const MEDIA = '/assets/img/media/';
 const RES = '/assets/img/resources/';
+const SOL = '/assets/img/solutions/';
 const IMG = '/assets/img/';
 const RAIL_IDS = ['astm-d412-c', 'astm-d412-d', 'iso-37-2', 'astm-d624-c', 'astm-d624-b'];
 
@@ -114,7 +129,7 @@ const jsonLd = [
   ogImage={`${SITE_URL}/assets/img/rubber-testing/cubeone-hero.webp`}
   jsonLd={jsonLd}
   preloadHero={false}
-  preloadImage="/assets/img/rubber-testing/cubeone-hero-1100.webp"
+  preloadImage="/assets/img/solutions/cubeone-tensile-specimen-tray.webp"
 >
   <Nav client:load />
   <main class="lc-page">
@@ -125,7 +140,7 @@ const jsonLd = [
       heading="Automated Rubber Testing Equipment and Solutions"
       sub="Different rubber compounds. Different testing requirements. One automated solution."
       sub2="At LabsCubed, we develop automated rubber testing equipment designed to accommodate the diverse material evaluation requirements of rubber and elastomer laboratories, with configurations supporting tensile and tear testing."
-      img={{ src: '/assets/img/rubber-testing/cubeone-hero.webp', alt: 'LabsCubed CubeOne automated rubber testing equipment', width: 1924, height: 930 }}
+      img={{ src: '/assets/img/solutions/cubeone-tensile-specimen-tray.webp', alt: 'CubeOne specimen tray loaded with rubber tensile specimens', width: 1600, height: 899 }}
       primary={{ label: 'Book a Free Lab Assessment', href: ASSESS }}
     />
 
@@ -139,12 +154,13 @@ const jsonLd = [
       />
       <div class="rbs-two">
         <article class="rbs-card">
-          <SolutionMedia src={IMG + 'assessment/test-tensile.webp'} alt="" width={520} height={520} ratio="16 / 9" />
+          <SolutionMedia src={SOL + 'rubber-tensile-specimen-under-load.webp'} alt="Rubber dumbbell specimen under tensile loading" width={1072} height={536} ratio="16 / 9" tone="dark" />
           <h3 class="rbs-card__h3">Rubber Tensile Testing</h3>
+          <ul class="rbs-bullets">{tensile.map((x) => <li>{x}</li>)}</ul>
           <div class="rbs-ctas"><SolutionLink href={TENSILE}>Explore Our Tensile Testing Solutions</SolutionLink></div>
         </article>
         <article class="rbs-card">
-          <SolutionMedia src={RES + 'step-mechanism.webp'} alt="" width={1200} height={658} ratio="16 / 9" />
+          <SolutionMedia src={SOL + 'rubber-tear-specimens.webp'} alt="Rubber tear test specimens (angle geometry)" width={1100} height={1140} ratio="16 / 9" tone="dark" fit="contain" />
           <h3 class="rbs-card__h3">Rubber Tear Testing</h3>
           <p>Evaluate the resistance of rubber and elastomer compounds to tearing, with automated measurement and analysis capabilities including:</p>
           <ul class="rbs-bullets">{tear.map((x) => <li>{x}</li>)}</ul>
@@ -190,7 +206,7 @@ const jsonLd = [
       <SolutionSplit>
         <p>Our intelligent gripping technology minimizes the need for manual gripping adjustments and improvised solutions, such as sandpaper, helping laboratories evaluate different rubber formulations within a consistent testing workflow.</p>
         <SolutionLink href={TENSILE_VARIATION}>Explore How We Address Testing Variation</SolutionLink>
-        <Fragment slot="media"><SolutionMedia src={IMG + 'assessment/ind-rubber.webp'} alt="Rubber tyre compound under test" width={520} height={520} ratio="4 / 3" /></Fragment>
+        <Fragment slot="media"><SolutionMedia src={SOL + 'cubeone-loading-rubber-specimens.webp'} alt="Loading a tray of rubber specimens into CubeOne" width={1080} height={580} ratio="16 / 10" tone="dark" /></Fragment>
       </SolutionSplit>
     </ProductSection>
 
@@ -206,10 +222,11 @@ const jsonLd = [
         <div class="rbs-table-wrap">
           <table class="rbs-table">
             <thead><tr><th>Standard</th><th>Testing Method</th></tr></thead>
-            <tbody>{standards.map(([s, m]) => (<tr><td>{s}</td><td>{m}</td></tr>))}</tbody>
+            <tbody>{standards.map(([s, m, href]) => (<tr><td>{href ? <a href={href}>{s}</a> : s}</td><td>{m}</td></tr>))}</tbody>
           </table>
         </div>
         <p class="rbs-foot">LabsCubed configures its rubber testing equipment to accommodate ASTM and ISO specimen geometries according to your laboratory's specific testing requirements, with customized grips and specimen trays available where required.</p>
+        <SolutionSpecimens groups={[['astm-d412-c', 'astm-d412-d', 'astm-d624-b', 'astm-d624-c'], ['iso-37-2']]} />
       </div>
       <div id="custom-specimens">
         <SolutionSplit surface="white" reverse>
@@ -231,7 +248,7 @@ const jsonLd = [
       <SolutionSplit>
         <p>Discover its technical specifications, measurement technologies and available testing configurations.</p>
         <SolutionLink href={CUBEONE}>Explore CubeOne</SolutionLink>
-        <Fragment slot="media"><SolutionMedia src={MEDIA + 'machine-cubeone.webp'} alt="LabsCubed CubeOne automated rubber testing system" width={2396} height={900} ratio="16 / 9" tone="dark" /></Fragment>
+        <Fragment slot="media"><SolutionMedia src={MEDIA + 'machine-cubeone.webp'} alt="LabsCubed CubeOne automated rubber testing system" width={2396} height={900} ratio="16 / 9" fit="contain" tone="dark" /></Fragment>
       </SolutionSplit>
     </ProductSection>
 
@@ -247,7 +264,7 @@ const jsonLd = [
         <p>Through our free lab assessment, you can:</p>
       </div>
       <ul class="rbs-assess">
-        {assessment.map((x) => <li class="rbs-assess__item">{x}</li>)}
+        {assessment.map((x, i) => <li class="rbs-assess__item"><SolutionIcon name={assessmentIcons[i]} />{x}</li>)}
       </ul>
       <p class="rbs-closer">Let's find the right testing solution for your laboratory.</p>
       <div class="rbs-ctas"><Button variant="primary" href={ASSESS}>Book Your Free Lab Assessment</Button></div>
@@ -294,7 +311,8 @@ const jsonLd = [
   .rbs-band p { margin: 10px 0 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: var(--text-muted); }
 
   .rbs-assess { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .rbs-assess__item { padding: 28px; border-radius: 24px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); font-size: 17px; line-height: 1.5; color: #fff; }
+  .rbs-assess__item { padding: 28px; border-radius: 24px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); font-size: 17px; line-height: 1.5; color: #fff; display: flex; flex-direction: column; gap: 16px; }
+  .rbs-table a { color: inherit; font-weight: 500; text-underline-offset: 3px; }
   .rbs-closer { margin: 36px 0 0; font-weight: 600; font-size: 20px; color: #fff; }
 
   @media (max-width: 1100px) {

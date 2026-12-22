@@ -7,8 +7,10 @@ import { FAQ_DATA } from '../lib/faq';
 
 // `items` lets a product page swap in its own questions (e.g. PLASTIC_FAQ_DATA
 // on /plastic-testing); the homepage passes nothing and keeps FAQ_DATA.
-interface Props { items?: [string, string][]; title?: string; badge?: string; }
-const { items = FAQ_DATA, title = 'Frequently asked questions', badge = 'Support' } = Astro.props;
+// `links` optionally adds a text link under one answer (keyed by item index);
+// the answer string itself, and so the FAQPage JSON-LD, stays untouched.
+interface Props { items?: [string, string][]; title?: string; badge?: string; links?: Record<number, { label: string; href: string }>; }
+const { items = FAQ_DATA, title = 'Frequently asked questions', badge = 'Support', links = {} } = Astro.props;
 ---
 <Section bg="#fff">
   <div class="faq-inner">
@@ -28,7 +30,7 @@ const { items = FAQ_DATA, title = 'Frequently asked questions', badge = 'Support
               </svg>
             </span>
           </summary>
-          <p class="faq-a">{a}</p>
+          <p class="faq-a">{a}{links[i] && <><br /><a class="faq-a__link" href={links[i].href}>{links[i].label}</a></>}</p>
         </details>
       ))}
     </div>
@@ -52,6 +54,8 @@ const { items = FAQ_DATA, title = 'Frequently asked questions', badge = 'Support
   .faq-vbar { opacity: 1; transition: opacity .2s; }
   .faq-item[open] .faq-vbar { opacity: 0; }
   .faq-a { max-width: 840px; font-weight: 300; font-size: 16px; line-height: 1.6; color: var(--text-muted); margin: 0; padding-bottom: 24px; }
+
+  .faq-a__link { display: inline-block; margin-top: 8px; font-weight: 500; color: var(--lc-ink); text-underline-offset: 3px; }
 
   @media (max-width: 760px) {
     .faq-inner { padding: 80px 0; gap: 48px; }
