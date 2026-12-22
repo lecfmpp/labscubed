@@ -230,39 +230,37 @@ const jsonLd = [
         heading="Automate the Entire Materials Testing Workflow"
         sub="Think about how many steps go into testing a single specimen. Now consider repeating that process across dozens or even hundreds of specimens. Each step demands time and attention from your technicians."
       />
-      <table class="sol-steps">
-        <caption class="sol-steps__sr">Who does each step for every specimen: a vertical universal testing machine compared with a LabsCubed system</caption>
-        <thead>
-          <tr>
-            <th scope="col" class="sol-steps__corner"><span class="sol-steps__sr">Step</span></th>
-            <th scope="col" class="sol-steps__head">
-              <img class="sol-steps__media" src={MEDIA + 'manual-testing-utm.webp'} width="798" height="900" alt="A technician loading a specimen by hand into a vertical universal testing machine" loading="lazy" />
-              <span class="sol-steps__tag">Vertical universal testing machine</span>
-              <span class="sol-steps__count"><b>8</b> steps by hand</span>
-            </th>
-            <th scope="col" class="sol-steps__head sol-steps__head--auto">
-              <video class="sol-steps__media" data-src={MEDIA + 'step1-load-samples.mp4'} poster={MEDIA + 'step1-load-samples-poster.webp'} width="312" height="176" loop muted playsinline preload="none" aria-label="A technician sliding a tray into a LabsCubed machine"></video>
-              <span class="sol-steps__tag">LabsCubed</span>
-              <span class="sol-steps__count"><b>1</b> step by hand</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
+      <div class="sol-steps" id="sol-steps">
+        <div class="sol-steps__head">
+          <img class="sol-steps__media" src={MEDIA + 'manual-testing-utm.webp'} width="798" height="900" alt="A technician loading a specimen by hand into a vertical universal testing machine" loading="lazy" />
+          <h3 class="sol-steps__tag">Vertical universal testing machine</h3>
+          <p class="sol-steps__count"><b>8</b> manual steps</p>
+          <p class="sol-steps__note">Your technician does all 8.</p>
+        </div>
+        <div class="sol-steps__head sol-steps__head--auto">
+          <video class="sol-steps__media" data-src={MEDIA + 'step1-load-samples.mp4'} poster={MEDIA + 'step1-load-samples-poster.webp'} width="312" height="176" loop muted playsinline preload="none" aria-label="A technician sliding a tray into a LabsCubed machine"></video>
+          <h3 class="sol-steps__tag">LabsCubed</h3>
+          <p class="sol-steps__count"><b>1</b> manual step</p>
+          <p class="sol-steps__note">The machine does the other 7.</p>
+        </div>
+        <ol class="sol-steps__list" aria-label="Vertical universal testing machine: every step is manual">
           {stages.map((w, i) => (
-            <tr>
-              <th scope="row" class="sol-steps__name"><span>{i + 1}</span>{w}</th>
-              <td class="sol-steps__cell"><span class="sol-steps__hand">By hand</span></td>
-              {i === 0 && <td class="sol-steps__cell sol-steps__cell--auto"><span class="sol-steps__hand">By hand</span></td>}
-              {i === 1 && (
-                <td class="sol-steps__machine" rowspan={stages.length - 1}>
-                  <strong>The machine does the rest</strong>
-                  <span>Steps 2 to 8 run automatically, specimen after specimen.</span>
-                </td>
-              )}
-            </tr>
+            <li class="sol-steps__row" style={`--d:${i * 550}ms`}>
+              <svg class="sol-steps__ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.500V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.500-.86-5.990-2.34l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/></svg>
+              <span>{w}</span>
+            </li>
           ))}
-        </tbody>
-      </table>
+        </ol>
+        <ol class="sol-steps__list" aria-label="LabsCubed: one manual step, then automated">
+          {stages.map((w, i) => (
+            <li class:list={['sol-steps__row', i > 0 && 'sol-steps__row--auto']} style={`--d:${i === 0 ? 0 : 500 + i * 130}ms`}>
+              {i === 0 ? <svg class="sol-steps__ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.500V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.500-.86-5.990-2.34l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/></svg> : <svg class="sol-steps__ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>}
+              <span>{w}<em class="sol-steps__sr">{i === 0 ? ', manual' : ', automated'}</em></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <button type="button" class="sol-steps__replay" id="sol-steps-replay" hidden>Replay comparison</button>
       <p class="sol-lead">Once specimens are prepared and loaded into the machine, the system takes over the testing process, handling each specimen independently. Your team can focus on understanding materials, analysing results and supporting better decisions.</p>
       <div class="sol-ctas"><a class="sol-textlink sol-textlink--inline" href={LINKS.automated}>Explore Automated Materials Testing <span aria-hidden="true">→</span></a></div>
     </ProductSection>
@@ -383,6 +381,34 @@ const jsonLd = [
 </Base>
 
 <script>
+  // Plays the two step lists: when they scroll into view (touch), on mouse hover, or with Replay.
+  // Without JS or with reduced motion everything simply stays visible.
+  const box = document.getElementById('sol-steps');
+  const replay = document.getElementById('sol-steps-replay');
+  if (box && replay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let busy = false;
+    const play = () => {
+      if (busy) return;
+      busy = true;
+      box.classList.remove('is-playing');
+      void box.offsetWidth;
+      box.classList.add('is-playing');
+      window.setTimeout(() => { busy = false; }, 4400);
+    };
+    replay.hidden = false;
+    replay.addEventListener('click', play);
+    box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') play(); });
+    const list = box.querySelector('.sol-steps__list');
+    if (list) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); play(); }
+      }, { threshold: 0.6 });
+      io.observe(list);
+    }
+  }
+</script>
+
+<script>
   // Same lazy start as ProductSteps: the clip only gets its src near the viewport.
   const vids = document.querySelectorAll<HTMLVideoElement>('.sol-steps video[data-src]');
   const start = (v: HTMLVideoElement) => {
@@ -452,23 +478,26 @@ const jsonLd = [
   .sol-notsure { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
   .sol-notsure p { margin: 0; font-size: 20px; color: var(--lc-ink); }
 
-  .sol-steps { width: 100%; margin-top: 48px; table-layout: fixed; border-collapse: separate; border-spacing: 12px 8px; }
+  .sol-steps { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 8px; }
   .sol-steps__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .sol-steps__corner { width: 24%; }
-  .sol-steps__head { vertical-align: top; text-align: left; padding: 16px; border-radius: 20px; background: var(--lc-gray-100); }
+  .sol-steps__head { padding: 16px; border-radius: 20px; background: var(--lc-gray-100); }
   .sol-steps__head--auto { background: #000; color: #fff; }
-  .sol-steps__media { display: block; width: 100%; height: 220px; object-fit: cover; object-position: 50% 30%; border-radius: 12px; }
-  .sol-steps__tag { display: block; margin-top: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; }
-  .sol-steps__count { display: block; margin-top: 6px; font-size: 20px; font-weight: 500; }
+  .sol-steps__media { display: block; width: 100%; height: 260px; object-fit: cover; object-position: 50% 30%; border-radius: 12px; }
+  .sol-steps__tag { margin: 16px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.5; text-transform: uppercase; opacity: 0.65; color: inherit; }
+  .sol-steps__count { margin: 4px 0 0; font-size: 20px; font-weight: 600; line-height: 1.2; }
   .sol-steps__count b { font-size: 56px; line-height: 1; font-weight: 700; margin-right: 4px; }
   .sol-steps__head--auto .sol-steps__count b { color: var(--lc-teal, #3fb3aa); }
-  .sol-steps__name { text-align: left; font-size: 15px; font-weight: 600; color: var(--lc-ink); }
-  .sol-steps__name span { display: inline-block; min-width: 24px; color: var(--text-muted); }
-  .sol-steps__cell { height: 48px; text-align: center; border-radius: 12px; background: var(--lc-gray-100); font-size: 14px; font-weight: 600; color: var(--lc-ink); }
-  .sol-steps__cell--auto { background: #fff; box-shadow: inset 0 0 0 2px #000; }
-  .sol-steps__machine { vertical-align: middle; text-align: center; padding: 24px; border-radius: 20px; background: #000; color: #fff; }
-  .sol-steps__machine strong { display: block; font-size: 24px; line-height: 1.25; color: var(--lc-teal, #3fb3aa); }
-  .sol-steps__machine span { display: block; margin-top: 8px; font-size: 15px; opacity: 0.7; }
+  .sol-steps__note { margin: 4px 0 0; font-size: 15px; opacity: 0.65; }
+  .sol-steps__list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 52px; gap: 8px; }
+  .sol-steps__row { display: flex; align-items: center; gap: 12px; padding: 0 16px; border-radius: 12px; background: var(--lc-gray-100); font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--lc-ink); }
+  .sol-steps__row--auto { background: #000; color: #fff; }
+  .sol-steps__ico { flex: none; width: 20px; height: 20px; }
+  .sol-steps__row--auto .sol-steps__ico { color: var(--lc-teal, #3fb3aa); }
+  .sol-steps.is-playing .sol-steps__row { animation: sol-step 0.45s ease-out var(--d) backwards; }
+  @keyframes sol-step { from { opacity: 0.12; transform: translateY(6px); } }
+  .sol-steps__replay { margin-top: 16px; min-height: 44px; padding: 0 20px; border: 1px solid #dfe1e7; border-radius: 999px; background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: var(--lc-ink); cursor: pointer; }
+  .sol-steps__replay[hidden] { display: none; }
+  .sol-steps__replay:focus-visible { outline: 3px solid var(--lc-teal, #3fb3aa); outline-offset: 2px; }
   .sol-textlink { display: inline-block; font-weight: 600; font-size: 15px; color: var(--lc-ink); text-decoration: none; }
   .sol-textlink:hover { text-decoration: underline; }
 
@@ -507,18 +536,16 @@ const jsonLd = [
   @media (max-width: 760px) {
     .sol-row, .sol-videos, .sol-portal { grid-template-columns: 1fr; gap: 24px; }
     .sol-why { grid-template-columns: 1fr; }
-    .sol-steps { border-spacing: 6px; }
-    .sol-steps__corner { width: 30%; }
-    .sol-steps__head { padding: 8px; border-radius: 14px; }
-    .sol-steps__media { height: 110px; }
-    .sol-steps__tag { font-size: 9px; letter-spacing: 0.08em; margin-top: 8px; }
-    .sol-steps__count { font-size: 14px; }
-    .sol-steps__count b { font-size: 36px; }
-    .sol-steps__name { font-size: 12px; overflow-wrap: break-word; }
-    .sol-steps__name span { min-width: 16px; }
-    .sol-steps__machine { padding: 12px; }
-    .sol-steps__machine strong { font-size: 17px; }
-    .sol-steps__machine span { font-size: 12px; }
+    .sol-steps { column-gap: 8px; row-gap: 6px; }
+    .sol-steps__head { padding: 10px; border-radius: 14px; }
+    .sol-steps__media { height: 120px; }
+    .sol-steps__tag { margin-top: 10px; font-size: 10px; letter-spacing: 0.08em; }
+    .sol-steps__count { font-size: 15px; }
+    .sol-steps__count b { font-size: 44px; display: block; margin: 0; }
+    .sol-steps__note { font-size: 13px; line-height: 1.35; }
+    .sol-steps__list { gap: 6px; }
+    .sol-steps__row { gap: 8px; padding: 0 10px; font-size: 13px; }
+    .sol-steps__ico { width: 16px; height: 16px; }
     .sol-table__row { grid-template-columns: 1fr; gap: 4px; }
     .sol-table__row--head { display: none; }
     .sol-acc summary { padding: 22px 56px 22px 22px; }
