@@ -99,10 +99,10 @@ const measurementImg: [string, number, number, string][] = [
   [MEDIA + 'crosshead.webp', 500, 260, 'Crosshead displacement mechanism'],
 ];
 const measurement: [string, string][] = [
-  ['Automated Specimen Dimension Measurement', 'Our systems automatically measure specimen thickness, with CubeTen and CubeFlex also providing automated width measurement. Laboratories can configure the number and location of measurement points along the specimen according to their testing procedures.'],
-  ['Precision Force Measurement', 'All LabsCubed systems are equipped with Omega load cells, providing force measurement capacities of up to 1 kN for CubeOne and 10 kN for CubeTen and CubeFlex. These capacities accommodate a wide range of tensile testing requirements for rubber, elastomers, and plastics.'],
+  ['Automated Specimen Dimension Measurement', 'Our systems automatically measure specimen thickness, with CubeTen also providing automated width measurement, as CubeFlex (in development) is designed to. Laboratories can configure the number and location of measurement points along the specimen according to their testing procedures.'],
+  ['Precision Force Measurement', 'All LabsCubed systems are equipped with Omega load cells, providing force measurement capacities of up to 1 kN for CubeOne and 10 kN for CubeTen. CubeFlex, in development, is designed for up to 10 kN. These capacities accommodate a wide range of tensile testing requirements for rubber, elastomers, and plastics.'],
   ['4K Video Extensometer', 'Our integrated 4K video extensometer provides non-contact strain measurement by automatically identifying and tracking specimen markings throughout the tensile test, without requiring physical contact with the specimen during strain measurement.'],
-  ['Automated Physical Extensometer', 'Available on CubeTen and CubeFlex, our automated physical extensometer independently adjusts to the required gauge length and automatically attaches to and detaches from the specimen, eliminating the need for manual extensometer handling.'],
+  ['Automated Physical Extensometer', 'Available on CubeTen and planned for CubeFlex (in development), our automated physical extensometer independently adjusts to the required gauge length and automatically attaches to and detaches from the specimen, eliminating the need for manual extensometer handling.'],
   ['Calibrated Crosshead Displacement Measurement', 'All LabsCubed tensile testing systems feature calibrated crosshead displacement measurement, providing an additional method for monitoring displacement according to the applicable testing procedure.'],
 ];
 
@@ -111,8 +111,8 @@ const methods: [string, string][] = [['strain', 'Video Extensometer'], ['slip', 
 const standards: [string, string, string, string][] = [
   ['ASTM D412', 'Configuration-dependent', 'CubeOne', RUBBER_GUIDE],
   ['ISO 37', 'Configuration-dependent', 'CubeOne', RUBBER_GUIDE],
-  ['ASTM D638', 'I, II, IV', 'CubeTen / CubeFlex', PLASTIC_GUIDE],
-  ['ISO 527-2', '1A, 1B', 'CubeTen / CubeFlex', PLASTIC_GUIDE],
+  ['ASTM D638', 'I, II, IV', 'CubeTen / CubeFlex (in development)', PLASTIC_GUIDE],
+  ['ISO 527-2', '1A, 1B', 'CubeTen / CubeFlex (in development)', PLASTIC_GUIDE],
 ];
 
 const systems: { name: string; sub: string; specs: string[]; label: string; href: string; img: string; w: number; h: number }[] = [
@@ -133,9 +133,9 @@ const systems: { name: string; sub: string; specs: string[]; label: string; href
     img: MEDIA + 'machine-cubeten.webp', w: 1653, h: 900,
   },
   {
-    name: 'CubeFlex: Automated Tensile Testing for Rigid and Semi-Rigid Plastics',
-    sub: 'An automated testing system supporting the tensile testing requirements of rigid and semi-rigid plastics.',
-    specs: ['Force capacity: up to 10 kN', 'Maximum elongation: up to 1,000%', 'Specimen capacity: 15 per tray', 'Automated thickness and width measurement', '4K video extensometer', 'Automated physical extensometer', 'Calibrated crosshead displacement measurement'],
+    name: 'CubeFlex (In Development): Tensile Testing for Rigid and Semi-Rigid Plastics',
+    sub: 'CubeFlex is in development. It is designed to support the tensile testing requirements of rigid and semi-rigid plastics.',
+    specs: ['Designed for: force capacity: up to 10 kN', 'Maximum elongation: up to 1,000%', 'Specimen capacity: 15 per tray', 'Automated thickness and width measurement', '4K video extensometer', 'Automated physical extensometer', 'Calibrated crosshead displacement measurement'],
     label: 'Explore CubeFlex',
     href: CUBEFLEX,
     img: MEDIA + 'cubeflex-01.webp', w: 657, h: 440,
@@ -316,7 +316,7 @@ const jsonLd = [
         <article class="tns-card">
           <SolutionMedia src={SOL + 'cubeten-plastic-tensile-test.webp'} alt="Plastic specimen under tensile test in CubeTen" width={559} height={160} ratio="3 / 1" tone="dark" />
           <h3 class="tns-card__h3">Tensile Testing for Plastics</h3>
-          <p>CubeTen and CubeFlex accommodate a wide range of plastic materials with varying stiffness, tensile strength, and deformation characteristics.</p>
+          <p>CubeTen accommodates, and CubeFlex (in development) is designed to accommodate, a wide range of plastic materials with varying stiffness, tensile strength, and deformation characteristics.</p>
           <p>Laboratories can test different plastic compounds within a single tray, supporting comparative material evaluation, formulation development, and production quality control.</p>
           <div class="tns-ctas"><SolutionLink href={PLASTIC}>Explore Plastic Testing Solutions</SolutionLink></div>
         </article>
@@ -348,7 +348,7 @@ const jsonLd = [
             </tbody>
           </table>
         </div>
-        <p class="tns-foot">Applicable DIN and JIS tensile testing standards are also supported by CubeTen and CubeFlex.</p>
+        <p class="tns-foot">Applicable DIN and JIS tensile testing standards are also supported by CubeTen. CubeFlex, in development, is designed to support them.</p>
       </div>
       <div id="custom-specimens">
         <SolutionSplit surface="white" reverse>

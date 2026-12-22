@@ -32,7 +32,7 @@ export const MACHINES: Record<string, MachineInfo> = {
     name: 'CubeTen',
     href: '/plastic-testing',
     img: '/assets/img/media/cubeten-01.webp',
-    blurb: 'Automated plastic tensile and flexure testing — up to 10kN on a 20-specimen carousel.',
+    blurb: 'Automated plastic tensile testing — up to 10kN on a 20-specimen carousel.',
     specs: [['Force (Omega Load Cell)', 'Up to 10kN'], ['Elongation', 'Up to 1000%'], ['Footprint', '0.8 × 1.2m']],
   },
   CubeOne: {

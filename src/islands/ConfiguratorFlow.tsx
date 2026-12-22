@@ -31,7 +31,7 @@ function FadeSwap({ deps, children, style }: any) {
 /* ---- Product model catalogue ---- */
 const MODELS: any = {
   "Plastic|Tensile": { name: "CubeTen", standard: "ASTM D638 / ISO 527", img: "cubeten-01.webp", specs: [["Standard", "ASTM D638 / ISO 527"], ["Force (Omega Load Cell)", "Up to 10kN"], ["Elongation", "Up to 1000%"], ["Weight", "250 lbs (115 kg)"], ["Height", "1.8m"], ["Footprint", "0.8 × 1.2m"], ["Power Supply", "220V Single-Phase"], ["Connectivity", "Ethernet, Wi-Fi 6"]] },
-  "Plastic|Flexure": { name: "CubeTen", standard: "ASTM D790 / ISO 178", img: "cubeten-02.webp", specs: [["Standard", "ASTM D790 / ISO 178"], ["Force (Omega Load Cell)", "Up to 10kN"], ["Elongation", "Up to 1000%"], ["Weight", "250 lbs (115 kg)"], ["Height", "1.8m"], ["Footprint", "0.8 × 1.2m"], ["Power Supply", "220V Single-Phase"], ["Connectivity", "Ethernet, Wi-Fi 6"]] },
+  "Plastic|Flexure": { name: "CubeFlex (in development)", standard: "ASTM D790 / ISO 178", img: "cubeten-02.webp", specs: [["Standard", "ASTM D790 / ISO 178"], ["Force (Omega Load Cell)", "Up to 10kN"], ["Elongation", "Up to 1000%"], ["Weight", "250 lbs (115 kg)"], ["Height", "1.8m"], ["Footprint", "0.8 × 1.2m"], ["Power Supply", "220V Single-Phase"], ["Connectivity", "Ethernet, Wi-Fi 6"]] },
   "Rubber|Tensile": { name: "CubeOne", standard: "ASTM D412 / ISO 37", img: "cubeone-01.webp", specs: [["Standard", "ASTM D412 / ISO 37"], ["Force (Omega Load Cell)", "Up to 1kN"], ["Max Elongation", "1000%"], ["Max Speed", "150 mm/s (6 in/s)"], ["Weight", "150 lbs (75 kg)"], ["Height", "1.7m"], ["Footprint", "0.8 × 1.1m"], ["Power Supply", "220V Single-Phase"], ["Connectivity", "Ethernet, Wi-Fi 6"]] },
   "Rubber|Flexure": { name: "CubeOne", standard: "ASTM D624", img: "cubeone-02.webp", specs: [["Standard", "ASTM D624"], ["Force (Omega Load Cell)", "Up to 1kN"], ["Max Elongation", "1000%"], ["Max Speed", "150 mm/s (6 in/s)"], ["Weight", "150 lbs (75 kg)"], ["Height", "1.7m"], ["Footprint", "0.8 × 1.1m"], ["Power Supply", "220V Single-Phase"], ["Connectivity", "Ethernet, Wi-Fi 6"]] }
 };
@@ -121,7 +121,7 @@ function ChipRow({ options, value, onChange }: any) {
 function MaterialAccordion({ list, selected, toggleSample, otherSample, setOtherSample }: any) {
   const [open, setOpen] = React.useState<string | null>(null);
   const rows = [
-  { key: "plastic", label: "Plastic", machine: "CubeTen / CubeFlex" },
+  { key: "plastic", label: "Plastic", machine: "CubeTen / CubeFlex (in development)" },
   { key: "rubber", label: "Rubber", machine: "CubeOne" }];
   const shell = (active: boolean) => ({ borderRadius: 14, background: "#fff", boxShadow: active ? "inset 0 0 0 1.5px var(--lc-teal)" : "var(--shadow-edge)", overflow: "hidden" });
   const head: any = { all: "unset", cursor: "pointer", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "18px 18px" };
@@ -187,7 +187,7 @@ function Configurator({ selected, toggleSample, dailyIdx, setDailyIdx, otherSamp
           <QAccordion n="01" title="What do you test?" desc="Select every specimen geometry and standard you run — you can choose more than one." summary={sampleSummary} open={open === 0} onToggle={() => toggle(0)}>
             {m ? <MaterialAccordion list={list} selected={selected} toggleSample={toggleSample} otherSample={otherSample} setOtherSample={setOtherSample} /> :
             <div style={{ marginTop: 4 }}>
-              {[{ key: "plastic", label: "Plastic", machine: "CubeTen / CubeFlex" }, { key: "rubber", label: "Rubber", machine: "CubeOne" }].map((grp) => {
+              {[{ key: "plastic", label: "Plastic", machine: "CubeTen / CubeFlex (in development)" }, { key: "rubber", label: "Rubber", machine: "CubeOne" }].map((grp) => {
                 const items = list.filter((s: any) => s.material === grp.key);
                 if (!items.length) return null;
                 return (

@@ -11,7 +11,7 @@ export function buildJsonLd(site: string) {
     url: site,
     logo: new URL("/assets/img/logo.png", site).href,
     description:
-      "LabsCubed designs and manufactures automated tensile, flexure and tear testing systems for polymer, rubber and elastomer labs.",
+      "LabsCubed designs and manufactures automated tensile and tear testing systems for polymer, rubber and elastomer labs.",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
@@ -39,10 +39,10 @@ export function buildJsonLd(site: string) {
     brand: { "@type": "Brand", name: "LabsCubed" },
     image: new URL("/assets/img/media/cubeten-01.webp", site).href,
     description:
-      "Automated tensile and flexure testing system for rigid plastics — robotic loading, gripping and measurement to ASTM D638 / ISO 527 and ASTM D790 / ISO 178, up to 10kN.",
+      "Automated tensile testing system for rigid plastics — robotic loading, gripping and measurement to ASTM D638 / ISO 527, up to 10kN.",
     category: "Automated Material Testing System",
     additionalProperty: [
-      { "@type": "PropertyValue", name: "Standards", value: "ASTM D638, ISO 527, ASTM D790, ISO 178" },
+      { "@type": "PropertyValue", name: "Standards", value: "ASTM D638, ISO 527" },
       { "@type": "PropertyValue", name: "Force", value: "Up to 10kN" },
       { "@type": "PropertyValue", name: "Elongation", value: "Up to 1000%" },
     ],
