@@ -2,7 +2,7 @@
    Links replicate the old Webflow header, including the Resources dropdown;
    all are root-relative (www 301s to the apex, so absolute www URLs cost a hop). A Testing Equipment dropdown holds the two product pages, followed by a Solutions dropdown whose label also links to /solutions. The Resources dropdown lists the ROI calculator and the plastics guide (lead magnets, Dec 2026). */
 import React from 'react';
-import { useIsMobile, Button } from '../lib/ui';
+import { Button } from '../lib/ui';
 
 const HOME = '/';
 // Root-relative paths are used for anything this Netlify build serves or
@@ -85,7 +85,6 @@ function NavDropdown({ label, links, align, href }: { label: string; links: [str
    same dark colour scheme (white logo, white links, teal CTA) as every other
    page — there is no separate "light" theme anymore. */
 export default function Nav({ inFlow = false, showQuote = true, sticky = false }: { inFlow?: boolean; showQuote?: boolean; sticky?: boolean }) {
-  const m = useIsMobile();
   const [open, setOpen] = React.useState(false);
   const position = inFlow ? ('relative' as const) : ('absolute' as const);
   const barPos: React.CSSProperties = sticky
@@ -98,9 +97,11 @@ export default function Nav({ inFlow = false, showQuote = true, sticky = false }
     <img src="/assets/img/logo.webp" alt="" aria-hidden="true" width={419} height={104} style={{ height: 34, width: "auto", display: "block", visibility: "hidden" }} />
   );
 
-  if (m) {
-    return (
-      <div style={{ ...barPos, zIndex: sticky ? 40 : 20 }}>
+  /* Both bars are in the server HTML; CSS (.lc-nav-* in styles.css) shows one.
+     A JS width check would paint the desktop bar on phones until hydration. */
+  return (
+    <>
+      <div className="lc-nav-mobile" style={{ ...barPos, zIndex: sticky ? 40 : 20 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px" }}>
           <a href={HOME}><img src="/assets/img/logo.webp" alt="LabsCubed" width={419} height={104} style={{ height: 28, width: "auto", display: "block" }} /></a>
           <button onClick={() => setOpen((o) => !o)} aria-label="Menu" style={{ all: "unset", cursor: "pointer", width: 42, height: 42, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 10, background: "rgba(255,255,255,0.1)" }}>
@@ -132,22 +133,20 @@ export default function Nav({ inFlow = false, showQuote = true, sticky = false }
           </div>
         )}
       </div>
-    );
-  }
-  return (
-    <div style={{ ...barPos, zIndex: sticky ? 40 : 10, display: "flex", justifyContent: "center" }}>
-      <div style={{ width: "100%", maxWidth: 1392, padding: "18px 26px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <a href={HOME}><img src="/assets/img/logo.webp" alt="LabsCubed" width={419} height={104} style={{ height: 34, width: "auto", display: "block" }} /></a>
-        <nav style={{ display: "flex", gap: "clamp(14px, 2vw, 26px)", whiteSpace: "nowrap", alignItems: "center", ...(showQuote ? {} : { flex: 1, justifyContent: "center" }) }}>
-          <NavDropdown label="Testing Equipment" links={productLinks} align="left" />
-          <NavDropdown label="Solutions" href={SOLUTIONS} links={solutionLinks} align="left" />
-          {mainLinks.map(([l, href]) => (
-            <a key={l} href={href} style={{ color: "rgba(255,255,255,0.85)", fontSize: 13, textDecoration: "none" }} className="lc-navlink">{l}</a>
-          ))}
-          <NavDropdown label="Resources" links={resourceLinks} align="right" />
-        </nav>
-        {cta}
+      <div className="lc-nav-desktop" style={{ ...barPos, zIndex: sticky ? 40 : 10, justifyContent: "center" }}>
+        <div style={{ width: "100%", maxWidth: 1392, padding: "18px 26px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <a href={HOME}><img src="/assets/img/logo.webp" alt="LabsCubed" width={419} height={104} style={{ height: 34, width: "auto", display: "block" }} /></a>
+          <nav style={{ display: "flex", gap: "clamp(14px, 2vw, 26px)", whiteSpace: "nowrap", alignItems: "center", ...(showQuote ? {} : { flex: 1, justifyContent: "center" }) }}>
+            <NavDropdown label="Testing Equipment" links={productLinks} align="left" />
+            <NavDropdown label="Solutions" href={SOLUTIONS} links={solutionLinks} align="left" />
+            {mainLinks.map(([l, href]) => (
+              <a key={l} href={href} style={{ color: "rgba(255,255,255,0.85)", fontSize: 13, textDecoration: "none" }} className="lc-navlink">{l}</a>
+            ))}
+            <NavDropdown label="Resources" links={resourceLinks} align="right" />
+          </nav>
+          {cta}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
