@@ -12,9 +12,11 @@ import '../styles/blog-assets.css';
 import Base from './Base.astro';
 import Nav from '../islands/Nav.tsx';
 import Footer from '../components/Footer.astro';
+import LeadMagnets from '../components/blog/LeadMagnets.astro';
 import { BLOG_HOST, BLOG_BASE, postUrl } from '../site.mjs';
 import {
   type BlogPost,
+  type LeadMagnet,
   categoryLabel,
   formatDate,
   postDate,
@@ -33,8 +35,9 @@ interface Props {
   body: string;
   isDraft: boolean;
   noindex?: boolean;
+  magnet: LeadMagnet;
 }
-const { post, schemas, body, isDraft, noindex = false } = Astro.props;
+const { post, schemas, body, isDraft, noindex = false, magnet } = Astro.props;
 
 const url = postUrl(post.slug);
 const description = postDescription(post);
@@ -120,6 +123,8 @@ const published = postDate(post);
     <div class="bp-wrap">
       <article class="lcb-article" set:html={body} />
     </div>
+
+    <LeadMagnets show={magnet} />
 
     <slot name="related" />
 

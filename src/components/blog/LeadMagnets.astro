@@ -1,0 +1,73 @@
+---
+// LeadMagnets — the download, calculator or lab assessment band under a blog post, one per
+// post (see leadMagnetFor in lib/blog.ts). Same construction as
+// resource/Brochure.astro: copy and action on one side, artwork on the other.
+// The guide form is the one the guide page uses, so the PDF, the lead log and
+// the Resend tagging are identical.
+import PageSection from '../resource/PageSection.astro';
+import Heading from '../resource/Heading.astro';
+import P from '../resource/P.astro';
+import Button from '../Button.astro';
+import GuideGate from '../../islands/GuideGate.tsx';
+import '../../styles/leadmagnet.css';
+
+interface Props { show: 'guide' | 'roi' | 'assessment' }
+const { show } = Astro.props;
+---
+{show === 'guide' && (
+  <PageSection bg="subtle" pad={104} id="testing-guide">
+    <div class="bm">
+      <div class="bm__copy">
+        <div class="bm__kicker">Free guide · 16 pages · PDF</div>
+        <Heading>Get the Plastics Tensile Testing Guide</Heading>
+        <P>ASTM D638 and ISO 527 side by side: specimen preparation, test speeds, 10 common errors with fixes and a 19-point pre-test checklist.</P>
+        <GuideGate client:visible after="Check your spam folder if it does not arrive in a few minutes." />
+        <a class="bm__more" href="/resources/plastics-tensile-testing-guide">See what is inside the guide →</a>
+      </div>
+      <a class="bm__art" href="/resources/plastics-tensile-testing-guide" tabindex="-1" aria-hidden="true">
+        <img src="/assets/img/resources/thumb-plastics-tensile-guide.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+      </a>
+    </div>
+  </PageSection>
+)}
+{show === 'roi' && (
+  <PageSection bg="dark" pad={104} id="roi">
+    <div class="bm bm--flip">
+      <div class="bm__copy">
+        <div class="bm__kicker bm__kicker--dark">Free tool · instant result</div>
+        <Heading light>Calculate your automation ROI</Heading>
+        <P light>See how many technician hours automated tensile testing gives back every day, and what that saves per year and over 5 years.</P>
+        <div><Button href="/resources/roi-calculator" variant="primary">Open the ROI calculator</Button></div>
+      </div>
+      <a class="bm__art" href="/resources/roi-calculator" tabindex="-1" aria-hidden="true">
+        <img src="/assets/img/resources/thumb-roi-calculator.webp?v=20261214b" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+      </a>
+    </div>
+  </PageSection>
+)}
+{show === 'assessment' && (
+  <PageSection bg="dark" pad={104} id="assessment">
+    <div class="lcm-center">
+      <div class="bm__kicker bm__kicker--dark">Free lab assessment</div>
+      <Heading light>Book a Free Lab Assessment</Heading>
+      <P light>Bring your materials, test standards and weekly specimen count. We review your workflow with you and show where automation fits.</P>
+      <Button variant="primary" href="/get-a-quote">Book a Lab Assessment</Button>
+    </div>
+  </PageSection>
+)}
+
+<style>
+  .lcm-center { display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 720px; margin: 0 auto; text-align: center; }
+  .bm { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .bm--flip .bm__art { order: -1; }
+  .bm__copy { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .bm__kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lc-teal-deep); }
+  .bm__kicker--dark { color: var(--lc-teal); }
+  .bm__art { display: block; border-radius: var(--radius-lg); overflow: hidden; }
+  .bm__art img { width: 100%; height: auto; display: block; }
+  .bm__more { font-size: 14px; font-weight: 600; color: var(--lc-ink); }
+  @media (max-width: 860px) {
+    .bm { grid-template-columns: 1fr; gap: 32px; }
+    .bm--flip .bm__art { order: 0; }
+  }
+</style>

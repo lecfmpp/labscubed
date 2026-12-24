@@ -150,6 +150,56 @@ async function fetchKnownSlugs(): Promise<Set<string>> {
   }
 }
 
+export type LeadMagnet = 'guide' | 'roi' | 'assessment';
+
+/**
+ * The one lead-magnet section each post shows.
+ *
+ * Posts take turns between the three in the order they were written, so
+ * publishing a new post does not reshuffle old ones. The guide is about
+ * plastics, so rubber-only posts alternate between the other two. Posts about
+ * cost or ROI always take the calculator.
+ */
+export function leadMagnetFor(post: BlogPost, all: BlogPost[]): LeadMagnet {
+  const rubberOnly = (s: string) => /rubber|elastomer|epdm|nbr|silicone/.test(s) && !/plastic|polymer/.test(s);
+  const costPost = (s: string) => /(^|-)(roi|cost)(-|$)/.test(s);
+  if (costPost(post.slug)) return 'roi';
+  const rubber = rubberOnly(post.slug);
+  const order: LeadMagnet[] = rubber ? ['assessment', 'roi'] : ['guide', 'roi', 'assessment'];
+  const turn = all
+    .filter((p) => !costPost(p.slug) && rubberOnly(p.slug) === rubber)
+    .sort((a, b) => a.created_at.localeCompare(b.created_at) || a.slug.localeCompare(b.slug))
+    .findIndex((p) => p.slug === post.slug);
+  return order[Math.max(turn, 0) % order.length];
+}
+
+/* The boxes authored into post bodies ("Get a Quote", "Book a Lab Assessment",
+   webinar replay) are offers too, and a page carries only one: the section
+   above. They are removed at render time, so the stored post is untouched. */
+const OFFER_LINK = /href="[^"]*(\/get-a-quote|calendar\.google\.com|\/webinar\/)/;
+function removeOfferBoxes(html: string): string {
+  const open = /<div class="lcb-cta(?=[ "])[^"]*"[^>]*>/g;
+  let out = '';
+  let kept = 0;
+  for (let m = open.exec(html); m; m = open.exec(html)) {
+    const tag = /<(\/?)div\b[^>]*>/g;
+    tag.lastIndex = m.index;
+    let depth = 0;
+    let end = -1;
+    for (let t = tag.exec(html); t; t = tag.exec(html)) {
+      depth += t[1] ? -1 : 1;
+      if (depth === 0) { end = tag.lastIndex; break; }
+    }
+    if (end < 0) break;
+    if (OFFER_LINK.test(html.slice(m.index, end))) {
+      out += html.slice(kept, m.index);
+      kept = end;
+    }
+    open.lastIndex = end;
+  }
+  return out + html.slice(kept);
+}
+
 export async function getPost(slug: string): Promise<BlogPost | undefined> {
   return (await getPosts()).find((p) => p.slug === slug);
 }
@@ -383,15 +433,39 @@ function resizeBodyImages(html: string): string {
   });
 }
 
+/**
+ * Link mentions of the two lead magnets in the article text.
+ *
+ * The generator names the calculator and the guide without linking them. Only
+ * text outside links, headings and buttons is touched, and the stored content
+ * is never modified.
+ */
+const MAGNETS: [RegExp, string][] = [
+  [/(?:LabsCubed(?:&#39;s|['’]s)? )?(?:automation )?ROI [Cc]alculator/g, '/resources/roi-calculator'],
+  [/(?:LabsCubed(?:&#39;s|['’]s)? )?Plastics Tensile Testing Guide/gi, '/resources/plastics-tensile-testing-guide'],
+];
+function linkLeadMagnets(html: string): string {
+  let skip = 0;
+  return html.split(/(<[^>]+>)/).map((part) => {
+    if (part.startsWith('<')) {
+      const m = part.match(/^<(\/?)(a|h[1-6]|button|script|style)\b/i);
+      if (m) skip = Math.max(0, skip + (m[1] ? -1 : 1));
+      return part;
+    }
+    if (skip) return part;
+    return MAGNETS.reduce((text, [re, href]) => text.replace(re, (hit) => `<a href="${href}">${hit}</a>`), part);
+  }).join('');
+}
+
 function prepareBody(
   html: string,
   images: Record<string, { url?: string; alt?: string }> = {},
 ): string {
-  return wrapTables(
+  return removeOfferBoxes(linkLeadMagnets(wrapTables(
     unlinkUnbuiltPosts(
       resizeBodyImages(rewriteMedia(fillImageSlots(unwrapArticle(stripBoilerplateStyle(html)), images))),
     ),
-  ).trim();
+  )).trim());
 }
 
 /**
