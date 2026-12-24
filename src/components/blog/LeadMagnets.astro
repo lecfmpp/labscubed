@@ -1,5 +1,5 @@
 ---
-// LeadMagnets — the download or calculator band under a blog post, one per
+// LeadMagnets — the download, calculator or lab assessment band under a blog post, one per
 // post (see leadMagnetFor in lib/blog.ts). Same construction as
 // resource/Brochure.astro: copy and action on one side, artwork on the other.
 // The guide form is the one the guide page uses, so the PDF, the lead log and
@@ -11,7 +11,7 @@ import Button from '../Button.astro';
 import GuideGate from '../../islands/GuideGate.tsx';
 import '../../styles/leadmagnet.css';
 
-interface Props { show: 'guide' | 'roi' }
+interface Props { show: 'guide' | 'roi' | 'assessment' }
 const { show } = Astro.props;
 ---
 {show === 'guide' && (
@@ -45,7 +45,19 @@ const { show } = Astro.props;
     </div>
   </PageSection>
 )}
+{show === 'assessment' && (
+  <PageSection bg="dark" pad={104} id="assessment">
+    <div class="lcm-center">
+      <div class="bm__kicker bm__kicker--dark">Free lab assessment</div>
+      <Heading light>Book a Free Lab Assessment</Heading>
+      <P light>Bring your materials, test standards and weekly specimen count. We review your workflow with you and show where automation fits.</P>
+      <Button variant="primary" href="/get-a-quote">Book a Lab Assessment</Button>
+    </div>
+  </PageSection>
+)}
+
 <style>
+  .lcm-center { display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 720px; margin: 0 auto; text-align: center; }
   .bm { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
   .bm--flip .bm__art { order: -1; }
   .bm__copy { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
