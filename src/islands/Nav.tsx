@@ -1,6 +1,6 @@
 /* Nav island (client:load) — desktop bar + mobile hamburger drawer.
    Links replicate the old Webflow header, including the Resources dropdown;
-   all are root-relative (www 301s to the apex, so absolute www URLs cost a hop). A Testing Equipments dropdown holds the two product pages, followed by a Solutions dropdown whose label also links to /solutions. The Resources dropdown lists the ROI calculator and the plastics guide (lead magnets, Dec 2026). */
+   all are root-relative (www 301s to the apex, so absolute www URLs cost a hop). A Testing Equipment dropdown holds the two product pages, followed by a Solutions dropdown whose label also links to /solutions. The Resources dropdown lists the ROI calculator and the plastics guide (lead magnets, Dec 2026). */
 import React from 'react';
 import { useIsMobile, Button } from '../lib/ui';
 
@@ -113,7 +113,7 @@ export default function Nav({ inFlow = false, showQuote = true, sticky = false }
         </div>
         {open && (
           <div style={{ background: "rgba(0,0,0,0.96)", borderTop: "1px solid rgba(255,255,255,0.1)", padding: "12px 20px 24px", display: "flex", flexDirection: "column", gap: 4 }}>
-            <div style={{ padding: "12px 0 4px", fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)" }}>Testing Equipments</div>
+            <div style={{ padding: "12px 0 4px", fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)" }}>Testing Equipment</div>
             {productLinks.map(([l, href]) => (
               <a key={l} href={href} style={{ color: "rgba(255,255,255,0.85)", fontSize: 15, textDecoration: "none", padding: "10px 0 10px 12px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>{l}</a>
             ))}
@@ -139,7 +139,7 @@ export default function Nav({ inFlow = false, showQuote = true, sticky = false }
       <div style={{ width: "100%", maxWidth: 1392, padding: "18px 26px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <a href={HOME}><img src="/assets/img/logo.webp" alt="LabsCubed" width={419} height={104} style={{ height: 34, width: "auto", display: "block" }} /></a>
         <nav style={{ display: "flex", gap: "clamp(14px, 2vw, 26px)", whiteSpace: "nowrap", alignItems: "center", ...(showQuote ? {} : { flex: 1, justifyContent: "center" }) }}>
-          <NavDropdown label="Testing Equipments" links={productLinks} align="left" />
+          <NavDropdown label="Testing Equipment" links={productLinks} align="left" />
           <NavDropdown label="Solutions" href={SOLUTIONS} links={solutionLinks} align="left" />
           {mainLinks.map(([l, href]) => (
             <a key={l} href={href} style={{ color: "rgba(255,255,255,0.85)", fontSize: 13, textDecoration: "none" }} className="lc-navlink">{l}</a>
