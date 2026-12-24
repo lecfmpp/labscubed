@@ -34,8 +34,9 @@ interface Props {
   body: string;
   isDraft: boolean;
   noindex?: boolean;
+  magnet: 'guide' | 'roi';
 }
-const { post, schemas, body, isDraft, noindex = false } = Astro.props;
+const { post, schemas, body, isDraft, noindex = false, magnet } = Astro.props;
 
 const url = postUrl(post.slug);
 const description = postDescription(post);
@@ -43,8 +44,6 @@ const description = postDescription(post);
    indexed, and changing them would churn every blog result at once. */
 const title = `Blog LabsCubed | ${post.title}`;
 const published = postDate(post);
-/* The guide covers plastics only, so rubber-only posts get the calculator alone. */
-const rubberOnly = /rubber|elastomer|epdm|nbr|silicone/.test(post.slug) && !/plastic|polymer/.test(post.slug);
 ---
 
 <Base
@@ -124,7 +123,7 @@ const rubberOnly = /rubber|elastomer|epdm|nbr|silicone/.test(post.slug) && !/pla
       <article class="lcb-article" set:html={body} />
     </div>
 
-    <LeadMagnets guide={!rubberOnly} />
+    <LeadMagnets show={magnet} />
 
     <slot name="related" />
 
