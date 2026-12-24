@@ -150,6 +150,24 @@ async function fetchKnownSlugs(): Promise<Set<string>> {
   }
 }
 
+/**
+ * The one lead-magnet section each post shows.
+ *
+ * The guide is about plastics, so rubber-only posts take the calculator, and so
+ * do posts about cost or ROI. The rest alternate between the two in the order
+ * the posts were written, so publishing a new post does not reshuffle old ones.
+ */
+export function leadMagnetFor(post: BlogPost, all: BlogPost[]): 'guide' | 'roi' {
+  const rubberOnly = (s: string) => /rubber|elastomer|epdm|nbr|silicone/.test(s) && !/plastic|polymer/.test(s);
+  const fixed = (s: string) => rubberOnly(s) || /(^|-)(roi|cost)(-|$)/.test(s);
+  if (fixed(post.slug)) return 'roi';
+  const turn = all
+    .filter((p) => !fixed(p.slug))
+    .sort((a, b) => a.created_at.localeCompare(b.created_at) || a.slug.localeCompare(b.slug))
+    .findIndex((p) => p.slug === post.slug);
+  return turn % 2 === 0 ? 'guide' : 'roi';
+}
+
 export async function getPost(slug: string): Promise<BlogPost | undefined> {
   return (await getPosts()).find((p) => p.slug === slug);
 }

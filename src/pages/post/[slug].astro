@@ -14,6 +14,7 @@ import {
   thumbAlt,
   extractSchemas,
   relatedPosts,
+  leadMagnetFor,
   categoryLabel,
   formatDate,
   postDate,
@@ -36,10 +37,11 @@ const { schemas: payload, body } = extractSchemas(post.content, post.images);
 const url = postUrl(post.slug);
 const schemas = schemasForPost(post, payload, url, BLOG_HOST);
 const related = relatedPosts(post, all, 3);
+const magnet = leadMagnetFor(post, all);
 const isDraft = post.status !== 'published';
 ---
 
-<BlogPost post={post} schemas={schemas} body={body} isDraft={isDraft} noindex={isDraft}>
+<BlogPost post={post} schemas={schemas} body={body} isDraft={isDraft} noindex={isDraft} magnet={magnet}>
   {related.length > 0 && (
     <section class="bp-related" slot="related">
       <h2>Keep reading</h2>
