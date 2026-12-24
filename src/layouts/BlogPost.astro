@@ -16,6 +16,7 @@ import LeadMagnets from '../components/blog/LeadMagnets.astro';
 import { BLOG_HOST, BLOG_BASE, postUrl } from '../site.mjs';
 import {
   type BlogPost,
+  type LeadMagnet,
   categoryLabel,
   formatDate,
   postDate,
@@ -34,7 +35,7 @@ interface Props {
   body: string;
   isDraft: boolean;
   noindex?: boolean;
-  magnet: 'guide' | 'roi';
+  magnet: LeadMagnet;
 }
 const { post, schemas, body, isDraft, noindex = false, magnet } = Astro.props;
 

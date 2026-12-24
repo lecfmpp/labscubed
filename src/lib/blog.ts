@@ -150,22 +150,54 @@ async function fetchKnownSlugs(): Promise<Set<string>> {
   }
 }
 
+export type LeadMagnet = 'guide' | 'roi' | 'assessment';
+
 /**
  * The one lead-magnet section each post shows.
  *
- * The guide is about plastics, so rubber-only posts take the calculator, and so
- * do posts about cost or ROI. The rest alternate between the two in the order
- * the posts were written, so publishing a new post does not reshuffle old ones.
+ * Posts take turns between the three in the order they were written, so
+ * publishing a new post does not reshuffle old ones. The guide is about
+ * plastics, so rubber-only posts alternate between the other two. Posts about
+ * cost or ROI always take the calculator.
  */
-export function leadMagnetFor(post: BlogPost, all: BlogPost[]): 'guide' | 'roi' {
+export function leadMagnetFor(post: BlogPost, all: BlogPost[]): LeadMagnet {
   const rubberOnly = (s: string) => /rubber|elastomer|epdm|nbr|silicone/.test(s) && !/plastic|polymer/.test(s);
-  const fixed = (s: string) => rubberOnly(s) || /(^|-)(roi|cost)(-|$)/.test(s);
-  if (fixed(post.slug)) return 'roi';
+  const costPost = (s: string) => /(^|-)(roi|cost)(-|$)/.test(s);
+  if (costPost(post.slug)) return 'roi';
+  const rubber = rubberOnly(post.slug);
+  const order: LeadMagnet[] = rubber ? ['assessment', 'roi'] : ['guide', 'roi', 'assessment'];
   const turn = all
-    .filter((p) => !fixed(p.slug))
+    .filter((p) => !costPost(p.slug) && rubberOnly(p.slug) === rubber)
     .sort((a, b) => a.created_at.localeCompare(b.created_at) || a.slug.localeCompare(b.slug))
     .findIndex((p) => p.slug === post.slug);
-  return turn % 2 === 0 ? 'guide' : 'roi';
+  return order[Math.max(turn, 0) % order.length];
+}
+
+/* The boxes authored into post bodies ("Get a Quote", "Book a Lab Assessment",
+   webinar replay) are offers too, and a page carries only one: the section
+   above. They are removed at render time, so the stored post is untouched. */
+const OFFER_LINK = /href="[^"]*(\/get-a-quote|calendar\.google\.com|\/webinar\/)/;
+function removeOfferBoxes(html: string): string {
+  const open = /<div class="lcb-cta(?=[ "])[^"]*"[^>]*>/g;
+  let out = '';
+  let kept = 0;
+  for (let m = open.exec(html); m; m = open.exec(html)) {
+    const tag = /<(\/?)div\b[^>]*>/g;
+    tag.lastIndex = m.index;
+    let depth = 0;
+    let end = -1;
+    for (let t = tag.exec(html); t; t = tag.exec(html)) {
+      depth += t[1] ? -1 : 1;
+      if (depth === 0) { end = tag.lastIndex; break; }
+    }
+    if (end < 0) break;
+    if (OFFER_LINK.test(html.slice(m.index, end))) {
+      out += html.slice(kept, m.index);
+      kept = end;
+    }
+    open.lastIndex = end;
+  }
+  return out + html.slice(kept);
 }
 
 export async function getPost(slug: string): Promise<BlogPost | undefined> {
@@ -429,11 +461,11 @@ function prepareBody(
   html: string,
   images: Record<string, { url?: string; alt?: string }> = {},
 ): string {
-  return linkLeadMagnets(wrapTables(
+  return removeOfferBoxes(linkLeadMagnets(wrapTables(
     unlinkUnbuiltPosts(
       resizeBodyImages(rewriteMedia(fillImageSlots(unwrapArticle(stripBoilerplateStyle(html)), images))),
     ),
-  )).trim();
+  )).trim());
 }
 
 /**
