@@ -1,6 +1,6 @@
 /* Nav island (client:load) — desktop bar + mobile hamburger drawer.
    Links replicate the old Webflow header, including the Resources dropdown;
-   all are root-relative (www 301s to the apex, so absolute www URLs cost a hop). A Solutions dropdown (Automated Materials Testing, Plastic Testing Solutions) sits after Plastic Testing. The Resources dropdown lists the ROI calculator and the plastics guide (lead magnets, Dec 2026). */
+   all are root-relative (www 301s to the apex, so absolute www URLs cost a hop). A Testing Equipment dropdown holds the two product pages, followed by a Solutions dropdown whose label also links to /solutions. The Resources dropdown lists the ROI calculator and the plastics guide (lead magnets, Dec 2026). */
 import React from 'react';
 import { useIsMobile, Button } from '../lib/ui';
 
@@ -21,13 +21,14 @@ const mainLinks: [string, string][] = [
   ['About Us', '/about-us'],
 ];
 // Solutions dropdown (Dec 2026): the Solutions cluster from Mo'min's sitemap.
+const SOLUTIONS = '/solutions';
 const solutionLinks: [string, string][] = [
   ['Automated Materials Testing', '/solutions/automated-materials-testing'],
   ['Rubber Testing Solutions', '/solutions/rubber-testing'],
   ['Plastic Testing Solutions', '/solutions/plastic-testing'],
   ['Tensile Testing Solutions', '/solutions/tensile-testing'],
   ['Flexural Testing Solutions', '/solutions/flexural-testing'],
-  ['All solutions', '/solutions'],
+  ['All solutions', SOLUTIONS],
 ];
 const resourceLinks: [string, string][] = [
   ['ROI calculator', '/resources/roi-calculator'],
@@ -43,7 +44,9 @@ const QUOTE = '/resources';
 const CTA_LABEL = 'Check Resources';
 
 /* Hover dropdown shared by Solutions and Resources (desktop). */
-function NavDropdown({ label, links, align }: { label: string; links: [string, string][]; align: 'left' | 'right' }) {
+function NavDropdown({ label, links, align, href }: { label: string; links: [string, string][]; align: 'left' | 'right'; href?: string }) {
+  // With an href the label is itself a link; without one it only opens the menu.
+  const Trigger = href ? 'a' : 'button';
   const [isOpen, setIsOpen] = React.useState(false);
   return (
     <div
@@ -53,9 +56,9 @@ function NavDropdown({ label, links, align }: { label: string; links: [string, s
       onFocus={() => setIsOpen(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsOpen(false); }}
     >
-      <button style={{ all: "unset", cursor: "pointer", color: "rgba(255,255,255,0.85)", fontSize: 13, display: "inline-flex", alignItems: "center", gap: 5 }} className="lc-navlink" aria-haspopup="true" aria-expanded={isOpen}>{label}
+      <Trigger href={href} style={{ all: "unset", cursor: "pointer", color: "rgba(255,255,255,0.85)", fontSize: 13, display: "inline-flex", alignItems: "center", gap: 5 }} className="lc-navlink" aria-haspopup="true" aria-expanded={isOpen}>{label}
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" style={{ transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s ease" }}><path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
+      </Trigger>
       <div style={{ position: "absolute", top: "100%", [align]: 0, paddingTop: 14, opacity: isOpen ? 1 : 0, visibility: isOpen ? "visible" : "hidden", transform: isOpen ? "translateY(0)" : "translateY(-6px)", transition: "opacity .18s ease, transform .18s ease, visibility .18s", pointerEvents: isOpen ? "auto" : "none" }}>
         <div style={{ minWidth: 240, background: "rgba(0,0,0,0.96)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, padding: 8, boxShadow: "0 18px 40px rgba(0,0,0,0.45)", display: "flex", flexDirection: "column", gap: 2 }}>
           {links.map(([l, href]) => (
@@ -110,10 +113,11 @@ export default function Nav({ inFlow = false, showQuote = true, sticky = false }
         </div>
         {open && (
           <div style={{ background: "rgba(0,0,0,0.96)", borderTop: "1px solid rgba(255,255,255,0.1)", padding: "12px 20px 24px", display: "flex", flexDirection: "column", gap: 4 }}>
+            <div style={{ padding: "12px 0 4px", fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)" }}>Testing Equipment</div>
             {productLinks.map(([l, href]) => (
-              <a key={l} href={href} style={{ color: "rgba(255,255,255,0.85)", fontSize: 16, textDecoration: "none", padding: "12px 0", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>{l}</a>
+              <a key={l} href={href} style={{ color: "rgba(255,255,255,0.85)", fontSize: 15, textDecoration: "none", padding: "10px 0 10px 12px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>{l}</a>
             ))}
-            <div style={{ padding: "12px 0 4px", fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)" }}>Solutions</div>
+            <div style={{ padding: "12px 0 4px", fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)" }}><a href={SOLUTIONS} style={{ color: "inherit", textDecoration: "none" }}>Solutions →</a></div>
             {solutionLinks.map(([l, href]) => (
               <a key={l} href={href} style={{ color: "rgba(255,255,255,0.85)", fontSize: 15, textDecoration: "none", padding: "10px 0 10px 12px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>{l}</a>
             ))}
@@ -134,11 +138,9 @@ export default function Nav({ inFlow = false, showQuote = true, sticky = false }
     <div style={{ ...barPos, zIndex: sticky ? 40 : 10, display: "flex", justifyContent: "center" }}>
       <div style={{ width: "100%", maxWidth: 1392, padding: "18px 26px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <a href={HOME}><img src="/assets/img/logo.webp" alt="LabsCubed" width={419} height={104} style={{ height: 34, width: "auto", display: "block" }} /></a>
-        <nav style={{ display: "flex", gap: 26, alignItems: "center", ...(showQuote ? {} : { flex: 1, justifyContent: "center" }) }}>
-          {productLinks.map(([l, href]) => (
-            <a key={l} href={href} style={{ color: "rgba(255,255,255,0.85)", fontSize: 13, textDecoration: "none" }} className="lc-navlink">{l}</a>
-          ))}
-          <NavDropdown label="Solutions" links={solutionLinks} align="left" />
+        <nav style={{ display: "flex", gap: "clamp(14px, 2vw, 26px)", whiteSpace: "nowrap", alignItems: "center", ...(showQuote ? {} : { flex: 1, justifyContent: "center" }) }}>
+          <NavDropdown label="Testing Equipment" links={productLinks} align="left" />
+          <NavDropdown label="Solutions" href={SOLUTIONS} links={solutionLinks} align="left" />
           {mainLinks.map(([l, href]) => (
             <a key={l} href={href} style={{ color: "rgba(255,255,255,0.85)", fontSize: 13, textDecoration: "none" }} className="lc-navlink">{l}</a>
           ))}
