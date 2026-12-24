@@ -12,6 +12,7 @@ import '../styles/blog-assets.css';
 import Base from './Base.astro';
 import Nav from '../islands/Nav.tsx';
 import Footer from '../components/Footer.astro';
+import LeadMagnets from '../components/blog/LeadMagnets.astro';
 import { BLOG_HOST, BLOG_BASE, postUrl } from '../site.mjs';
 import {
   type BlogPost,
@@ -42,6 +43,8 @@ const description = postDescription(post);
    indexed, and changing them would churn every blog result at once. */
 const title = `Blog LabsCubed | ${post.title}`;
 const published = postDate(post);
+/* The guide covers plastics only, so rubber-only posts get the calculator alone. */
+const rubberOnly = /rubber|elastomer|epdm|nbr|silicone/.test(post.slug) && !/plastic|polymer/.test(post.slug);
 ---
 
 <Base
@@ -120,6 +123,8 @@ const published = postDate(post);
     <div class="bp-wrap">
       <article class="lcb-article" set:html={body} />
     </div>
+
+    <LeadMagnets guide={!rubberOnly} />
 
     <slot name="related" />
 

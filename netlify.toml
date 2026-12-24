@@ -1,3 +1,5 @@
+# Deploy previews also render blog posts in `review` or `approved` (src/lib/blog.ts),
+# so drafts can be read at /post/<slug> before they are published.
 [build]
   command = "npm run build"
   publish = "dist"

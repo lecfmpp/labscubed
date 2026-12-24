@@ -383,15 +383,39 @@ function resizeBodyImages(html: string): string {
   });
 }
 
+/**
+ * Link mentions of the two lead magnets in the article text.
+ *
+ * The generator names the calculator and the guide without linking them. Only
+ * text outside links, headings and buttons is touched, and the stored content
+ * is never modified.
+ */
+const MAGNETS: [RegExp, string][] = [
+  [/(?:LabsCubed(?:&#39;s|['’]s)? )?(?:automation )?ROI [Cc]alculator/g, '/resources/roi-calculator'],
+  [/(?:LabsCubed(?:&#39;s|['’]s)? )?Plastics Tensile Testing Guide/gi, '/resources/plastics-tensile-testing-guide'],
+];
+function linkLeadMagnets(html: string): string {
+  let skip = 0;
+  return html.split(/(<[^>]+>)/).map((part) => {
+    if (part.startsWith('<')) {
+      const m = part.match(/^<(\/?)(a|h[1-6]|button|script|style)\b/i);
+      if (m) skip = Math.max(0, skip + (m[1] ? -1 : 1));
+      return part;
+    }
+    if (skip) return part;
+    return MAGNETS.reduce((text, [re, href]) => text.replace(re, (hit) => `<a href="${href}">${hit}</a>`), part);
+  }).join('');
+}
+
 function prepareBody(
   html: string,
   images: Record<string, { url?: string; alt?: string }> = {},
 ): string {
-  return wrapTables(
+  return linkLeadMagnets(wrapTables(
     unlinkUnbuiltPosts(
       resizeBodyImages(rewriteMedia(fillImageSlots(unwrapArticle(stripBoilerplateStyle(html)), images))),
     ),
-  ).trim();
+  )).trim();
 }
 
 /**

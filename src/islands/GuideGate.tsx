@@ -7,7 +7,7 @@ import LeadGate from '../components/leadmagnet/LeadGate';
 
 const ASSET = 'plastics-tensile-guide';
 
-export default function GuideGate() {
+export default function GuideGate({ after = 'Meanwhile, score your own process with the Lab Health Check above: it takes two minutes.' }: { after?: string }) {
   const [done, setDone] = React.useState<string | null>(null);
   React.useEffect(() => { const w = wasUnlocked(ASSET); if (w) setDone(w.email || ''); }, []);
   if (done !== null) {
@@ -16,7 +16,7 @@ export default function GuideGate() {
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style={{ flex: 'none', marginTop: 1 }} aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--lc-ink)" /><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <div style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--lc-ink)' }}>
           <b>{done ? `The PDF is on its way to ${done}.` : 'The PDF is on its way to your inbox.'}</b><br />
-          <span style={{ color: 'var(--text-muted)' }}>If it does not arrive in a few minutes, check your spam folder. Meanwhile, score your own process with the Lab Health Check above: it takes two minutes.</span>
+          <span style={{ color: 'var(--text-muted)' }}>{after.startsWith('Check') ? after : `If it does not arrive in a few minutes, check your spam folder. ${after}`}</span>
         </div>
       </div>
     );
