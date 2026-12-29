@@ -28,7 +28,6 @@ const solutionLinks: [string, string][] = [
   ['Plastic Testing Solutions', '/solutions/plastic-testing'],
   ['Tensile Testing Solutions', '/solutions/tensile-testing'],
   ['Flexural Testing Solutions', '/solutions/flexural-testing'],
-  ['All solutions', SOLUTIONS],
 ];
 const resourceLinks: [string, string][] = [
   ['ROI calculator', '/resources/roi-calculator'],
