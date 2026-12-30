@@ -38,7 +38,7 @@
         async execute({ query }) {
           const words = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
           const rows = (await loadIndex())
-            .filter((e) => e.path.startsWith('/post/') || e.path.startsWith('/resources/'))
+            .filter((e) => e.path.startsWith('/blog/') || e.path.startsWith('/resources/'))
             .map((e) => ({ e, score: words.filter((w) => `${e.title} ${e.description}`.toLowerCase().includes(w)).length }))
             .filter((x) => x.score > 0)
             .sort((a, b) => b.score - a.score)
@@ -49,7 +49,7 @@
       },
       {
         name: 'read_page',
-        description: 'Read any labscubed.com page as Markdown, by path (e.g. "/about-us" or "/post/automated-tensile-testing").',
+        description: 'Read any labscubed.com page as Markdown, by path (e.g. "/about-us" or "/blog/automated-tensile-testing").',
         inputSchema: { type: 'object', properties: { path: { type: 'string', description: 'Site path starting with /' } }, required: ['path'] },
         async execute({ path }) { return text(await readMd(String(path || '/'))); },
       },

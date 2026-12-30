@@ -23,7 +23,7 @@ import {
 import { blogListingSchema } from '../../lib/blog-schema';
 
 /* Page 1 only. Pages 2..n live at /blog/page/N — the listing and individual
-   posts are separate top-level paths (/blog vs /post/<slug>), so a paginated
+   posts are separate top-level paths (/blog vs /blog/<slug>), so a paginated
    URL can never collide with a post slug in the first place. */
 const posts = await getPosts();
 const PAGE_SIZE = 12;

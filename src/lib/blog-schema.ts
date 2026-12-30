@@ -70,7 +70,7 @@ export function blogListingSchema(posts: BlogPost[], origin: string) {
     blogPost: posts.slice(0, 20).map((p) => ({
       '@type': 'BlogPosting',
       headline: p.title,
-      url: `${origin}/post/${p.slug}`,
+      url: `${origin}/blog/${p.slug}`,
       datePublished: postDate(p).toISOString().slice(0, 10),
       ...(p.categories.length
         ? { articleSection: p.categories.map(categoryLabel) }

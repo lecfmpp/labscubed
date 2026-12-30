@@ -1,9 +1,7 @@
 ---
-/* /post/<slug> — one page per post, pre-rendered at build time.
+/* /blog/<slug> — one page per post, pre-rendered at build time.
  *
- * The route mirrors the Webflow CMS path exactly (`/post/…`, from the "post"
- * collection slug), so every indexed URL and every internal link across the
- * existing 21 posts keeps working unchanged after the cutover.
+ * Old /post/<slug> URLs (the Webflow path) 301 here: see public/_redirects.
  */
 import BlogPost from '../../layouts/BlogPost.astro';
 import { BLOG_HOST, POST_BASE, postUrl } from '../../site.mjs';

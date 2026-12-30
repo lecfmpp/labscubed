@@ -52,7 +52,7 @@
 # Resources pages migrated off Webflow keep their SEO equity via a 301 to the
 # new /resources/<slug> URL, rather than the same-URL swap used for the blog —
 # these pages are moving to a genuinely new path, so a redirect is required
-# (unlike /blog and /post/<slug>, which kept their exact Webflow URLs).
+# (unlike /blog, which kept its exact Webflow URL).
 /astm-d638-iso527-tensile-testing   /resources/astm-d638-iso-527-2-plastic-tensile-testing   301
 /astm-d412-iso37-how-to-run-tensile-testing-for-rubber   /resources/astm-d412-iso-37-rubber-tensile-testing   301
 
@@ -72,8 +72,8 @@
 /cube-go-waitlist/  /get-a-quote  301
 /labscubed-automated-tensile-testing-for-polymer-labs  /plastic-testing  301
 /labscubed-automated-tensile-testing-for-polymer-labs/  /plastic-testing  301
-/astm-d790-iso-178-explained-everything-you-need-to-know-about-plastic-flexural-testing  /post/astm-d790-iso-178-explained-everything-you-need-to-know-about-plastic-flexural-testing  301
-/astm-d790-iso-178-explained-everything-you-need-to-know-about-plastic-flexural-testing/  /post/astm-d790-iso-178-explained-everything-you-need-to-know-about-plastic-flexural-testing  301
+/astm-d790-iso-178-explained-everything-you-need-to-know-about-plastic-flexural-testing  /blog/astm-d790-iso-178-explained-everything-you-need-to-know-about-plastic-flexural-testing  301
+/astm-d790-iso-178-explained-everything-you-need-to-know-about-plastic-flexural-testing/  /blog/astm-d790-iso-178-explained-everything-you-need-to-know-about-plastic-flexural-testing  301
 
 # Old Webflow pages Search Console reported as 404 (export 2026-09-18). The
 # one-off trade-show forms, QR pages, thank-you pages and personal invitations
@@ -101,7 +101,10 @@
 /marshall-starr-spe-thermoset-labscubed-invitation-copy  /404.html  410
 /cubeten-homepage-v2  /plastic-testing  301
 /cubeten-homepage-new  /plastic-testing  301
-/post/blog-post-page/*  /post/:splat  301
+/post/blog-post-page/*  /blog/:splat  301
+# Posts moved from /post/<slug> to /blog/<slug>.
+/post       /blog         301
+/post/*     /blog/:splat  301
 /blog-post/astm-d412-explained-a-complete-guide-to-rubber-tensile-testing  /resources/astm-d412-iso-37-rubber-tensile-testing  301
 /blog-post/*  /blog  301
 
