@@ -11,9 +11,11 @@ export const ARROW = (
   </svg>
 );
 
-/* Shared responsive hook — true at/below the breakpoint (default 760px). */
+/* Shared responsive hook — true at/below the breakpoint (default 760px).
+   Starts false on the client too: the first render must match the server HTML
+   (desktop) or hydration fails; the effect then switches to mobile. */
 export function useIsMobile(bp = 760) {
-  const [m, setM] = React.useState(typeof window !== "undefined" ? window.innerWidth <= bp : false);
+  const [m, setM] = React.useState(false);
   React.useEffect(() => {
     const on = () => setM(window.innerWidth <= bp);
     on();

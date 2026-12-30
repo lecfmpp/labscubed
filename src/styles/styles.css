@@ -253,3 +253,11 @@ a:hover { color: inherit; }
 main.lc-page:has(> astro-island[client="only"]) { min-height: 100vh; }
 .lc-sticky-top { min-height: 67px; }
 @media (max-width: 760px) { .lc-sticky-top { min-height: 55px; } }
+
+/* Header: src/islands/Nav.tsx renders both bars, one is shown per width. */
+.lc-nav-mobile { display: none; }
+.lc-nav-desktop { display: flex; }
+@media (max-width: 760px) {
+  .lc-nav-mobile { display: block; }
+  .lc-nav-desktop { display: none; }
+}
