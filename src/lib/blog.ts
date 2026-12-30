@@ -323,7 +323,7 @@ function wrapTables(html: string): string {
 
 /* A cross-link to another post, absolute or relative. */
 const POST_LINK =
-  /<a\b[^>]*?href="(?:https?:\/\/(?:www\.)?labscubed\.com)?\/post\/([^"/?#]+)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi;
+  /<a\b[^>]*?href="(?:https?:\/\/(?:www\.)?labscubed\.com)?\/(?:post|blog)\/([^"/?#]+)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi;
 
 /**
  * Unlink cross-links to posts this build is not shipping.
@@ -338,7 +338,7 @@ const POST_LINK =
  * the link comes back on its own the moment the target is published. Nothing
  * is written back to Supabase; this is a render-time repair.
  *
- * Only slugs the CMS KNOWS are touched. A /post/ slug absent from blog_posts
+ * Only slugs the CMS KNOWS are touched. A slug absent from blog_posts
  * is a pre-migration Webflow article that the proxy still serves, and
  * unlinking it would break a link that works.
  */
@@ -371,12 +371,16 @@ export function reportUnlinked(): string[] {
 const MOVED: [RegExp, string][] = [
   [/(?:https?:\/\/(?:www\.)?labscubed\.com)?\/astm-d638-iso527-tensile-testing\/?(?=["'#?\s)<&])/g, 'https://labscubed.com/resources/astm-d638-iso-527-2-plastic-tensile-testing'],
   [/(?:https?:\/\/(?:www\.)?labscubed\.com)?\/astm-d412-iso37-how-to-run-tensile-testing-for-rubber\/?(?=["'#?\s)<&])/g, 'https://labscubed.com/resources/astm-d412-iso-37-rubber-tensile-testing'],
-  [/(?:https?:\/\/(?:www\.)?labscubed\.com)?\/(astm-d790-iso-178-explained-everything-you-need-to-know-about-plastic-flexural-testing)\/?(?=["'#?\s)<&])/g, 'https://labscubed.com/post/$1'],
+  [/(?:https?:\/\/(?:www\.)?labscubed\.com)?\/(astm-d790-iso-178-explained-everything-you-need-to-know-about-plastic-flexural-testing)\/?(?=["'#?\s)<&])/g, 'https://labscubed.com/blog/$1'],
   [/(?:https?:\/\/(?:www\.)?labscubed\.com)?\/cube-go-waitlist\/?(?=["'#?\s)<&])/g, 'https://labscubed.com/get-a-quote'],
 ];
 export function normalizeSiteLinks(html: string): string {
   let out = html;
   for (const [re, to] of MOVED) out = out.replace(re, to);
+  // Posts moved to /blog/<slug>; stored bodies still say /post/<slug>.
+  // site.labscubed.com was the Webflow host; its post links belong here too.
+  out = out.replace(/https?:\/\/site\.labscubed\.com\/post\//g, 'https://labscubed.com/blog/');
+  out = out.replace(/((?:href="|"(?:url|item|@id|mainEntityOfPage)"\s*:\s*"|https?:\/\/(?:www\.)?labscubed\.com))\/post\//g, '$1/blog/');
   return out
     .replace(/https?:\/\/(?:www\.)?labscubed\.com(?=[\/"'#?\s)<&]|$)/g, 'https://labscubed.com')
     // Pages have no trailing slash (astro.config trailingSlash 'never').

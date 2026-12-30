@@ -93,7 +93,7 @@ const groups = [
   ['Products', (p) => /^\/(plastic|rubber)-testing$/.test(p.path)],
   ['Get a quote', (p) => p.path === '/get-a-quote'],
   ['Testing standards guides', (p) => p.path.startsWith('/resources/') || p.path.startsWith('/white-paper')],
-  ['Blog', (p) => p.path.startsWith('/post/')],
+  ['Blog', (p) => p.path.startsWith('/blog/')],
   ['Webinars & events', (p) => /^\/(webinar|events)\/[^/]+$/.test(p.path)],
   ['Company', (p) => ['/about-us', '/privacy-policy', '/developers'].includes(p.path)],
 ];

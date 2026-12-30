@@ -12,14 +12,13 @@ export const BLOG_ORIGIN = SITE_URL;
 /* ------------------------------------------------------------------ *
  * Route bases
  * ------------------------------------------------------------------ *
- * Individual posts and the listing/pagination/category hub live under two
- * different top-level paths, matching what Webflow already had indexed:
- *   - /post/<slug>   — one page per article (src/pages/post/[slug].astro)
- *   - /blog, /blog/2, /blog/category/<slug> — the listing (src/pages/blog/*)
- * Both resolve to real static files, so Netlify's public/_redirects catch-all
- * (which proxies everything else to Webflow) never touches them.
- */
-export const POST_BASE = '/post';
+ * Posts and the listing hub both live under /blog:
+ *   - /blog/<slug>   — one page per article (src/pages/blog/[slug].astro)
+ *   - /blog, /blog/page/2, /blog/category/<slug> — the listing
+ * Posts used to be at /post/<slug> (the Webflow path); public/_redirects 301s
+ * those. `page` and `category` are therefore not usable as post slugs.
+ * ------------------------------------------------------------------ */
+export const POST_BASE = '/blog';
 export const BLOG_BASE = '/blog';
 export const BLOG_HOST = BLOG_ORIGIN;
 

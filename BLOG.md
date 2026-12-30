@@ -20,7 +20,7 @@ emits static pages. Nothing about the article markup is transformed.
 
 | Route | Source |
 | --- | --- |
-| `/post/<slug>` | one page per post — matches the Webflow CMS path exactly |
+| `/blog/<slug>` | one page per post (old `/post/<slug>` URLs 301 here) |
 | `/blog`, `/blog/2` … | paginated index, 12 per page |
 | `/blog/category/<slug>` | one indexable hub per public category |
 | `/rss.xml` | published posts only |
@@ -69,7 +69,7 @@ Locally, put them in `.env` (gitignored). See `.env.example`.
 | `src/lib/blog.ts` | fetch, filter, body preparation, read time, related posts |
 | `src/lib/blog-schema.ts` | JSON-LD builders for posts without a stored payload |
 | `src/layouts/BlogPost.astro` | hero, breadcrumb, category chips, date row |
-| `src/pages/post/[slug].astro` | post route + related posts |
+| `src/pages/blog/[slug].astro` | post route + related posts |
 | `src/pages/blog/[...page].astro` | paginated index |
 | `src/pages/blog/category/[category].astro` | category hubs |
 | `src/styles/blog.css` | article typography + page chrome |
