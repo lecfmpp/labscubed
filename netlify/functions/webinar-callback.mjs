@@ -12,6 +12,7 @@
 const SLUGS = new Set([
   'spe-oct-2026',
   'automation-ai-nov-2026',
+  'test-lab-automation-jan-2027',
   'gps-sep-2026',
   'ami-nov-2026',
   'spe-polyolefins-feb-2027',

@@ -239,7 +239,7 @@ function WatchWhileYouWait() {
         <p style={{ margin: m ? "14px 0 0" : "18px 0 0", fontWeight: 300, fontSize: m ? 15 : 17, lineHeight: 1.6, color: COLORS.muted }}>
           {isShow
             ? "Before the show, here is the automation running a full tray end to end — the same workflow you'll get your hands on at the booth."
-            : CONFIG.dateTBA ? "While we confirm the new date, here is CubeTen running a full tray — the same automated workflow Khaled walks through on the day." : `While you wait for ${CONFIG.dateLabel.replace(/^\w+, /, "").replace(/, \d{4}$/, "")}, here is CubeTen running a full tray — the same automated workflow Khaled walks through on the day.`}
+            : CONFIG.thankYouVideoCopy ? CONFIG.thankYouVideoCopy : CONFIG.dateTBA ? "While we confirm the new date, here is CubeTen running a full tray — the same automated workflow Khaled walks through on the day." : `While you wait for ${CONFIG.dateLabel.replace(/^\w+, /, "").replace(/, \d{4}$/, "")}, here is CubeTen running a full tray — the same automated workflow Khaled walks through on the day.`}
         </p>
       </div>
 

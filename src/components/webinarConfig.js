@@ -961,6 +961,71 @@ export const WEBINARS = {
     recordingUrl: null,
     nextWebinarSlug: null,
   }),
+  /* January 2027 webinar. Content follows Mo'min's briefing "January webinar".
+     Title and date are NOT final, so it is `unlisted` (direct link only) and
+     `dateTBA` (no countdown or calendar buttons). To publish: set the four date
+     fields, remove dateTBA, tbaBarLabel, unlisted, thankYouCopy and nextSteps,
+     add the .ics and a welcomeEvent, and drop it from the sitemap filter. */
+  "test-lab-automation-jan-2027": build({
+    slug: "test-lab-automation-jan-2027",
+    unlisted: true,
+    title: "Automating Your Test Lab in 2027: Where to Start",
+    dateTBA: true,
+    dateLabel: "Late January 2027",
+    timeLabel: "Online · 60 minutes, including Q&A",
+    // Placeholder instants, never shown while dateTBA is set.
+    startUTC: "2027-01-28T16:00:00Z",
+    endUTC: "2027-01-28T17:00:00Z",
+    tbaBarLabel: "Late January 2027 · register to get the date first",
+    heroCopy:
+      "Automation doesn't have to be complicated. A practical buyer's guide for lab and QC managers: judge whether your lab is ready, decide what to automate first and build the business case.",
+    showSeats: false,
+    ...KHALED,
+    agenda: [
+      ["01", "Why labs are looking at automation now", "Manual handling time, growing backlogs, operator-to-operator variation and retyped data. What \"automated\" really means, and which of these it addresses."],
+      ["02", "Is your lab ready, and what to automate first", "How test volume and test mix shape the decision, where to start, and how results reach the systems you already use."],
+      ["03", "What to ask any vendor, and the business case", "Materials, specimens, standards, forces and speeds, and how to estimate payback and justify the budget."],
+      ["04", "Live demo of CubeOne and CubeTen", "What happens inside the machine, from tray to report, how the free lab assessment works, and live Q&A."],
+    ],
+    expectIntro:
+      "You'll leave able to judge whether automation fits your lab, what to automate first and what to ask before you buy.",
+    expect: [
+      "Where manual testing costs time and consistency",
+      "How to tell whether your lab is ready for automation",
+      "Questions to ask any vendor",
+      "How to estimate payback for your own lab",
+      "A live CubeOne and CubeTen demonstration",
+      "Live Q&A",
+    ],
+    audienceIntro:
+      "Lab and QC managers in rubber and plastics, and the people who help set the testing budget.",
+    roles: [
+      ["Lab managers & supervisors", "Throughput, capacity and budget"],
+      ["QC / QA professionals", "Consistency and traceability"],
+      ["Testing technicians", "Less repetitive work"],
+      ["R&D & materials engineers", "Getting data sooner"],
+    ],
+    alsoFor: [
+      "Plant and operations leaders",
+      "Contract testing labs",
+      "Lab IT and data owners",
+    ],
+    exploreCtaLabel: "Explore CubeOne",
+    exploreCtaHref: "https://labscubed.com/rubber-testing",
+    heroVideoUrl: CUBEONE_FILM,
+    thankYouVideoUrl: null,
+    onDemandVideoUrl: "https://www.youtube.com/embed/EA0jUa83Qjs",
+    thankYouCopy:
+      "You're on the list. We'll email you the date and your join link as soon as they're confirmed.",
+    thankYouVideoCopy:
+      "While we confirm the date, here is CubeTen running a full tray.",
+    nextSteps: [
+      ["01", "You're on the list", "Your registration is saved."],
+      ["02", "Watch for the date", "We'll email the date and join link once they're confirmed."],
+      ["03", "Bring your questions", "Tell us what you test so we can cover it in the Q&A."],
+    ],
+    nextWebinarSlug: null,
+  }),
 };
 
 /* Partner funnels — Global Instrumentation Services (GIS).

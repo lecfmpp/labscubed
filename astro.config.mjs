@@ -27,7 +27,7 @@ export default defineConfig({
       // scripts/check-sitemap-noindex.mjs fails the build if this ever drifts.
       filter: (page) => {
         const path = new URL(page).pathname;
-        return !/\/(session|booth|pre-assessment|pre-assessment-v2)(\/thank-you)?\/?$/.test(path) && !/^\/webinar\/(gis-|plastics-testing-dec-2026)/.test(path) && !/^\/webinar\/[^/]+\/linkedin(\/|$)/.test(path) && !/^\/survey\//.test(path);
+        return !/\/(session|booth|pre-assessment|pre-assessment-v2)(\/thank-you)?\/?$/.test(path) && !/^\/webinar\/(gis-|plastics-testing-dec-2026|test-lab-automation-jan-2027)/.test(path) && !/^\/webinar\/[^/]+\/linkedin(\/|$)/.test(path) && !/^\/survey\//.test(path);
       },
       /* Blog/post entries are rewritten without a trailing slash so each entry
          matches the page's own canonical exactly — a sitemap that disagrees
