@@ -17,6 +17,7 @@ import { Button } from '../lib/ui';
 import { DAILY_OPTIONS, recommendMachine } from '../lib/recommend';
 import { COUNTRIES, getCountry, flagSrc, formatPhone, type Country } from '../lib/countries';
 import { track } from '../lib/track';
+import { attribution } from '../lib/attribution';
 
 const ENDPOINT = 'https://grozewxrymeiruhggcdy.supabase.co/functions/v1/quote-request';
 
@@ -582,7 +583,9 @@ export default function QuoteWizard() {
           specimenKnowledge: rec.samples.length || data.otherSample.trim() ? 'provided' : 'to_confirm',
           dailyVolume: data.dailyIdx !== null ? (DAILY_OPTIONS[data.dailyIdx] || {}).label : '',
           recommendedMachine: rec.name,
-          source: location.pathname, landing_page: location.pathname, referrer: document.referrer || '', origin: 'astro-site',
+          source: location.pathname, origin: 'astro-site',
+          // utm_*, external referrer and landing page, so the lead is credited to where they came from.
+          ...attribution(),
         }),
       });
       const resp = await r.json().catch(() => ({}));
