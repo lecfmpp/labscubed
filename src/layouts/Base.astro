@@ -161,5 +161,9 @@ const jsonLd = jsonLdProp ?? buildJsonLd(SITE_URL);
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KL66PTWT" height="0" width="0" style="display:none;visibility:hidden" title="gtm"></iframe></noscript>
     <slot />
     <WebMcp />
+    <script>
+      import { captureAttribution } from '../lib/attribution';
+      captureAttribution();
+    </script>
   </body>
 </html>
