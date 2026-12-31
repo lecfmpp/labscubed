@@ -784,7 +784,97 @@ export const WEBINARS = {
         ["Meet us at the next show", "Where we're exhibiting next, and the shows we've been to.", "/events", "See all events"],
       ],
     },
-    nextWebinarSlug: null,
+    nextWebinarSlug: "spe-polyolefins-feb-2027",
+  }),
+
+  /* SPE International Polyolefins Conference, presented by the SPE South Texas
+     Section. Booth 317 confirmed in writing by the organiser on Dec 28.
+
+     BOOKING LINK PENDING: Guyth's event-specific Google Calendar link is due
+     Jan 4. When it arrives, set `externalRegistrationUrl` to it (the form then
+     sends people straight to the calendar, as AMI did) and put the same link in
+     the BOOKING_URL of the four spe-poly-2027-pre-* Resend templates. */
+  "spe-polyolefins-feb-2027": build({
+    kind: "tradeshow",
+    slug: "spe-polyolefins-feb-2027",
+    title: "See CubeTen at SPE Polyolefins 2027",
+    dateLabel: "February 8–11, 2027",
+    timeLabel: "Galveston, Texas",
+    locationLabel: "Galveston, Texas",
+    boothLabel: "Booth 317",
+    eventLabel: "2027 SPE International Polyolefins Conference",
+    startUTC: "2027-02-08T14:00:00Z",
+    endUTC: "2027-02-11T23:00:00Z",
+    heroCopy:
+      "We're bringing CubeTen to Galveston. Come and see the entire testing workflow automated, from specimen measurement to the final report, and talk to us about what it would take in your own lab.",
+    showSeats: false,
+    showSpeaker: true,
+    speakerHeading: "Who you'll meet",
+    speakerName: "Guyth Abouyouniss",
+    speakerTitle: "Technical Applications - Account Manager, LabsCubed",
+    speakerInitials: "GA",
+    speakerPhoto: "/assets/img/team/guyth.webp",
+    speakerBio:
+      "Guyth runs our CubeTen demonstrations. Book a demo and he'll build it around your own materials and workflow rather than running through a script.",
+    ctaLabel: "Book my demo",
+    registerHeading: "Book your custom demo",
+    registerSubmitLabel: "Book my demo",
+    registerNote: "We'll be in touch to set your demo time.",
+    // Three fields only (name, email, company); `leadOnly` is set for this slug
+    // in netlify/functions/webinar-register.mjs.
+    skipDetails: true,
+    thankYouHeading: "We got your demo request.",
+    thankYouCrumb: "Demo requested",
+    thankYouCopy: "Thanks. We'll be in touch before the show to set your demo time. You'll find us at Booth 317.",
+    nextSteps: [
+      ["01", "We set your time", "Our team will contact you to agree a demo slot."],
+      ["02", "Tell us about your lab", "Share your materials and workflow and we'll build the demonstration around them."],
+      ["03", "Come and find us at Booth 317", "Bring your questions. We'll bring CubeTen."],
+    ],
+    about: {
+      heading: "About the SPE International Polyolefins Conference",
+      imageUrl: "/assets/img/events/spe-polyolefins-2026-booth.webp",
+      imageAlt: "The LabsCubed booth at SPE Polyolefins 2026, with attendees watching a demonstration",
+      paragraphs: [
+        "The SPE International Polyolefins Conference is presented by the South Texas Section of the Society of Plastics Engineers. The 2027 edition takes place in Galveston, Texas, from February 8 to 11.",
+        "It brings together the people who make, modify, process and test polyolefins. We exhibited in 2026 and we're back at Booth 317 with CubeTen, so you can see automated tensile testing on a working machine rather than a slide.",
+      ],
+    },
+    agenda: [],
+    expectIntro:
+      "Book a demo and we'll tailor it to your lab. Walk up without one and we'll still show you CubeTen; booking just means we have the time set aside for you.",
+    expect: [
+      "A live CubeTen demonstration you can get hands-on with",
+      "Up to 12 specimens in a single run",
+      "Up to 95% lab time recovery",
+      "Up to 40% greater consistency and reproducibility",
+      "Return on investment in 12–24 months",
+      "A demo shaped around your own workflow and materials",
+    ],
+    audienceIntro:
+      "Anyone at the conference who runs, manages or buys for a polyolefin testing lab.",
+    roles: [
+      ["Testing technicians", "Materials and polymer testing"],
+      ["R&D & materials engineers", "Developing and characterising polyolefins"],
+      ["QC / QA professionals", "Holding the line on consistency"],
+      ["Lab managers & supervisors", "Throughput, cost and capacity"],
+    ],
+    alsoFor: [
+      "Resin producers, compounders and additive suppliers",
+      "Technical & engineering managers",
+      "Anyone evaluating automation for their lab",
+    ],
+    exploreCtaLabel: "Explore CubeTen",
+    exploreCtaHref: "https://labscubed.com/plastic-testing",
+    heroImageUrl: "/assets/img/events/spe-polyolefins-2026-booth-demo.webp",
+    heroImageAlt: "A LabsCubed team member talking with attendees at our booth at SPE Polyolefins 2026",
+    heroVideoUrl: null,
+    thankYouVideoUrl: null,
+    onDemandVideoUrl: "https://www.youtube.com/embed/EA0jUa83Qjs",
+    thumbnailUrl: "/assets/img/events/spe-polyolefins-2026-booth-demo.webp",
+    thumbnailAlt: "A LabsCubed show booth with CubeTen on display",
+    recordingUrl: null,
+    nextWebinarSlug: "npe-may-2027",
   }),
 
   /* NPE runs once every three years and is the largest plastics show in the

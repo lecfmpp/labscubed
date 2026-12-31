@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Nav from '../../../islands/Nav.tsx';
+import ThankYouApp from '../../../components/ThankYouApp.jsx';
+import Footer from '../../../components/Footer.astro';
+import ScrollTopOnLoad from '../../../components/ScrollTopOnLoad.astro';
+---
+
+<Base title="Your Demo Request Is In — SPE Polyolefins 2027" description="We received your CubeTen demo request for SPE Polyolefins 2027, Galveston, February 8–11, Booth 317.">
+  <ScrollTopOnLoad />
+  {/* No countdown bar here — they have already registered. The header still
+      sticks, matching the registration page. */}
+  <div class="lc-sticky-top">
+    <Nav client:load inFlow />
+  </div>
+  <main class="lc-page">
+    <ThankYouApp slug="spe-polyolefins-feb-2027" client:only="react" />
+  </main>
+  <Footer showCta={false} />
+</Base>
+
+<style is:global>
+  .lc-sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #000;
+  }
+</style>

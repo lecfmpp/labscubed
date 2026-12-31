@@ -50,6 +50,7 @@ const WEBINARS = {
   // Tradeshow demo bookings, not a webinar — same funnel, its own list.
   'gps-sep-2026': { segmentId: '316f18d8-86ba-459f-817a-67cd921e4e2d', kind: 'tradeshow' },
   'ami-nov-2026': { segmentId: '2328d784-cde6-4473-b394-bb9b2ed27088', kind: 'tradeshow', leadOnly: true },
+  'spe-polyolefins-feb-2027': { segmentId: '28eec7b8-a9b8-417e-8600-dc15c11d9c70', kind: 'tradeshow', leadOnly: true },
   'npe-may-2027': { segmentId: 'db1f36b0-627e-4db7-98d5-92bc8367c853', kind: 'tradeshow' },
   // Partner funnels (Global Instrumentation Services): clones of the two
   // webinars above, in their own segments. Deliberately no welcomeEvent, so our

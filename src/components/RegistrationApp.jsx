@@ -840,7 +840,7 @@ function RegisterSection() {
           </div>
         </div>
 
-        <form onSubmit={(e) => { e.preventDefault(); if (CONFIG.externalRegistrationUrl) { complete({}); } else { setShowModal(true); } }} style={{ background: "#fff", borderRadius: 20, boxShadow: "0 1px 0 rgba(0,0,0,0.05), 0 20px 40px rgba(0,0,0,0.08)", padding: 32, display: "flex", flexDirection: "column", gap: 18 }}>
+        <form onSubmit={(e) => { e.preventDefault(); if (CONFIG.externalRegistrationUrl || CONFIG.skipDetails) { complete({}); } else { setShowModal(true); } }} style={{ background: "#fff", borderRadius: 20, boxShadow: "0 1px 0 rgba(0,0,0,0.05), 0 20px 40px rgba(0,0,0,0.08)", padding: 32, display: "flex", flexDirection: "column", gap: 18 }}>
           {error && <div style={{ padding: "12px 14px", borderRadius: 10, background: "#fee", color: "#c33", fontSize: 14 }}>{error}</div>}
           <Field label="Full Name"><input type="text" required placeholder="Jane Doe" style={fieldInput} value={basic.name} onChange={set("name")} /></Field>
           <Field label="Work Email"><input type="email" required placeholder="jane@company.com" style={fieldInput} value={basic.email} onChange={set("email")} /></Field>
