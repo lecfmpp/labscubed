@@ -47,6 +47,9 @@ const WEBINARS = {
   'automation-ai-nov-2026': { segmentId: 'ca2a167f-e3c6-483b-90f0-8590d69ad2a1', welcomeEvent: 'ai_webinar_dec2026_registered' },
   // Invitation-only technical webinar (Dec 2, 2026), unlisted. Segment "Webinar: Rethinking Plastics Testing 2026".
   'plastics-testing-dec-2026': { segmentId: 'fc080aa9-cbf1-4095-a4e1-59e155950d6a', welcomeEvent: 'plastics_testing_registered' },
+  // January 2027 webinar (unlisted until title and date are final). Segment "Webinar: Test Lab Automation Jan 2027".
+  // No welcomeEvent yet: there is no confirmation automation until the date is set.
+  'test-lab-automation-jan-2027': { segmentId: '81ece7bd-162f-4309-a93b-37c091d346eb' },
   // Tradeshow demo bookings, not a webinar — same funnel, its own list.
   'gps-sep-2026': { segmentId: '316f18d8-86ba-459f-817a-67cd921e4e2d', kind: 'tradeshow' },
   'ami-nov-2026': { segmentId: '2328d784-cde6-4473-b394-bb9b2ed27088', kind: 'tradeshow', leadOnly: true },
