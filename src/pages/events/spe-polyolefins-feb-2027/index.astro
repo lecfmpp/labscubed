@@ -1,0 +1,49 @@
+---
+import { WEBINARS } from '../../../components/webinarConfig.js';
+import { eventSchema } from '../../../lib/event-schema.mjs';
+import { buildJsonLd } from '../../../lib/jsonld';
+import { SITE_URL } from '../../../site.mjs';
+import Base from '../../../layouts/Base.astro';
+import WebinarTopBar from '../../../components/WebinarTopBar.jsx';
+import RegistrationApp from '../../../components/RegistrationApp.jsx';
+import Footer from '../../../components/Footer.astro';
+import ScrollTopOnLoad from '../../../components/ScrollTopOnLoad.astro';
+---
+
+<Base jsonLd={[...buildJsonLd(SITE_URL), eventSchema(WEBINARS['spe-polyolefins-feb-2027'])]} title="See CubeTen at SPE Polyolefins 2027 — Galveston, Booth 317" description="LabsCubed is at the 2027 SPE International Polyolefins Conference in Galveston, February 8–11, Booth 317. See CubeTen automated tensile testing and book a demo.">
+  <ScrollTopOnLoad />
+  {/* No site header on this page on purpose: every link in it is a way to
+      leave, and the page has one job — registration. The countdown bar stays,
+      sticky on its own. The thank-you page keeps the header, since by then the
+      conversion has happened. */}
+  <div class="lc-sticky-top">
+    <WebinarTopBar slug="spe-polyolefins-feb-2027" client:only="react" />
+  </div>
+  <main class="lc-page">
+    <RegistrationApp slug="spe-polyolefins-feb-2027" client:only="react" />
+  </main>
+  <Footer showCta={false} />
+</Base>
+
+<style is:global>
+  .lc-sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #000;
+  }
+
+  /* Belt-and-braces for arrivals that skip the JS scroll helper — a
+     /events/spe-polyolefins-feb-2027/#register link, or an in-page anchor. Keeps the top of
+     the registration section clear of the sticky countdown bar, measured at
+     57px now that the site header is gone from this page. */
+  #register {
+    scroll-margin-top: 70px;
+  }
+
+  @media (max-width: 760px) {
+    #register {
+      scroll-margin-top: 64px;
+    }
+  }
+</style>

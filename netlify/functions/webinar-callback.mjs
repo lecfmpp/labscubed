@@ -14,6 +14,7 @@ const SLUGS = new Set([
   'automation-ai-nov-2026',
   'gps-sep-2026',
   'ami-nov-2026',
+  'spe-polyolefins-feb-2027',
   'npe-may-2027',
 ]);
 

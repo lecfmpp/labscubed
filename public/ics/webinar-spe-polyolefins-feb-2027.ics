@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//LabsCubed//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:LabsCubed at SPE Polyolefins 2027
+BEGIN:VEVENT
+UID:spe-polyolefins-feb-2027@labscubed.com
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270212
+SUMMARY:LabsCubed at SPE Polyolefins 2027 - Booth 317
+DESCRIPTION:See CubeTen automated tensile testing at Booth 317.
+LOCATION:Galveston, Texas
+URL:https://labscubed.com/events/spe-polyolefins-feb-2027
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
